@@ -1,7 +1,7 @@
 {
   "comment": "首次运行若缺少 config.json 会自动从本模板生成。任何目录不存在时会自动跳过，已归档历史数据永不丢失。",
   "updater": {
-    "repo": "Yaoguang-Lili/ai-usage-dashboard",
+    "repo": "Yaoguang-Lili/AgentTokens",
     "mirrorMode": "auto",
     "customMirror": "",
     "mirrors": [

@@ -1,11 +1,11 @@
-# AI 用量独立看板 (AI Usage Dashboard)
+# AgentTokens · 多端 AI 用量与费用看板
 
 <p align="center">
-  <img src="assets/app.png" width="84" height="84" alt="AI Usage Dashboard Icon" />
+  <img src="assets/app.png" width="84" height="84" alt="AgentTokens Icon" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest"><img src="https://img.shields.io/github/v/release/Yaoguang-Lili/ai-usage-dashboard?color=2563eb&label=Download%20v2.0.0" alt="Latest Release" /></a>
+  <a href="https://github.com/Yaoguang-Lili/AgentTokens/releases/latest"><img src="https://img.shields.io/github/v/release/Yaoguang-Lili/AgentTokens?color=2563eb&label=Download%20v2.0.1" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Windows%20x64-Portable%20EXE-0ea5e9.svg" alt="Windows x64 Portable" />
   <img src="https://img.shields.io/badge/Dependencies-0-6366f1.svg" alt="Zero Dependencies" />
@@ -15,43 +15,43 @@
 > **开箱即用、100% 本地运行的跨工具 AI Token 用量与费用统计桌面软件。**
 > 自动扫描本机多款 AI 编程 Agent（**Claude Code、OpenAI Codex、Antigravity、CodeBuddy、DSH、ZCode** 等）的历史日志，永久去重归档，支持 **Prompt 缓存省费核算、订阅套餐回本倍数对比、一键复制 AI 提示词扩展新工具/计费、以及 GitHub + 国内镜像一键更新**。
 >
-> **English Summary**: *AI Usage Dashboard* is a free, open-source, local-first desktop analytics app (with a zero-install Windows x64 portable `.exe` bundle and cross-platform Node.js >= 22.5 source edition) that automatically scans, deduplicates, and permanently archives token usage, prompt cache savings, and estimated API costs across **Claude Code, OpenAI Codex, Antigravity, CodeBuddy, DSH, ZCode**, and any custom AI coding agent via drop-in `scanners/*.cjs` plugins. No proxy, no API keys, no cloud upload.
+> **English Summary**: *AgentTokens* is a free, open-source, local-first desktop analytics app (with a zero-install Windows x64 portable `.exe` bundle and cross-platform Node.js >= 22.5 source edition) that automatically scans, deduplicates, and permanently archives token usage, prompt cache savings, and estimated API costs across **Claude Code, OpenAI Codex, Antigravity, CodeBuddy, DSH, ZCode**, and any custom AI coding agent via drop-in `scanners/*.cjs` plugins. No proxy, no API keys, no cloud upload.
 
 ---
 
 ## 界面预览 / Preview
 
 ### 暗色主题（Dark Mode）
-![AI Usage Dashboard Dark Mode](docs/preview-dark.png)
+![AgentTokens Dark Mode](docs/preview-dark.png)
 
 ### 亮色主题（Light Mode）
-![AI Usage Dashboard Light Mode](docs/preview-light.png)
+![AgentTokens Light Mode](docs/preview-light.png)
 
 ---
 
 ## 立即下载与使用 / Download & Quick Start
 
 ### 方式一：Windows 64 位独立便携版（推荐，无需安装 Node.js）
-- **GitHub 官方下载**：👉 [Releases 下载 `AIUsageDashboard_v2.0.0_win64.zip`](https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest)
-- **国内高速镜像下载**：👉 [gh-proxy.com 加速直链（v2.0.0 完整便携版）](https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest/download/AIUsageDashboard_v2.0.0_win64.zip)
+- **GitHub 官方下载**：👉 [Releases 下载 `AgentTokens_v2.0.1_win64.zip`](https://github.com/Yaoguang-Lili/AgentTokens/releases/latest)
+- **国内高速镜像下载**：👉 [gh-proxy.com 加速直链（v2.0.1 完整便携版）](https://gh-proxy.com/https://github.com/Yaoguang-Lili/AgentTokens/releases/latest/download/AgentTokens_v2.0.1_win64.zip)
 
 1. 将压缩包**完整解压**到任意本地文件夹（不要在压缩包预览窗口中直接双击）。
-2. 双击 **`AIUsageDashboard.exe`** 即可启动，内置独立运行时，无需预先安装 Node.js 或配置环境。
+2. 双击 **`AgentTokens.exe`** 即可启动，内置独立运行时，无需预先安装 Node.js 或配置环境。
 3. 所有数据（`data/archive.json`、`config.json`、`backups/`）保存在软件同级目录，升级或卸载原 AI 软件均不丢历史账单。
 
 ### 方式二：轻量源码版 / 开发者启动（需 Node.js >= 22.5）
 ```bash
-git clone https://github.com/Yaoguang-Lili/ai-usage-dashboard.git
-cd ai-usage-dashboard
+git clone https://github.com/Yaoguang-Lili/AgentTokens.git
+cd AgentTokens
 npm start
 ```
-> 国内用户镜像克隆：`git clone https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard.git`
+> 国内用户镜像克隆：`git clone https://gh-proxy.com/https://github.com/Yaoguang-Lili/AgentTokens.git`
 
 ---
 
-## 为什么选择 AI Usage Dashboard？/ Comparison
+## 为什么选择 AgentTokens？/ Comparison
 
-| 对比维度 | AI Usage Dashboard（本软件） | 单一工具统计 CLI（如仅统计 Claude） | 云端代理 / API Gateway 面板 |
+| 对比维度 | AgentTokens（本软件） | 单一工具统计 CLI（如仅统计 Claude） | 云端代理 / API Gateway 面板 |
 | :--- | :--- | :--- | :--- |
 | **开箱即用** | 提供 **Windows 独立便携版 `.exe`**（内嵌运行时，解压双击即用） | 需全局安装 Node/Python 依赖 | 需部署数据库与后端 |
 | **多工具聚合** | 一站式聚合 Claude Code / Codex / Antigravity / CodeBuddy / DSH / ZCode 等 | 仅支持单个工具 | 需手工修改每个工具的 Base URL |
@@ -90,7 +90,7 @@ npm start            # 启动本地桌面应用窗口
 npm run sync         # 执行一次增量同步并生成 dashboard.html
 npm run sync:full    # 忽略扫描缓存全量重扫
 npm test             # 运行全部单元测试（node:test）
-npm run build:exe    # 重新编译带自定义图标与版权信息的 AIUsageDashboard.exe
+npm run build:exe    # 重新编译带自定义图标与版权信息的 AgentTokens.exe
 npm run pack         # 一键构建 win64 完整便携包 + lite 轻量更新包
 npm run update:check # 命令行检查 GitHub 新版本
 ```
@@ -100,7 +100,7 @@ npm run update:check # 命令行检查 GitHub 新版本
 ## 常见问题 / FAQ
 
 **Q：电脑没有装过 Node.js 也能用吗？**  
-A：可以！直接下载 Releases 里的 **`AIUsageDashboard_v2.0.0_win64.zip`** 完整便携版，解压后双击 `AIUsageDashboard.exe` 即可运行，内置运行时零依赖。
+A：可以！直接下载 Releases 里的 **`AgentTokens_v2.0.1_win64.zip`** 完整便携版，解压后双击 `AgentTokens.exe` 即可运行，内置运行时零依赖。
 
 **Q：软件会上传我的聊天内容或代码吗？**  
 A：完全不会。程序只在本地只读提取 Token 计数、模型名和时间戳，不读取正文内容、不联网上传任何数据（仅当你主动点击「检查更新」时访问 GitHub Releases）。

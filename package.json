@@ -1,7 +1,7 @@
 {
-  "name": "ai-usage-dashboard",
-  "version": "2.0.0",
-  "description": "Local-first desktop AI usage & cost analytics product for multi-agent coding tools (Claude Code, Codex, Antigravity, CodeBuddy, Cursor) · 本地多 Agent AI 用量与费用统计桌面软件",
+  "name": "agenttokens",
+  "version": "2.0.1",
+  "description": "AgentTokens — Local-first multi-agent AI token & cost analytics desktop app (Claude Code, Codex, Antigravity, CodeBuddy, Cursor) · 多端 AI 用量与费用看板",
   "main": "server.cjs",
   "scripts": {
     "start": "node server.cjs --open",
@@ -20,8 +20,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Yaoguang-Lili/ai-usage-dashboard.git"
+    "url": "https://github.com/Yaoguang-Lili/AgentTokens.git"
   },
-  "homepage": "https://github.com/Yaoguang-Lili/ai-usage-dashboard",
+  "homepage": "https://github.com/Yaoguang-Lili/AgentTokens",
   "author": "Yaoguang-Lili"
 }

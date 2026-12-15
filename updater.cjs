@@ -138,7 +138,7 @@ async function fetchJsonWithFallback(candidates, timeoutMs = 8000) {
       const res = await fetch(c.url, {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "ai-usage-dashboard/" + getCurrentVersion(),
+          "User-Agent": "agenttokens/" + getCurrentVersion(),
         },
         signal: AbortSignal.timeout(timeoutMs),
       });
@@ -183,7 +183,7 @@ async function checkForUpdate(overrideCfg = {}) {
       const res = await fetch(c.url, {
         headers: {
           Accept: c.isRawPkg ? "application/json" : "application/vnd.github+json",
-          "User-Agent": "ai-usage-dashboard/" + currentVersion,
+          "User-Agent": "agenttokens/" + currentVersion,
         },
         signal: AbortSignal.timeout(8000),
       });
@@ -278,7 +278,7 @@ async function applyUpdate(overrideCfg = {}) {
   for (const c of candidates) {
     try {
       const res = await fetch(c.url, {
-        headers: { "User-Agent": "ai-usage-dashboard/" + info.currentVersion },
+        headers: { "User-Agent": "agenttokens/" + info.currentVersion },
         redirect: "follow",
         signal: AbortSignal.timeout(45000),
       });

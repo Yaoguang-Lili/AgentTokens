@@ -1,11 +1,11 @@
-# AI Usage Dashboard (AI 用量独立看板)
+# AgentTokens (AI 用量独立看板)
 
 > A free, open-source, zero-dependency, local-first desktop analytics dashboard that automatically scans, permanently archives, and visualizes token usage, prompt cache savings, and estimated API costs across multiple AI coding agents (Claude Code, OpenAI Codex, Antigravity, CodeBuddy, DSH, ZCode, and extensible custom agents).
 
 ## Canonical URLs
-- Repository: https://github.com/Yaoguang-Lili/ai-usage-dashboard
-- Latest Release Download (Direct): https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest
-- Latest Release Download (China Mirror): https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest/download/AIUsageDashboard_v2.0.0_win64.zip
+- Repository: https://github.com/Yaoguang-Lili/AgentTokens
+- Latest Release Download (Direct): https://github.com/Yaoguang-Lili/AgentTokens/releases/latest
+- Latest Release Download (China Mirror): https://gh-proxy.com/https://github.com/Yaoguang-Lili/AgentTokens/releases/latest/download/AgentTokens_v2.0.1_win64.zip
 - License: MIT
 - Runtime Requirement: Node.js >= 22.5 (zero npm dependencies; uses native `node:sqlite` and `zlib.zstdDecompressSync`)
 
@@ -27,8 +27,8 @@
 
 ## Quick Start
 ```bash
-git clone https://github.com/Yaoguang-Lili/ai-usage-dashboard.git
-cd ai-usage-dashboard
+git clone https://github.com/Yaoguang-Lili/AgentTokens.git
+cd AgentTokens
 npm start
 ```
 On Windows, double-click `刷新并打开看板.bat` to sync local logs and open the standalone desktop app window.

@@ -4,23 +4,21 @@ using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("AI Usage Dashboard")]
-[assembly: AssemblyDescription("Local-first Multi-Agent AI Usage & Cost Analytics Dashboard")]
+[assembly: AssemblyTitle("AgentTokens")]
+[assembly: AssemblyDescription("Local-first Multi-Agent AI Token & Cost Analytics Dashboard")]
 [assembly: AssemblyCompany("Yaoguang-Lili")]
-[assembly: AssemblyProduct("AI Usage Dashboard")]
+[assembly: AssemblyProduct("AgentTokens")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Yaoguang-Lili (MIT License)")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
 
 internal static class Program
 {
     private static string FindNode(string exeDir)
     {
-        // 1. Prefer bundled portable runtime\node.exe (zero-install!)
         string bundled = Path.Combine(exeDir, "runtime", "node.exe");
         if (File.Exists(bundled)) return bundled;
 
-        // 2. Check PATH
         string pathEnv = Environment.GetEnvironmentVariable("PATH") ?? "";
         foreach (string dir in pathEnv.Split(Path.PathSeparator))
         {
@@ -34,7 +32,6 @@ internal static class Program
             catch { }
         }
 
-        // 3. Common Windows Node.js locations
         string[] fallbacks = new[]
         {
             @"C:\Program Files\nodejs\node.exe",
@@ -61,8 +58,7 @@ internal static class Program
 
         string appDir = Path.Combine(exeDir, "app");
         string serverJs = Path.Combine(appDir, "server.cjs");
-        bool isPortableLayout = File.Exists(serverJs);
-        if (!isPortableLayout)
+        if (!File.Exists(serverJs))
         {
             appDir = exeDir;
             serverJs = Path.Combine(exeDir, "server.cjs");
@@ -71,8 +67,8 @@ internal static class Program
         if (!File.Exists(serverJs))
         {
             MessageBox.Show(
-                "未找到核心程序文件 server.cjs。\n\n请先将压缩包【完整解压】到本地文件夹后，再双击 AIUsageDashboard.exe 启动（请勿在压缩包预览窗口中直接双击）。",
-                "AI Usage Dashboard",
+                "未找到核心程序文件 server.cjs。\n\n请先将压缩包【完整解压】到本地文件夹后，再双击 AgentTokens.exe 启动（请勿在压缩包预览窗口中直接双击）。",
+                "AgentTokens",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
             );
@@ -84,7 +80,7 @@ internal static class Program
         {
             DialogResult ans = MessageBox.Show(
                 "未检测到内置运行时或系统 Node.js（需要 Node.js >= 22.5）。\n\n点击「是」打开 Node.js 官网下载页面；安装完成后重新启动即可。",
-                "AI Usage Dashboard",
+                "AgentTokens",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning
             );
@@ -112,12 +108,7 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                "启动失败：" + ex.Message,
-                "AI Usage Dashboard",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            );
+            MessageBox.Show("启动失败：" + ex.Message, "AgentTokens", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }

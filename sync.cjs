@@ -1297,7 +1297,7 @@ function run() {
   const payload = buildDailyAggregates(records, prices, loadModelAliases(cfg));
   payload.appVersion = String(pkg.version || "2.0.0").replace(/^v/i, "");
   payload.author = typeof pkg.author === "string" ? pkg.author : (pkg.author?.name || "Yaoguang-Lili");
-  payload.homepage = String(pkg.homepage || "https://github.com/Yaoguang-Lili/ai-usage-dashboard");
+  payload.homepage = String(pkg.homepage || "https://github.com/Yaoguang-Lili/AgentTokens");
   payload.rootDir = ROOT_DIR;
   payload.updater = cfg.updater || { repo: "", mirrorMode: "auto", customMirror: "" };
   payload.detectedTools = detectLocalAgents(new Set(Object.keys(stats)));

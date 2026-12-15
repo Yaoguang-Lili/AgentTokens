@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Usage Dashboard · AI 用量独立看板</title>
+<title>AgentTokens · 多端 AI 用量看板</title>
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2338bdf8'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%232563eb'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%234f46e5'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D'2'%20y%3D'2'%20width%3D'60'%20height%3D'60'%20rx%3D'15'%20fill%3D'url(%23g)'%2F%3E%3Crect%20x%3D'16'%20y%3D'34'%20width%3D'7.5'%20height%3D'15'%20rx%3D'3'%20fill%3D'%23fff'%20fill-opacity%3D'.88'%2F%3E%3Crect%20x%3D'28.25'%20y%3D'26'%20width%3D'7.5'%20height%3D'23'%20rx%3D'3'%20fill%3D'%23fff'%20fill-opacity%3D'.95'%2F%3E%3Crect%20x%3D'40.5'%20y%3D'17'%20width%3D'7.5'%20height%3D'32'%20rx%3D'3'%20fill%3D'%23fff'%2F%3E%3Cpath%20d%3D'M20%2014c.5%204.5%201.8%205.8%206.3%206.3-4.5.5-5.8%201.8-6.3%206.3-.5-4.5-1.8-5.8-6.3-6.3%204.5-.5%205.8-1.8%206.3-6.3z'%20fill%3D'%23fff'%2F%3E%3C%2Fsvg%3E" />
 <meta name="dsh-design" content="web" />
@@ -693,11 +693,11 @@
 <div class="container">
   <div class="topbar anim-in">
     <div class="brand-wrap">
-      <div class="brand-logo" id="brandLogoBtn" title="关于 AI Usage Dashboard"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
+      <div class="brand-logo" id="brandLogoBtn" title="关于 AgentTokens"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
       <div class="title-block">
         <div class="title-row">
-          <h1>AI 用量独立看板</h1>
-          <button type="button" class="ver-pill" id="appVerBadge" title="查看版本与版权信息">v2.0.0</button>
+          <h1>AgentTokens</h1>
+          <button type="button" class="ver-pill" id="appVerBadge" title="查看版本与版权信息">v2.0.1</button>
           <span class="brand-orb" title="本地实时归档已就绪" aria-hidden="true"></span>
         </div>
         <div class="sub" id="metaSub">加载中...</div>
@@ -891,7 +891,7 @@
 
   <footer class="app-footer anim-in anim-d7">
     <div class="footer-left">
-      <span id="footerProduct">AI Usage Dashboard v2.0.0</span>
+      <span id="footerProduct">AgentTokens v2.0.1</span>
       <span class="footer-sep">·</span>
       <span>100% 本地隐私运行</span>
     </div>
@@ -900,7 +900,7 @@
       <span class="footer-sep">·</span>
       <span>MIT License</span>
       <span class="footer-sep">·</span>
-      <a id="footerRepoLink" href="https://github.com/Yaoguang-Lili/ai-usage-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a id="footerRepoLink" href="https://github.com/Yaoguang-Lili/AgentTokens" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep">·</span>
       <a href="#about" id="footerAboutLink">关于</a>
     </div>
@@ -911,13 +911,13 @@
 <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
   <div class="modal-card" style="max-width:520px;">
     <div class="modal-head">
-      <div class="modal-title" id="aboutModalTitle">关于 AI Usage Dashboard</div>
+      <div class="modal-title" id="aboutModalTitle">关于 AgentTokens</div>
       <button type="button" class="modal-close" data-close-modal="aboutModal" aria-label="关闭">×</button>
     </div>
     <div class="about-hero">
       <div class="about-logo"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
       <div>
-        <div style="font-size:17px;font-weight:800;color:var(--text);">AI Usage Dashboard · AI 用量独立看板</div>
+        <div style="font-size:17px;font-weight:800;color:var(--text);">AgentTokens · 多端 AI 用量看板</div>
         <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">零依赖、100% 本地运行的多 Agent AI 用量与费用统计桌面软件</div>
       </div>
     </div>
@@ -930,7 +930,7 @@
     <div class="status-box" style="font-size:12px;">Copyright © 2026 Yaoguang-Lili. All rights reserved under the MIT License.
 所有日志均在本地只读扫描并永久归档，不读取聊天正文，不上传任何隐私数据。</div>
     <div class="modal-actions">
-      <a class="btn-outline" id="aboutRepoBtn" href="https://github.com/Yaoguang-Lili/ai-usage-dashboard" target="_blank" rel="noopener noreferrer" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:12.5px;">访问 GitHub 主页</a>
+      <a class="btn-outline" id="aboutRepoBtn" href="https://github.com/Yaoguang-Lili/AgentTokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:12.5px;">访问 GitHub 主页</a>
       <button type="button" class="btn-primary" id="aboutCheckUpdateBtn">检查更新</button>
     </div>
   </div>
@@ -1049,7 +1049,7 @@
     <div class="form-grid">
       <div class="form-field full">
         <label for="updRepo">GitHub 仓库（格式：用户名/仓库名）</label>
-        <input type="text" id="updRepo" placeholder="例如：yourname/ai-usage-dashboard" />
+        <input type="text" id="updRepo" placeholder="例如：Yaoguang-Lili/AgentTokens" />
       </div>
       <div class="form-field">
         <label for="updMirrorMode">下载加速线路</label>
@@ -1829,13 +1829,13 @@ function getUpdFormValues() {
 function initUpdateModal() {
   const ver = DATA.appVersion || "2.0.0";
   const author = DATA.author || "Yaoguang-Lili";
-  const homepage = DATA.homepage || "https://github.com/Yaoguang-Lili/ai-usage-dashboard";
+  const homepage = DATA.homepage || "https://github.com/Yaoguang-Lili/AgentTokens";
   document.getElementById("appVerBadge").textContent = "v" + ver;
   document.getElementById("updCurVer").textContent = "v" + ver;
   document.getElementById("aboutVer").textContent = "v" + ver;
   document.getElementById("aboutAuthor").textContent = author;
   document.getElementById("aboutMode").textContent = IS_LOCAL_SERVER ? "本地桌面应用（可同步 / 更新）" : "离线静态报告模式";
-  document.getElementById("footerProduct").textContent = "AI Usage Dashboard v" + ver;
+  document.getElementById("footerProduct").textContent = "AgentTokens v" + ver;
   document.getElementById("footerCopy").textContent = "Copyright © 2026 " + author;
   document.getElementById("footerRepoLink").href = homepage;
   document.getElementById("aboutRepoBtn").href = homepage;
@@ -2096,7 +2096,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `ai-usage_${state.startDate || "all"}_${state.endDate || todayStr()}.csv`;
+  a.download = `agenttokens_${state.startDate || "all"}_${state.endDate || todayStr()}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();

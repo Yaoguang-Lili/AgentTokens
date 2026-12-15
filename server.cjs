@@ -97,7 +97,7 @@ async function isAlreadyRunning() {
     const r = await fetch(`http://${HOST}:${PORT}/api/health`, { signal: AbortSignal.timeout(900) });
     if (!r.ok) return false;
     const j = await r.json();
-    return Boolean(j && j.app === "ai-usage-dashboard");
+    return Boolean(j && (j.app === "agenttokens" || j.app === "ai-usage-dashboard"));
   } catch {
     return false;
   }
@@ -122,7 +122,7 @@ function createServer() {
       if (req.method === "GET" && pathname === "/api/health") {
         return sendJson(res, 200, {
           ok: true,
-          app: "ai-usage-dashboard",
+          app: "agenttokens",
           version: updater.getCurrentVersion(),
           author: "Yaoguang-Lili",
           userDir: USER_DIR,
@@ -204,7 +204,7 @@ async function main() {
   const server = createServer();
   server.listen(PORT, HOST, () => {
     const url = `http://${HOST}:${PORT}/`;
-    console.log(`AI Usage Dashboard v${updater.getCurrentVersion()} running at ${url}`);
+    console.log(`AgentTokens v${updater.getCurrentVersion()} running at ${url}`);
     if (shouldOpen) openAppWindow(url);
   });
 }
