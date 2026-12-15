@@ -28,6 +28,7 @@ const UPDATABLE_FILES = [
   "README.md",
   ".gitignore",
   "刷新并打开看板.bat",
+  "launch.vbs",
   "刷新并打开看板.vbs",
   "sync-silent.vbs",
   "scanners/README.md",

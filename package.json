@@ -1,6 +1,6 @@
 {
   "name": "ai-usage-dashboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "本地多 Agent AI 用量统计独立看板（自动扫描 + AI 扩展提示词 + GitHub/国内镜像一键更新）",
   "main": "server.cjs",
   "scripts": {

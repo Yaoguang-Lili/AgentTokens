@@ -29,7 +29,7 @@
 
 ### 方式一：直接下载压缩包（推荐小白 / Windows 用户）
 - **GitHub 官方下载**：👉 [Releases 最新版下载](https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest)
-- **国内高速镜像下载**：👉 [gh-proxy.com 加速直链（v1.0.0）](https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest/download/ai-usage-v1.0.0.zip)
+- **国内高速镜像下载**：👉 [gh-proxy.com 加速直链（v1.0.1）](https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest/download/ai-usage-v1.0.1.zip)
 
 解压后双击 **`刷新并打开看板.bat`**（或 **`刷新并打开看板.vbs`**），即可自动扫描本机所有 AI 工具日志，并以独立桌面应用窗口打开。
 
