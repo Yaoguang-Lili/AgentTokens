@@ -1,0 +1,77 @@
+{
+  "comment": "首次运行若缺少 config.json 会自动从本模板生成。任何目录不存在时会自动跳过，已归档历史数据永不丢失。",
+  "updater": {
+    "repo": "Yaoguang-Lili/ai-usage-dashboard",
+    "mirrorMode": "auto",
+    "customMirror": "",
+    "mirrors": [
+      {
+        "id": "gh-proxy",
+        "name": "gh-proxy.com",
+        "prefix": "https://gh-proxy.com/"
+      },
+      {
+        "id": "ghfast",
+        "name": "ghfast.top",
+        "prefix": "https://ghfast.top/"
+      },
+      {
+        "id": "ghproxy-net",
+        "name": "ghproxy.net",
+        "prefix": "https://ghproxy.net/"
+      }
+    ]
+  },
+  "sources": {
+    "zcode": {
+      "enabled": true,
+      "dbPath": "${USERPROFILE}\\.zcode\\cli\\db\\db.sqlite",
+      "providerConfigPath": "${USERPROFILE}\\.zcode\\v2\\provider_config.json"
+    },
+    "dsh": {
+      "enabled": true,
+      "sessionsDir": "${USERPROFILE}\\.dsh\\sessions"
+    },
+    "claude": {
+      "enabled": true,
+      "projectsDir": "${USERPROFILE}\\.claude\\projects"
+    },
+    "antigravity": {
+      "enabled": true,
+      "searchRoots": [
+        "${USERPROFILE}\\.gemini\\antigravity\\conversations",
+        "${USERPROFILE}\\.gemini\\antigravity-cli\\conversations",
+        "${USERPROFILE}\\.t3\\userdata\\providers\\antigravity"
+      ]
+    },
+    "codex": {
+      "enabled": true,
+      "sessionsDir": "${USERPROFILE}\\.codex\\sessions",
+      "archivedSessionsDir": "${USERPROFILE}\\.codex\\archived_sessions"
+    },
+    "codebuddy": {
+      "enabled": true,
+      "dataDirs": [
+        "${LOCALAPPDATA}\\CodeBuddyExtension\\Data"
+      ]
+    }
+  },
+  "modelAliases": [
+    {
+      "app": "ZCode",
+      "model": "unknown",
+      "as": "glm-5.3"
+    },
+    {
+      "app": "CodeBuddy (VSCode)",
+      "model": "auto",
+      "as": "deepseek-flash"
+    },
+    {
+      "app": "Codex",
+      "model": "chat-lite",
+      "as": "deepseek-flash"
+    }
+  ],
+  "subscriptions": []
+}

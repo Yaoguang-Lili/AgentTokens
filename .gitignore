@@ -1,0 +1,11 @@
+# Private user usage data & local state (NEVER commit to GitHub)
+data/
+backups/
+release/
+config.json
+dashboard.html
+page-settings.json
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
