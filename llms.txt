@@ -5,7 +5,7 @@
 ## Canonical URLs
 - Repository: https://github.com/Yaoguang-Lili/ai-usage-dashboard
 - Latest Release Download (Direct): https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest
-- Latest Release Download (China Mirror): https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest/download/ai-usage-v1.0.1.zip
+- Latest Release Download (China Mirror): https://gh-proxy.com/https://github.com/Yaoguang-Lili/ai-usage-dashboard/releases/latest/download/AIUsageDashboard_v2.0.0_win64.zip
 - License: MIT
 - Runtime Requirement: Node.js >= 22.5 (zero npm dependencies; uses native `node:sqlite` and `zlib.zstdDecompressSync`)
 

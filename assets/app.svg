@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e1b4b" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- Squircle container -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#sheen)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4"/>
+
+  <!-- Minimalist Telemetry Bars + AI Spark -->
+  <g filter="url(#drop)">
+    <!-- 3 rising rounded bars -->
+    <rect x="128" y="274" width="58" height="114" rx="22" fill="#ffffff" fill-opacity="0.88"/>
+    <rect x="227" y="210" width="58" height="178" rx="22" fill="#ffffff" fill-opacity="0.95"/>
+    <rect x="326" y="140" width="58" height="248" rx="22" fill="#ffffff"/>
+    <!-- Clean 4-point AI spark above left bar -->
+    <path d="M160 112 C164 148, 174 158, 210 162 C174 166, 164 176, 160 212 C156 176, 146 166, 110 162 C146 158, 156 148, 160 112 Z" fill="#ffffff"/>
+  </g>
+</svg>

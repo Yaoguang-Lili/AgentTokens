@@ -4,11 +4,13 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
-const ROOT_DIR = __dirname;
-const PKG_PATH = path.join(ROOT_DIR, "package.json");
-const CONFIG_PATH = path.join(ROOT_DIR, "config.json");
-const BACKUPS_DIR = path.join(ROOT_DIR, "backups");
-const TMP_DIR = path.join(ROOT_DIR, "data", ".tmp", "update");
+const APP_DIR = __dirname;
+const USER_DIR = process.env.AI_USAGE_HOME ? path.resolve(process.env.AI_USAGE_HOME) : APP_DIR;
+const ROOT_DIR = APP_DIR;
+const PKG_PATH = path.join(APP_DIR, "package.json");
+const CONFIG_PATH = path.join(USER_DIR, "config.json");
+const BACKUPS_DIR = path.join(USER_DIR, "backups");
+const TMP_DIR = path.join(USER_DIR, "data", ".tmp", "update");
 
 const DEFAULT_MIRRORS = [
   { id: "gh-proxy", name: "gh-proxy.com", prefix: "https://gh-proxy.com/" },
@@ -31,6 +33,11 @@ const UPDATABLE_FILES = [
   "launch.vbs",
   "刷新并打开看板.vbs",
   "sync-silent.vbs",
+  "assets/app.svg",
+  "assets/app.png",
+  "assets/app.ico",
+  "LICENSE",
+  "llms.txt",
   "scanners/README.md",
   "scripts/pack-release.cjs",
   "test/sync.test.cjs",
@@ -198,7 +205,7 @@ async function checkForUpdate(overrideCfg = {}) {
       } else if (data && data.tag_name) {
         const ver = String(data.tag_name).replace(/^v/i, "");
         const zipAsset = Array.isArray(data.assets)
-          ? data.assets.find((a) => a && typeof a.browser_download_url === "string" && /\.zip$/i.test(a.name || ""))
+          ? (data.assets.find((a) => a && typeof a.browser_download_url === "string" && /-lite\.zip$/i.test(a.name || "")) || data.assets.find((a) => a && typeof a.browser_download_url === "string" && /\.zip$/i.test(a.name || "")))
           : null;
         release = {
           tagName: data.tag_name,
@@ -243,10 +250,12 @@ async function checkForUpdate(overrideCfg = {}) {
 
 function findExtractedRoot(extractDir) {
   if (fs.existsSync(path.join(extractDir, "sync.cjs"))) return extractDir;
+  if (fs.existsSync(path.join(extractDir, "app", "sync.cjs"))) return path.join(extractDir, "app");
   for (const ent of fs.readdirSync(extractDir, { withFileTypes: true })) {
     if (ent.isDirectory()) {
       const sub = path.join(extractDir, ent.name);
       if (fs.existsSync(path.join(sub, "sync.cjs"))) return sub;
+      if (fs.existsSync(path.join(sub, "app", "sync.cjs"))) return path.join(sub, "app");
     }
   }
   return null;
@@ -329,7 +338,8 @@ async function applyUpdate(overrideCfg = {}) {
 
   // 更新后自动执行一次同步，刷新 dashboard.html
   const syncRes = spawnSync(process.execPath, [path.join(ROOT_DIR, "sync.cjs")], {
-    cwd: ROOT_DIR,
+    cwd: USER_DIR,
+    env: { ...process.env, AI_USAGE_HOME: USER_DIR },
     encoding: "utf8",
     windowsHide: true,
     timeout: 60000,

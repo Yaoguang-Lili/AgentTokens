@@ -6,17 +6,19 @@ const os = require("node:os");
 const zlib = require("node:zlib");
 const { DatabaseSync } = require("node:sqlite");
 
-const ROOT_DIR = __dirname;
-const CONFIG_PATH = path.join(ROOT_DIR, "config.json");
-const CONFIG_EXAMPLE_PATH = path.join(ROOT_DIR, "config.example.json");
-const PKG_PATH = path.join(ROOT_DIR, "package.json");
-const SCANNERS_DIR = path.join(ROOT_DIR, "scanners");
-const PRICES_PATH = path.join(ROOT_DIR, "prices.json");
-const DATA_DIR = path.join(ROOT_DIR, "data");
+const APP_DIR = __dirname;
+const USER_DIR = process.env.AI_USAGE_HOME ? path.resolve(process.env.AI_USAGE_HOME) : APP_DIR;
+const ROOT_DIR = USER_DIR;
+const CONFIG_PATH = path.join(USER_DIR, "config.json");
+const CONFIG_EXAMPLE_PATH = path.join(APP_DIR, "config.example.json");
+const PKG_PATH = path.join(APP_DIR, "package.json");
+const SCANNERS_DIRS = USER_DIR === APP_DIR ? [path.join(APP_DIR, "scanners")] : [path.join(USER_DIR, "scanners"), path.join(APP_DIR, "scanners")];
+const PRICES_PATH = fs.existsSync(path.join(USER_DIR, "prices.json")) ? path.join(USER_DIR, "prices.json") : path.join(APP_DIR, "prices.json");
+const DATA_DIR = path.join(USER_DIR, "data");
 const ARCHIVE_PATH = path.join(DATA_DIR, "archive.json");
 const SCAN_CACHE_PATH = path.join(DATA_DIR, "scan-cache.json");
-const TEMPLATE_PATH = path.join(ROOT_DIR, "template.html");
-const DASHBOARD_PATH = path.join(ROOT_DIR, "dashboard.html");
+const TEMPLATE_PATH = path.join(APP_DIR, "template.html");
+const DASHBOARD_PATH = path.join(USER_DIR, "dashboard.html");
 const TMP_DIR = path.join(DATA_DIR, ".tmp");
 const LOCK_PATH = path.join(DATA_DIR, ".sync.lock");
 
@@ -1174,11 +1176,13 @@ function main() {
 }
 
 function loadCustomScanners() {
-  if (!fs.existsSync(SCANNERS_DIR)) return [];
   const out = [];
-  for (const ent of fs.readdirSync(SCANNERS_DIR, { withFileTypes: true })) {
-    if (!ent.isFile() || !ent.name.endsWith(".cjs")) continue;
-    const full = path.join(SCANNERS_DIR, ent.name);
+  const seenIds = new Set();
+  for (const dir of SCANNERS_DIRS) {
+    if (!fs.existsSync(dir)) continue;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!ent.isFile() || !ent.name.endsWith(".cjs")) continue;
+      const full = path.join(dir, ent.name);
     try {
       const mod = require(full);
       if (mod && typeof mod.id === "string" && typeof mod.scan === "function") {
@@ -1189,9 +1193,10 @@ function loadCustomScanners() {
           scan: mod.scan,
         });
       }
-    } catch {}
+      } catch {}
+    }
   }
-  return out;
+  return out.filter((x) => { if (seenIds.has(x.id)) return false; seenIds.add(x.id); return true; });
 }
 
 function detectLocalAgents(configuredIds) {
@@ -1290,7 +1295,9 @@ function run() {
 
   const pkg = loadJson(PKG_PATH, {}) || {};
   const payload = buildDailyAggregates(records, prices, loadModelAliases(cfg));
-  payload.appVersion = String(pkg.version || "1.0.0").replace(/^v/i, "");
+  payload.appVersion = String(pkg.version || "2.0.0").replace(/^v/i, "");
+  payload.author = typeof pkg.author === "string" ? pkg.author : (pkg.author?.name || "Yaoguang-Lili");
+  payload.homepage = String(pkg.homepage || "https://github.com/Yaoguang-Lili/ai-usage-dashboard");
   payload.rootDir = ROOT_DIR;
   payload.updater = cfg.updater || { repo: "", mirrorMode: "auto", customMirror: "" };
   payload.detectedTools = detectLocalAgents(new Set(Object.keys(stats)));

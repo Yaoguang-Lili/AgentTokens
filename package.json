@@ -1,7 +1,7 @@
 {
   "name": "ai-usage-dashboard",
-  "version": "1.0.1",
-  "description": "本地多 Agent AI 用量统计独立看板（自动扫描 + AI 扩展提示词 + GitHub/国内镜像一键更新）",
+  "version": "2.0.0",
+  "description": "Local-first desktop AI usage & cost analytics product for multi-agent coding tools (Claude Code, Codex, Antigravity, CodeBuddy, Cursor) · 本地多 Agent AI 用量与费用统计桌面软件",
   "main": "server.cjs",
   "scripts": {
     "start": "node server.cjs --open",
@@ -10,7 +10,9 @@
     "test": "node --test test/sync.test.cjs",
     "pack": "node scripts/pack-release.cjs",
     "update:check": "node updater.cjs --check",
-    "update:apply": "node updater.cjs --apply"
+    "update:apply": "node updater.cjs --apply",
+    "build:exe": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-exe.ps1",
+    "pack:lite": "node scripts/pack-release.cjs --lite-only"
   },
   "engines": {
     "node": ">=22.5.0"
@@ -20,5 +22,6 @@
     "type": "git",
     "url": "https://github.com/Yaoguang-Lili/ai-usage-dashboard.git"
   },
-  "homepage": "https://github.com/Yaoguang-Lili/ai-usage-dashboard"
+  "homepage": "https://github.com/Yaoguang-Lili/ai-usage-dashboard",
+  "author": "Yaoguang-Lili"
 }

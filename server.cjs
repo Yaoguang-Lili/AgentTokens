@@ -6,15 +6,18 @@ const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
 const updater = require("./updater.cjs");
 
-const ROOT_DIR = __dirname;
-const DASHBOARD_PATH = path.join(ROOT_DIR, "dashboard.html");
-const SYNC_SCRIPT = path.join(ROOT_DIR, "sync.cjs");
+const APP_DIR = __dirname;
+const USER_DIR = process.env.AI_USAGE_HOME ? path.resolve(process.env.AI_USAGE_HOME) : APP_DIR;
+const DASHBOARD_PATH = path.join(USER_DIR, "dashboard.html");
+const SYNC_SCRIPT = path.join(APP_DIR, "sync.cjs");
+const ASSETS_DIR = path.join(APP_DIR, "assets");
 const PORT = Number(process.env.AI_USAGE_PORT || 18765);
 const HOST = "127.0.0.1";
 
 function runSync() {
   const res = spawnSync(process.execPath, [SYNC_SCRIPT], {
-    cwd: ROOT_DIR,
+    cwd: USER_DIR,
+    env: { ...process.env, AI_USAGE_HOME: USER_DIR },
     encoding: "utf8",
     windowsHide: true,
     timeout: 60000,
@@ -37,11 +40,11 @@ function openAppWindow(url) {
   ];
   const exe = browsers.find((b) => fs.existsSync(b));
   if (exe) {
-    const child = spawn(exe, [`--app=${url}`, "--window-size=1360,880"], {
-      detached: true,
-      stdio: "ignore",
-      windowsHide: false,
-    });
+    const child = spawn(
+      exe,
+      [`--app=${url}`, "--window-size=1380,880", "--no-first-run", "--no-default-browser-check"],
+      { detached: true, stdio: "ignore", windowsHide: false }
+    );
     child.unref();
     return true;
   }
@@ -65,7 +68,7 @@ function readBodyJson(req) {
       if (!raw.trim()) return resolve({});
       try {
         resolve(JSON.parse(raw));
-      } catch (e) {
+      } catch {
         reject(new Error("Invalid JSON"));
       }
     });
@@ -80,6 +83,13 @@ function sendJson(res, code, obj) {
     "Cache-Control": "no-store",
   });
   res.end(body);
+}
+
+function sendStatic(res, filePath, contentType) {
+  if (!fs.existsSync(filePath)) return sendJson(res, 404, { ok: false, error: "Not found" });
+  const buf = fs.readFileSync(filePath);
+  res.writeHead(200, { "Content-Type": contentType, "Cache-Control": "public, max-age=3600" });
+  res.end(buf);
 }
 
 async function isAlreadyRunning() {
@@ -99,11 +109,23 @@ function createServer() {
     const pathname = urlObj.pathname;
 
     try {
+      if (req.method === "GET" && pathname === "/favicon.ico") {
+        return sendStatic(res, path.join(ASSETS_DIR, "app.ico"), "image/x-icon");
+      }
+      if (req.method === "GET" && pathname === "/assets/app.svg") {
+        return sendStatic(res, path.join(ASSETS_DIR, "app.svg"), "image/svg+xml; charset=utf-8");
+      }
+      if (req.method === "GET" && pathname === "/assets/app.png") {
+        return sendStatic(res, path.join(ASSETS_DIR, "app.png"), "image/png");
+      }
+
       if (req.method === "GET" && pathname === "/api/health") {
         return sendJson(res, 200, {
           ok: true,
           app: "ai-usage-dashboard",
           version: updater.getCurrentVersion(),
+          author: "Yaoguang-Lili",
+          userDir: USER_DIR,
           pid: process.pid,
         });
       }

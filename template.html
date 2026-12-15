@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI 用量独立看板</title>
+<title>AI Usage Dashboard · AI 用量独立看板</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2338bdf8'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%232563eb'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%234f46e5'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D'2'%20y%3D'2'%20width%3D'60'%20height%3D'60'%20rx%3D'15'%20fill%3D'url(%23g)'%2F%3E%3Crect%20x%3D'16'%20y%3D'34'%20width%3D'7.5'%20height%3D'15'%20rx%3D'3'%20fill%3D'%23fff'%20fill-opacity%3D'.88'%2F%3E%3Crect%20x%3D'28.25'%20y%3D'26'%20width%3D'7.5'%20height%3D'23'%20rx%3D'3'%20fill%3D'%23fff'%20fill-opacity%3D'.95'%2F%3E%3Crect%20x%3D'40.5'%20y%3D'17'%20width%3D'7.5'%20height%3D'32'%20rx%3D'3'%20fill%3D'%23fff'%2F%3E%3Cpath%20d%3D'M20%2014c.5%204.5%201.8%205.8%206.3%206.3-4.5.5-5.8%201.8-6.3%206.3-.5-4.5-1.8-5.8-6.3-6.3%204.5-.5%205.8-1.8%206.3-6.3z'%20fill%3D'%23fff'%2F%3E%3C%2Fsvg%3E" />
 <meta name="dsh-design" content="web" />
 <style>
   :root {
@@ -146,28 +148,59 @@
   .anim-d6 { animation-delay: 0.24s; }
   .anim-d7 { animation-delay: 0.28s; }
 
-  /* Header */
+  /* App Header Shell */
   .topbar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 14px 18px;
-    padding: 2px 2px 0;
+    padding: 14px 18px;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
   }
-  .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .title-block h1 {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    justify-content: center;
+    box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.42);
+    cursor: pointer;
+    transition: transform 0.38s var(--spring), box-shadow 0.25s ease;
+  }
+  .brand-logo:hover {
+    transform: scale(1.07) rotate(-2.5deg);
+    box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.52);
+  }
+  .brand-logo svg { width: 40px; height: 40px; display: block; border-radius: 11px; }
+  .title-block { min-width: 0; }
+  .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .title-block h1 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     color: var(--text);
+    line-height: 1.2;
   }
   .brand-orb {
-    width: 10px;
-    height: 10px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--green);
     display: inline-block;
@@ -177,7 +210,7 @@
   .ver-pill {
     display: inline-flex;
     align-items: center;
-    height: 22px;
+    height: 21px;
     padding: 0 8px;
     border-radius: 999px;
     font-size: 11px;
@@ -185,8 +218,36 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color: var(--accent);
     background: var(--accent-soft);
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    cursor: pointer;
+    transition: transform 0.3s var(--spring), background-color 0.18s ease;
   }
+  .ver-pill:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .app-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 4px 2px;
+    margin-top: 2px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-left, .footer-right { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-footer a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.16s ease; }
+  .app-footer a:hover { color: var(--accent); }
+  .footer-sep { opacity: 0.45; }
+  .about-hero { display: flex; align-items: center; gap: 16px; padding: 6px 0; }
+  .about-logo { width: 56px; height: 56px; flex-shrink: 0; border-radius: 15px; box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.45); }
+  .about-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .about-kv {
+    padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .about-kv span { font-size: 11px; color: var(--muted); }
+  .about-kv b { font-size: 12.5px; color: var(--text); font-weight: 600; }
   .title-block .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .source-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
   .detected-banner {
@@ -383,9 +444,10 @@
   .kpi-card:active { transform: translateY(-1px) scale(0.985); }
   .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .kpi-icon {
-    width: 30px; height: 30px; border-radius: 9px;
+    width: 32px; height: 32px; border-radius: 10px;
     display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface-2); border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--kpi-accent, var(--accent)) 13%, var(--surface-2));
+    border: 1px solid color-mix(in srgb, var(--kpi-accent, var(--accent)) 26%, transparent);
     color: var(--kpi-accent, var(--accent)); flex-shrink: 0;
     transition: transform 0.38s var(--spring);
   }
@@ -630,15 +692,19 @@
 <body>
 <div class="container">
   <div class="topbar anim-in">
-    <div class="title-block">
-      <div class="title-row">
-        <h1><span class="brand-orb" aria-hidden="true"></span>AI 用量独立看板</h1>
-        <span class="ver-pill" id="appVerBadge">v1.0.0</span>
-      </div>
-      <div class="sub" id="metaSub">加载中...</div>
-      <div class="source-row">
-        <details class="sub"><summary id="sourceSummary"></summary><div id="sourceList"></div></details>
-        <button class="detected-banner" id="detectedBanner" style="display:none;" type="button"></button>
+    <div class="brand-wrap">
+      <div class="brand-logo" id="brandLogoBtn" title="关于 AI Usage Dashboard"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
+      <div class="title-block">
+        <div class="title-row">
+          <h1>AI 用量独立看板</h1>
+          <button type="button" class="ver-pill" id="appVerBadge" title="查看版本与版权信息">v2.0.0</button>
+          <span class="brand-orb" title="本地实时归档已就绪" aria-hidden="true"></span>
+        </div>
+        <div class="sub" id="metaSub">加载中...</div>
+        <div class="source-row">
+          <details class="sub"><summary id="sourceSummary"></summary><div id="sourceList"></div></details>
+          <button class="detected-banner" id="detectedBanner" style="display:none;" type="button"></button>
+        </div>
       </div>
     </div>
 
@@ -820,6 +886,52 @@
         </thead>
         <tbody id="modelTbody"></tbody>
       </table>
+    </div>
+  </div>
+
+  <footer class="app-footer anim-in anim-d7">
+    <div class="footer-left">
+      <span id="footerProduct">AI Usage Dashboard v2.0.0</span>
+      <span class="footer-sep">·</span>
+      <span>100% 本地隐私运行</span>
+    </div>
+    <div class="footer-right">
+      <span id="footerCopy">Copyright © 2026 Yaoguang-Lili</span>
+      <span class="footer-sep">·</span>
+      <span>MIT License</span>
+      <span class="footer-sep">·</span>
+      <a id="footerRepoLink" href="https://github.com/Yaoguang-Lili/ai-usage-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep">·</span>
+      <a href="#about" id="footerAboutLink">关于</a>
+    </div>
+  </footer>
+</div>
+
+<!-- 关于与版权弹窗 -->
+<div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+  <div class="modal-card" style="max-width:520px;">
+    <div class="modal-head">
+      <div class="modal-title" id="aboutModalTitle">关于 AI Usage Dashboard</div>
+      <button type="button" class="modal-close" data-close-modal="aboutModal" aria-label="关闭">×</button>
+    </div>
+    <div class="about-hero">
+      <div class="about-logo"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
+      <div>
+        <div style="font-size:17px;font-weight:800;color:var(--text);">AI Usage Dashboard · AI 用量独立看板</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">零依赖、100% 本地运行的多 Agent AI 用量与费用统计桌面软件</div>
+      </div>
+    </div>
+    <div class="about-meta-grid">
+      <div class="about-kv"><span>当前版本</span><b id="aboutVer">v2.0.0</b></div>
+      <div class="about-kv"><span>开发者 / 版权归属</span><b id="aboutAuthor">Yaoguang-Lili</b></div>
+      <div class="about-kv"><span>开源协议</span><b>MIT License</b></div>
+      <div class="about-kv"><span>运行模式</span><b id="aboutMode">本地桌面应用</b></div>
+    </div>
+    <div class="status-box" style="font-size:12px;">Copyright © 2026 Yaoguang-Lili. All rights reserved under the MIT License.
+所有日志均在本地只读扫描并永久归档，不读取聊天正文，不上传任何隐私数据。</div>
+    <div class="modal-actions">
+      <a class="btn-outline" id="aboutRepoBtn" href="https://github.com/Yaoguang-Lili/ai-usage-dashboard" target="_blank" rel="noopener noreferrer" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:12.5px;">访问 GitHub 主页</a>
+      <button type="button" class="btn-primary" id="aboutCheckUpdateBtn">检查更新</button>
     </div>
   </div>
 </div>
@@ -1360,7 +1472,8 @@ function renderChart(rows, colorMap) {
           .map((pt) => {
             const col = pt.s === "其他" ? "#64748b" : (colorMap.get(pt.s) || PALETTE[0]);
             const valStr = state.metric === "cost" ? fmtCost(pt.v) : fmtNum(pt.v);
-            return `<div class="tt-row"><span class="tt-name"><span class="dot" style="background:${col}"></span>${esc(pt.s)}</span><span class="tt-val">${valStr}</span></div>`;
+            const share = ds.tot > 0 ? ` (${(pt.v * 100 / ds.tot).toFixed(0)}%)` : "";
+            return `<div class="tt-row"><span class="tt-name"><span class="dot" style="background:${col}"></span>${esc(pt.s)}</span><span class="tt-val">${valStr}<span style="color:var(--muted);font-weight:500;">${share}</span></span></div>`;
           })
           .join("")
       : `<div class="tt-row"><span class="tt-name">${state.metric === "cost" ? "当日无已计费用" : "当日无用量"}</span></div>`;
@@ -1714,9 +1827,21 @@ function getUpdFormValues() {
 }
 
 function initUpdateModal() {
-  const ver = DATA.appVersion || "1.0.0";
+  const ver = DATA.appVersion || "2.0.0";
+  const author = DATA.author || "Yaoguang-Lili";
+  const homepage = DATA.homepage || "https://github.com/Yaoguang-Lili/ai-usage-dashboard";
   document.getElementById("appVerBadge").textContent = "v" + ver;
   document.getElementById("updCurVer").textContent = "v" + ver;
+  document.getElementById("aboutVer").textContent = "v" + ver;
+  document.getElementById("aboutAuthor").textContent = author;
+  document.getElementById("aboutMode").textContent = IS_LOCAL_SERVER ? "本地桌面应用（可同步 / 更新）" : "离线静态报告模式";
+  document.getElementById("footerProduct").textContent = "AI Usage Dashboard v" + ver;
+  document.getElementById("footerCopy").textContent = "Copyright © 2026 " + author;
+  document.getElementById("footerRepoLink").href = homepage;
+  document.getElementById("aboutRepoBtn").href = homepage;
+  ["brandLogoBtn", "appVerBadge"].forEach((id) => document.getElementById(id).addEventListener("click", () => openModal("aboutModal")));
+  document.getElementById("footerAboutLink").addEventListener("click", (e) => { e.preventDefault(); openModal("aboutModal"); });
+  document.getElementById("aboutCheckUpdateBtn").addEventListener("click", () => { closeModal("aboutModal"); openModal("updateModal"); });
   const u = DATA.updater || {};
   document.getElementById("updRepo").value = u.repo || "";
   document.getElementById("updMirrorMode").value = u.mirrorMode || "auto";

@@ -121,3 +121,18 @@ test('updater semver comparison and China mirror URL builder', () => {
   assert.equal(directUrls.length, 1);
   assert.equal(directUrls[0].url, raw);
 });
+
+test('AI_USAGE_HOME portable layout keeps user data outside app dir', t => {
+  const { root, file } = fixture(t);
+  const home = path.join(root, 'portable-home');
+  fs.mkdirSync(home, { recursive: true });
+  fs.copyFileSync(file('config.json'), path.join(home, 'config.json'));
+  const res = spawnSync(process.execPath, [file('sync.cjs')], {
+    cwd: home,
+    env: { ...process.env, AI_USAGE_HOME: home },
+    encoding: 'utf8',
+  });
+  assert.equal(res.status, 0, res.stderr || res.stdout);
+  assert.ok(fs.existsSync(path.join(home, 'dashboard.html')));
+  assert.ok(fs.existsSync(path.join(home, 'data', 'archive.json')));
+});
