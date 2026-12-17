@@ -136,3 +136,20 @@ test('AI_USAGE_HOME portable layout keeps user data outside app dir', t => {
   assert.ok(fs.existsSync(path.join(home, 'dashboard.html')));
   assert.ok(fs.existsSync(path.join(home, 'data', 'archive.json')));
 });
+
+test('server listenWithFallback automatically switches port on EADDRINUSE', async () => {
+  const http = require('node:http');
+  const { listenWithFallback } = require('../server.cjs');
+  const blocker = http.createServer();
+  await new Promise((r) => blocker.listen(0, '127.0.0.1', r));
+  const blockedPort = blocker.address().port;
+  const appSrv = http.createServer();
+  try {
+    const picked = await listenWithFallback(appSrv, blockedPort);
+    assert.notEqual(picked, blockedPort);
+    assert.ok(picked > 0);
+  } finally {
+    await new Promise((r) => appSrv.close(r));
+    await new Promise((r) => blocker.close(r));
+  }
+});

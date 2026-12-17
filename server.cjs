@@ -3,18 +3,85 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const os = require("node:os");
 const { spawn, spawnSync } = require("node:child_process");
 const updater = require("./updater.cjs");
 
 const APP_DIR = __dirname;
-const USER_DIR = process.env.AI_USAGE_HOME ? path.resolve(process.env.AI_USAGE_HOME) : APP_DIR;
+
+function isWritableDir(dir) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    const probe = path.join(dir, `.write-test-${process.pid}.tmp`);
+    fs.writeFileSync(probe, "1");
+    fs.unlinkSync(probe);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function resolveUserDir() {
+  const explicit = process.env.AI_USAGE_HOME ? path.resolve(process.env.AI_USAGE_HOME) : APP_DIR;
+  if (isWritableDir(explicit)) return explicit;
+  const fallback = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "AgentTokens");
+  try { fs.mkdirSync(fallback, { recursive: true }); } catch {}
+  return fallback;
+}
+
+const USER_DIR = resolveUserDir();
+const DATA_DIR = path.join(USER_DIR, "data");
 const DASHBOARD_PATH = path.join(USER_DIR, "dashboard.html");
+const PORT_FILE = path.join(DATA_DIR, ".server.port");
+const LOG_FILE = path.join(DATA_DIR, "startup.log");
 const SYNC_SCRIPT = path.join(APP_DIR, "sync.cjs");
 const ASSETS_DIR = path.join(APP_DIR, "assets");
-const PORT = Number(process.env.AI_USAGE_PORT || 18765);
+const PREFERRED_PORT = Number(process.env.AI_USAGE_PORT || 18765);
 const HOST = "127.0.0.1";
 
+function logLine(msg) {
+  const line = `[${new Date().toISOString()}] ${msg}\n`;
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    try {
+      if (fs.existsSync(LOG_FILE) && fs.statSync(LOG_FILE).size > 64 * 1024) {
+        fs.writeFileSync(LOG_FILE, "");
+      }
+    } catch {}
+    fs.appendFileSync(LOG_FILE, line, "utf8");
+  } catch {}
+}
+
+function writePortFile(port) {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(
+      PORT_FILE,
+      JSON.stringify({ port, pid: process.pid, url: `http://${HOST}:${port}/`, startedAt: new Date().toISOString() }) + "\n",
+      "utf8"
+    );
+  } catch {}
+}
+
+function readPortFile() {
+  try {
+    if (!fs.existsSync(PORT_FILE)) return null;
+    const j = JSON.parse(fs.readFileSync(PORT_FILE, "utf8"));
+    return j && Number.isInteger(j.port) && j.port > 0 ? j : null;
+  } catch {
+    return null;
+  }
+}
+
+function removePortFileIfMine() {
+  try {
+    const info = readPortFile();
+    if (info && info.pid === process.pid) fs.unlinkSync(PORT_FILE);
+  } catch {}
+}
+
 function runSync() {
+  logLine("Running sync.cjs ...");
   const res = spawnSync(process.execPath, [SYNC_SCRIPT], {
     cwd: USER_DIR,
     env: { ...process.env, AI_USAGE_HOME: USER_DIR },
@@ -22,9 +89,16 @@ function runSync() {
     windowsHide: true,
     timeout: 60000,
   });
-  if (res.status !== 0) {
-    throw new Error((res.stderr || res.stdout || "sync failed").trim());
+  if (res.error) {
+    logLine("sync spawn error: " + res.error.message);
+    throw res.error;
   }
+  if (res.status !== 0) {
+    const detail = (res.stderr || res.stdout || `exit code ${res.status}`).trim();
+    logLine("sync failed: " + detail);
+    throw new Error(detail);
+  }
+  logLine("sync.cjs completed.");
   try {
     return JSON.parse(res.stdout);
   } catch {
@@ -32,29 +106,57 @@ function runSync() {
   }
 }
 
+function openWithOsDefault(url) {
+  try {
+    const rundll = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "rundll32.exe");
+    const child = spawn(rundll, ["url.dll,FileProtocolHandler", url], {
+      detached: true,
+      stdio: "ignore",
+      windowsHide: true,
+    });
+    child.on("error", (err) => logLine("rundll32 fallback error: " + err.message));
+    child.unref();
+    logLine("Opened via OS default handler: " + url);
+    return true;
+  } catch (err) {
+    logLine("openWithOsDefault exception: " + err.message);
+    return false;
+  }
+}
+
 function openAppWindow(url) {
+  const localApp = process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local");
   const browsers = [
     "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
     "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+    path.join(localApp, "Microsoft", "Edge", "Application", "msedge.exe"),
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    path.join(localApp, "Google", "Chrome", "Application", "chrome.exe"),
+    path.join(localApp, "Chromium", "Application", "chrome.exe"),
   ];
-  const exe = browsers.find((b) => fs.existsSync(b));
-  if (exe) {
-    const child = spawn(
-      exe,
-      [`--app=${url}`, "--window-size=1380,880", "--no-first-run", "--no-default-browser-check"],
-      { detached: true, stdio: "ignore", windowsHide: false }
-    );
-    child.unref();
-    return true;
-  }
-  const fallback = spawn("cmd.exe", ["/c", "start", "", url], {
-    detached: true,
-    stdio: "ignore",
-    windowsHide: true,
+  const exe = browsers.find((b) => {
+    try { return Boolean(b) && fs.existsSync(b); } catch { return false; }
   });
-  fallback.unref();
-  return true;
+  if (exe) {
+    try {
+      const child = spawn(
+        exe,
+        [`--app=${url}`, "--window-size=1380,880", "--no-first-run", "--no-default-browser-check"],
+        { detached: true, stdio: "ignore", windowsHide: false }
+      );
+      child.on("error", (err) => {
+        logLine(`Browser launch error (${exe}): ${err.message}; falling back to OS default`);
+        openWithOsDefault(url);
+      });
+      child.unref();
+      logLine(`Opened app window with ${exe}: ${url}`);
+      return true;
+    } catch (err) {
+      logLine(`Browser spawn threw (${exe}): ${err.message}`);
+    }
+  }
+  return openWithOsDefault(url);
 }
 
 function readBodyJson(req) {
@@ -92,20 +194,75 @@ function sendStatic(res, filePath, contentType) {
   res.end(buf);
 }
 
-async function isAlreadyRunning() {
+function buildFallbackErrorHtml(errMsg) {
+  const esc = String(errMsg || "未知错误").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>AgentTokens · 启动诊断</title>
+<style>body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#0b101b;color:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;}
+.box{max-width:560px;background:#111827;border:1px solid rgba(148,163,184,.25);border-radius:16px;padding:24px;box-shadow:0 20px 48px rgba(0,0,0,.5);}
+h1{font-size:18px;margin:0 0 10px;}pre{background:#1e293b;padding:12px;border-radius:10px;overflow:auto;font-size:12px;color:#fca5a5;white-space:pre-wrap;}
+button{margin-top:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;}</style></head>
+<body><div class="box"><h1>AgentTokens 首次同步遇到异常</h1><p style="color:#94a3b8;font-size:13px;">服务已成功启动，但首次扫描数据失败，详情如下：</p><pre>${esc}</pre>
+<button onclick="fetch('/api/sync',{method:'POST'}).then(()=>location.reload())">重试同步</button></div></body></html>`;
+}
+
+async function probeHealth(port) {
   try {
-    const r = await fetch(`http://${HOST}:${PORT}/api/health`, { signal: AbortSignal.timeout(900) });
-    if (!r.ok) return false;
+    const r = await fetch(`http://${HOST}:${port}/api/health`, { signal: AbortSignal.timeout(900) });
+    if (!r.ok) return null;
     const j = await r.json();
-    return Boolean(j && (j.app === "agenttokens" || j.app === "ai-usage-dashboard"));
+    if (j && (j.app === "agenttokens" || j.app === "ai-usage-dashboard")) return { port, info: j };
+    return null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-function createServer() {
+async function findRunningInstance() {
+  const ports = [];
+  const pf = readPortFile();
+  if (pf && pf.port) ports.push(pf.port);
+  if (!ports.includes(PREFERRED_PORT)) ports.push(PREFERRED_PORT);
+  for (const p of ports) {
+    const hit = await probeHealth(p);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function listenWithFallback(server, startPort) {
+  return new Promise((resolve, reject) => {
+    const candidates = [];
+    for (let p = startPort; p < startPort + 20; p++) candidates.push(p);
+    candidates.push(0); // OS ephemeral port last resort
+
+    let idx = 0;
+    const tryNext = () => {
+      const port = candidates[idx++];
+      const onErr = (err) => {
+        server.removeListener("listening", onListen);
+        if ((err.code === "EADDRINUSE" || err.code === "EACCES") && idx < candidates.length) {
+          logLine(`Port ${port} unavailable (${err.code}), trying next...`);
+          tryNext();
+        } else {
+          reject(err);
+        }
+      };
+      const onListen = () => {
+        server.removeListener("error", onErr);
+        const addr = server.address();
+        resolve(typeof addr === "object" && addr ? addr.port : port);
+      };
+      server.once("error", onErr);
+      server.once("listening", onListen);
+      server.listen(port, HOST);
+    };
+    tryNext();
+  });
+}
+
+function createServer(lastSyncErrRef) {
   return http.createServer(async (req, res) => {
-    const urlObj = new URL(req.url || "/", `http://${HOST}:${PORT}`);
+    const urlObj = new URL(req.url || "/", `http://${HOST}:${PREFERRED_PORT}`);
     const pathname = urlObj.pathname;
 
     try {
@@ -131,18 +288,28 @@ function createServer() {
       }
 
       if (req.method === "GET" && (pathname === "/" || pathname === "/dashboard.html")) {
-        if (!fs.existsSync(DASHBOARD_PATH)) runSync();
-        const html = fs.readFileSync(DASHBOARD_PATH, "utf8");
-        res.writeHead(200, {
-          "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-store",
-        });
-        res.end(html);
+        if (!fs.existsSync(DASHBOARD_PATH)) {
+          try {
+            runSync();
+            lastSyncErrRef.msg = "";
+          } catch (err) {
+            lastSyncErrRef.msg = err?.message || String(err);
+          }
+        }
+        if (fs.existsSync(DASHBOARD_PATH)) {
+          const html = fs.readFileSync(DASHBOARD_PATH, "utf8");
+          res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+          res.end(html);
+        } else {
+          res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+          res.end(buildFallbackErrorHtml(lastSyncErrRef.msg));
+        }
         return;
       }
 
       if (req.method === "POST" && pathname === "/api/sync") {
         const summary = runSync();
+        lastSyncErrRef.msg = "";
         return sendJson(res, 200, { ok: true, summary });
       }
 
@@ -174,6 +341,7 @@ function createServer() {
 
       sendJson(res, 404, { ok: false, error: "Not found" });
     } catch (err) {
+      logLine(`HTTP error on ${pathname}: ${err?.message || err}`);
       sendJson(res, 500, { ok: false, error: err?.message || String(err) });
     }
   });
@@ -182,35 +350,56 @@ function createServer() {
 async function main() {
   const shouldOpen = process.argv.includes("--open");
   const shouldSync = !process.argv.includes("--no-sync");
+  logLine(`Starting AgentTokens v${updater.getCurrentVersion()} (APP_DIR=${APP_DIR}, USER_DIR=${USER_DIR})`);
 
-  if (await isAlreadyRunning()) {
+  const existing = await findRunningInstance();
+  if (existing) {
+    const existingUrl = `http://${HOST}:${existing.port}/`;
+    logLine(`Reusing running instance at ${existingUrl}`);
     if (shouldSync) {
       try {
-        await fetch(`http://${HOST}:${PORT}/api/sync`, { method: "POST", signal: AbortSignal.timeout(30000) });
-      } catch {}
+        await fetch(`${existingUrl}api/sync`, { method: "POST", signal: AbortSignal.timeout(30000) });
+      } catch (err) {
+        logLine("Reuse sync warning: " + err.message);
+      }
     }
-    if (shouldOpen) openAppWindow(`http://${HOST}:${PORT}/`);
-    process.exit(0);
+    if (shouldOpen) openAppWindow(existingUrl);
+    // Avoid Node 24 Windows UV_HANDLE_CLOSING assertion by letting fetch handles settle cleanly
+    setTimeout(() => process.exit(0), 120).unref();
+    return;
   }
 
+  const lastSyncErrRef = { msg: "" };
   if (shouldSync) {
     try {
       runSync();
     } catch (err) {
-      console.error("[sync error]", err.message);
+      lastSyncErrRef.msg = err?.message || String(err);
+      console.error("[sync error]", lastSyncErrRef.msg);
     }
   }
 
-  const server = createServer();
-  server.listen(PORT, HOST, () => {
-    const url = `http://${HOST}:${PORT}/`;
-    console.log(`AgentTokens v${updater.getCurrentVersion()} running at ${url}`);
-    if (shouldOpen) openAppWindow(url);
-  });
+  const server = createServer(lastSyncErrRef);
+  const actualPort = await listenWithFallback(server, PREFERRED_PORT);
+  writePortFile(actualPort);
+  const url = `http://${HOST}:${actualPort}/`;
+  logLine(`Listening on ${url}`);
+  console.log(`AgentTokens v${updater.getCurrentVersion()} running at ${url}`);
+  if (shouldOpen) openAppWindow(url);
+
+  process.on("SIGINT", () => { removePortFileIfMine(); process.exit(0); });
+  process.on("SIGTERM", () => { removePortFileIfMine(); process.exit(0); });
+  process.on("exit", removePortFileIfMine);
 }
 
 if (require.main === module) {
-  main();
+  process.on("uncaughtException", (err) => { logLine("uncaughtException: " + (err?.stack || err)); process.exit(1); });
+  process.on("unhandledRejection", (err) => { logLine("unhandledRejection: " + (err?.stack || err)); });
+  main().catch((err) => {
+    logLine("Fatal startup error: " + (err?.stack || err));
+    console.error(err);
+    process.exit(1);
+  });
 }
 
-module.exports = { createServer, runSync, openAppWindow };
+module.exports = { createServer, runSync, openAppWindow, listenWithFallback };
