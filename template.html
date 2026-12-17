@@ -902,6 +902,8 @@
       <span class="footer-sep">·</span>
       <a id="footerRepoLink" href="https://github.com/Yaoguang-Lili/AgentTokens" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep">·</span>
+      <a href="#report" id="footerReportLink">反馈问题</a>
+      <span class="footer-sep">·</span>
       <a href="#about" id="footerAboutLink">关于</a>
     </div>
   </footer>
@@ -931,7 +933,39 @@
 所有日志均在本地只读扫描并永久归档，不读取聊天正文，不上传任何隐私数据。</div>
     <div class="modal-actions">
       <a class="btn-outline" id="aboutRepoBtn" href="https://github.com/Yaoguang-Lili/AgentTokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:12.5px;">访问 GitHub 主页</a>
+      <button type="button" class="btn-outline" id="aboutReportBtn">反馈 / 上报问题</button>
       <button type="button" class="btn-primary" id="aboutCheckUpdateBtn">检查更新</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 异常诊断与问题上报确认弹窗 -->
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal-card" style="max-width:640px;">
+    <div class="modal-head">
+      <div class="modal-title" id="reportModalTitle">异常诊断与问题上报</div>
+      <button type="button" class="modal-close" data-close-modal="reportModal" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-desc" id="reportConsentDesc">检测到运行异常。是否允许将下方<strong>已自动脱敏</strong>的诊断报告上报给开发者（Yaoguang-Lili），以便在下个版本修复此问题？报告绝不包含个人用量数据、API Key 或聊天记录。</div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="reportSummary">问题简述 / 发生原因</label>
+        <input type="text" id="reportSummary" placeholder="例如：同步失败 / 更新报错 / 某个 AI 工具未识别到数据" />
+      </div>
+      <div class="form-field full">
+        <label for="reportUserNote">补充说明（可选）</label>
+        <input type="text" id="reportUserNote" placeholder="可补充你刚才点击了什么按钮或电脑环境，方便更快复现" />
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="reportPayloadBox">待上报内容预览（用户名与隐私路径已自动脱敏，完全透明可见）</label>
+      <textarea class="prompt-box" id="reportPayloadBox" readonly style="min-height:160px;"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" data-close-modal="reportModal">暂不上报</button>
+      <button type="button" class="btn-outline" id="copyReportBtn">复制脱敏报告</button>
+      <button type="button" class="btn-primary" id="submitReportBtn">允许并上报给开发者</button>
     </div>
   </div>
 </div>
@@ -1897,6 +1931,7 @@ function initUpdateModal() {
     } catch (err) {
       setUpdStatus("更新失败：" + err.message + "\n你的历史归档与原文件均未受损，可切换镜像重试。", "err");
       applyBtn.disabled = false;
+      openReportModal({ stage: "版本更新失败", summary: "更新失败：" + err.message, detail: err.stack || err.message, isError: true });
     }
   });
 }
@@ -1932,6 +1967,7 @@ document.getElementById("syncBtn").addEventListener("click", async () => {
     showToast("同步失败：" + err.message);
     btn.disabled = false;
     ico.classList.remove("is-spinning");
+    openReportModal({ stage: "日志同步失败", summary: "点击同步失败：" + err.message, detail: err.stack || err.message, isError: true });
   }
 });
 
@@ -2170,6 +2206,111 @@ document.getElementById("sourceList").innerHTML = sources.map((s) => {
   return `<span class="src-chip"><span class="src-dot ${esc(s.status)}"></span><span>${esc(s.label || sourceNames[s.name] || s.name)}</span><span class="src-meta">${esc(statusNames[s.status] || s.status)}${archStr}${impStr}</span></span>`;
 }).join("");
 
+
+let lastDiagCache = null;
+let reportErrorDetail = "";
+let reportStage = "用户反馈";
+let autoReportShown = false;
+
+function sanitizeClientText(txt) {
+  return String(txt || "")
+    .replace(/([A-Za-z]:\\Users\\)[^\\\s"']+/gi, "$1<USER>")
+    .replace(/(\/Users\/|\/home\/)[^\/\s"']+/g, "$1<USER>");
+}
+
+function renderReportPreview() {
+  const ver = DATA.appVersion || "2.1.0";
+  const summary = document.getElementById("reportSummary").value.trim() || "运行异常反馈";
+  const note = document.getElementById("reportUserNote").value.trim();
+  const d = lastDiagCache || {};
+  const lines = [
+    "### 异常阶段",
+    reportStage || "用户反馈",
+    "",
+    "### 问题描述",
+    summary,
+    note ? ("\n补充说明：" + note) : null,
+    "",
+    "### 环境信息（已自动脱敏）",
+    "- 软件版本：AgentTokens v" + ver,
+    "- 运行模式：" + (IS_LOCAL_SERVER ? "本地桌面应用" : "离线静态页"),
+    d.os ? ("- 操作系统：" + d.os) : ("- 浏览器 UA：" + navigator.userAgent.slice(0, 120)),
+    d.node ? ("- 运行时：" + d.node) : null,
+    "- 数据源状态：" + ((DATA.sources || []).map((x) => (x.label || x.name) + ":" + x.status).join(", ") || "无"),
+    "",
+    "### 诊断日志",
+    "```",
+    sanitizeClientText(reportErrorDetail || d.error || d.logTail || "（无额外错误堆栈）").slice(-1400),
+    "```",
+  ].filter((x) => x !== null);
+  document.getElementById("reportPayloadBox").value = lines.join("\n");
+}
+
+async function openReportModal(opts = {}) {
+  reportStage = opts.stage || "用户反馈";
+  reportErrorDetail = opts.detail || "";
+  document.getElementById("reportSummary").value = opts.summary || "";
+  document.getElementById("reportUserNote").value = "";
+  document.getElementById("reportConsentDesc").innerHTML = opts.isError
+    ? "检测到 <strong>" + esc(reportStage) + "</strong>。是否允许将下方<strong>已自动脱敏</strong>的诊断报告上报给开发者（Yaoguang-Lili），以便在下个版本修复此问题？报告绝不包含个人用量数据、API Key 或聊天记录。"
+    : "你可以向开发者（Yaoguang-Lili）反馈问题或建议。下方诊断信息已<strong>自动脱敏</strong>，绝不包含个人用量数据、API Key 或聊天记录。";
+  renderReportPreview();
+  openModal("reportModal");
+  if (IS_LOCAL_SERVER) {
+    try {
+      const r = await fetch("/api/diagnostics");
+      const j = await r.json();
+      if (r.ok && j.ok && j.diagnostics) {
+        lastDiagCache = j.diagnostics;
+        renderReportPreview();
+      }
+    } catch {}
+  }
+}
+
+function initReportModal() {
+  ["reportSummary", "reportUserNote"].forEach((id) => document.getElementById(id).addEventListener("input", renderReportPreview));
+  document.getElementById("footerReportLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    openReportModal({ stage: "用户主动反馈", summary: "", detail: "", isError: false });
+  });
+  document.getElementById("aboutReportBtn").addEventListener("click", () => {
+    closeModal("aboutModal");
+    openReportModal({ stage: "用户主动反馈", summary: "", detail: "", isError: false });
+  });
+  document.getElementById("copyReportBtn").addEventListener("click", () => {
+    copyText(document.getElementById("reportPayloadBox").value);
+  });
+  document.getElementById("submitReportBtn").addEventListener("click", () => {
+    const ver = DATA.appVersion || "2.1.0";
+    const repo = (DATA.updater && DATA.updater.repo) || "Yaoguang-Lili/AgentTokens";
+    const sum = document.getElementById("reportSummary").value.trim() || reportStage;
+    const body = document.getElementById("reportPayloadBox").value;
+    copyText(body);
+    const title = "[Report v" + ver + "] " + sum.slice(0, 70);
+    const url = "https://github.com/" + repo + "/issues/new?labels=bug,auto-report&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body.slice(0, 3200));
+    window.open(url, "_blank", "noopener,noreferrer");
+    showToast("已打开开发者问题上报页（同时已复制到剪贴板）");
+  });
+  window.addEventListener("error", (ev) => {
+    if (autoReportShown) return;
+    autoReportShown = true;
+    openReportModal({
+      stage: "界面运行异常",
+      summary: String(ev.message || "脚本执行错误").slice(0, 120),
+      detail: String(ev.message || "") + "\n" + (ev.filename || "") + ":" + (ev.lineno || 0) + "\n" + (ev.error?.stack || ""),
+      isError: true,
+    });
+  });
+  window.addEventListener("unhandledrejection", (ev) => {
+    if (autoReportShown) return;
+    autoReportShown = true;
+    const msg = ev.reason?.message || String(ev.reason || "Promise 异常");
+    openReportModal({ stage: "异步操作异常", summary: msg.slice(0, 120), detail: String(ev.reason?.stack || msg), isError: true });
+  });
+}
+
+initReportModal();
 initExtendModal();
 initUpdateModal();
 initFilters();

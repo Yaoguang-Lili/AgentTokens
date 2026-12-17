@@ -153,3 +153,9 @@ test('server listenWithFallback automatically switches port on EADDRINUSE', asyn
     await new Promise((r) => blocker.close(r));
   }
 });
+
+test('diagnostics sanitizeText redacts Windows and POSIX usernames', () => {
+  const { sanitizeText } = require('../server.cjs');
+  assert.equal(sanitizeText('Error at C:\\Users\\ZhangSan\\AppData\\foo'), 'Error at C:\\Users\\<USER>\\AppData\\foo');
+  assert.equal(sanitizeText('Failed /Users/alice/.claude/projects'), 'Failed /Users/<USER>/.claude/projects');
+});

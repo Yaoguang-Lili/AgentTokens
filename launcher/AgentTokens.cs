@@ -5,6 +5,7 @@ using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -13,11 +14,14 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Yaoguang-Lili")]
 [assembly: AssemblyProduct("AgentTokens")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Yaoguang-Lili (MIT License)")]
-[assembly: AssemblyVersion("2.0.2.0")]
-[assembly: AssemblyFileVersion("2.0.2.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyFileVersion("2.1.0.0")]
 
 internal static class Program
 {
+    private const string APP_VERSION = "2.1.0";
+    private const string REPO = "Yaoguang-Lili/AgentTokens";
+
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool DeleteFile(string lpFileName);
 
@@ -33,6 +37,79 @@ internal static class Program
         catch { }
     }
 
+    private static string Sanitize(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        string outText = text;
+        try
+        {
+            string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (!string.IsNullOrEmpty(profile))
+            {
+                outText = outText.Replace(profile, @"C:\Users\<USER>");
+            }
+            string user = Environment.UserName;
+            if (!string.IsNullOrEmpty(user) && user.Length >= 2)
+            {
+                outText = Regex.Replace(outText, @"([A-Za-z]:\\Users\\)" + Regex.Escape(user), @"$1<USER>", RegexOptions.IgnoreCase);
+            }
+        }
+        catch { }
+        return outText;
+    }
+
+    private static void ShowConsentReportDialog(string stage, string reason, string logFile)
+    {
+        string safeReason = Sanitize(reason);
+        if (safeReason.Length > 900) safeReason = safeReason.Substring(safeReason.Length - 900);
+
+        string osVer = Environment.OSVersion.ToString() + (Environment.Is64BitOperatingSystem ? " (x64)" : " (x86)");
+        string reportMd =
+            "### 异常阶段\n" + stage + "\n\n" +
+            "### 环境信息（已自动脱敏）\n" +
+            "- 软件版本：AgentTokens v" + APP_VERSION + "\n" +
+            "- 操作系统：" + osVer + "\n" +
+            "- .NET CLR：" + Environment.Version + "\n\n" +
+            "### 诊断详情\n```\n" + safeReason + "\n```\n";
+
+        string prompt =
+            "AgentTokens 启动失败（" + stage + "）：\n\n" +
+            (safeReason.Length > 420 ? safeReason.Substring(0, 420) + "..." : safeReason) +
+            "\n\n────────────────────────────\n" +
+            "是否允许将本次【已自动脱敏】的错误报告上报给开发者（Yaoguang-Lili），以便在下个版本修复？\n\n" +
+            "• 点击「是」：自动复制脱敏报告并打开问题提交页（绝不上传个人用量或聊天记录）\n" +
+            "• 点击「否」：不上报并关闭";
+
+        DialogResult ans = MessageBox.Show(prompt, "AgentTokens 异常诊断与问题上报", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+        if (ans == DialogResult.Yes)
+        {
+            try { Clipboard.SetText(reportMd); } catch { }
+            try
+            {
+                string shortTitle = "[Crash v" + APP_VERSION + "] " + stage;
+                string url = "https://github.com/" + REPO + "/issues/new?labels=bug,auto-report"
+                    + "&title=" + Uri.EscapeDataString(shortTitle)
+                    + "&body=" + Uri.EscapeDataString(reportMd);
+                if (url.Length > 7500)
+                {
+                    url = "https://github.com/" + REPO + "/issues/new?labels=bug,auto-report"
+                        + "&title=" + Uri.EscapeDataString(shortTitle)
+                        + "&body=" + Uri.EscapeDataString("（完整脱敏诊断报告已自动复制到剪贴板，请直接按 Ctrl+V 粘贴到此处提交）");
+                }
+                Process.Start(url);
+            }
+            catch
+            {
+                MessageBox.Show(
+                    "已将脱敏后的诊断报告复制到剪贴板，请直接粘贴发送给开发者，或访问：\nhttps://github.com/" + REPO + "/issues",
+                    "AgentTokens",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+        }
+    }
+
     private static bool IsDirWritable(string dir)
     {
         try
@@ -43,10 +120,7 @@ internal static class Program
             File.Delete(probe);
             return true;
         }
-        catch
-        {
-            return false;
-        }
+        catch { return false; }
     }
 
     private static string ResolveUserDir(string exeDir)
@@ -116,10 +190,7 @@ internal static class Program
             int port;
             return int.TryParse(sb.ToString(), out port) ? port : 0;
         }
-        catch
-        {
-            return 0;
-        }
+        catch { return 0; }
     }
 
     private static bool CheckHealth(int port)
@@ -136,10 +207,7 @@ internal static class Program
                 return resp.StatusCode == HttpStatusCode.OK;
             }
         }
-        catch
-        {
-            return false;
-        }
+        catch { return false; }
     }
 
     private static string ReadTail(string filePath, int maxChars)
@@ -151,10 +219,7 @@ internal static class Program
             if (txt.Length > maxChars) return txt.Substring(txt.Length - maxChars);
             return txt;
         }
-        catch
-        {
-            return "";
-        }
+        catch { return ""; }
     }
 
     [STAThread]
@@ -185,20 +250,10 @@ internal static class Program
         string nodeExe = FindNode(exeDir);
         if (string.IsNullOrEmpty(nodeExe))
         {
-            DialogResult ans = MessageBox.Show(
-                "未检测到内置运行时或系统 Node.js（需要 Node.js >= 22.5）。\n\n点击「是」打开 Node.js 官网下载页面；安装完成后重新启动即可。",
-                "AgentTokens",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-            if (ans == DialogResult.Yes)
-            {
-                try { Process.Start("https://nodejs.org/"); } catch { }
-            }
+            ShowConsentReportDialog("缺少运行环境", "未检测到内置 runtime\\node.exe 或系统 Node.js (>= 22.5)。如使用便携版请确认杀毒软件未隔离 runtime\\node.exe。", "");
             return 1;
         }
 
-        // Unblock bundled runtime\node.exe if marked from Internet download
         TryUnblockFile(nodeExe);
 
         string userDir = ResolveUserDir(exeDir);
@@ -223,16 +278,10 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                "无法启动内置运行环境：" + ex.Message + "\n\n如果被安全软件拦截，请将 AgentTokens 文件夹加入信任后重试。",
-                "AgentTokens 启动失败",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            );
+            ShowConsentReportDialog("无法拉起内置运行时", ex.GetType().Name + ": " + ex.Message + "\n（若被安全软件拦截，请将 AgentTokens 文件夹加入信任列表）", logFile);
             return 1;
         }
 
-        // Wait up to 12 seconds to confirm either healthy server or clean reuse-exit
         var sw = Stopwatch.StartNew();
         while (sw.ElapsedMilliseconds < 12000)
         {
@@ -244,22 +293,17 @@ internal static class Program
             if (proc.HasExited)
             {
                 Thread.Sleep(150);
-                // Exit code 0 means it reused an already-running instance and opened the window
                 if (proc.ExitCode == 0) return 0;
                 break;
             }
             Thread.Sleep(200);
         }
 
-        // If we get here, either process crashed or server failed to become healthy within 12s
         string logTail = ReadTail(logFile, 900);
-        string reason = !string.IsNullOrEmpty(logTail) ? logTail : "后台服务未能在 12 秒内响应（退出码 " + (proc.HasExited ? proc.ExitCode.ToString() : "超时") + "，可能被安全软件拦截或端口受限）。";
-        MessageBox.Show(
-            "AgentTokens 启动失败：\n\n" + reason + "\n\n日志文件：" + logFile,
-            "AgentTokens 启动诊断",
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Error
-        );
+        string reason = !string.IsNullOrEmpty(logTail)
+            ? logTail
+            : "后台服务未能在 12 秒内响应（退出码 " + (proc.HasExited ? proc.ExitCode.ToString() : "超时") + "，可能被安全软件拦截或端口受限）。";
+        ShowConsentReportDialog("本地服务启动超时或异常退出", reason, logFile);
         return 1;
     }
 }

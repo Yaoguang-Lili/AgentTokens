@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yaoguang-Lili/AgentTokens/releases/latest"><img src="https://img.shields.io/github/v/release/Yaoguang-Lili/AgentTokens?color=2563eb&label=Download%20v2.0.2" alt="Latest Release" /></a>
+  <a href="https://github.com/Yaoguang-Lili/AgentTokens/releases/latest"><img src="https://img.shields.io/github/v/release/Yaoguang-Lili/AgentTokens?color=2563eb&label=Download%20v2.1.0" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Windows%20x64-Portable%20EXE-0ea5e9.svg" alt="Windows x64 Portable" />
   <img src="https://img.shields.io/badge/Dependencies-0-6366f1.svg" alt="Zero Dependencies" />
@@ -32,8 +32,8 @@
 ## 立即下载与使用 / Download & Quick Start
 
 ### 方式一：Windows 64 位独立便携版（推荐，无需安装 Node.js）
-- **GitHub 官方下载**：👉 [Releases 下载 `AgentTokens_v2.0.2_win64.zip`](https://github.com/Yaoguang-Lili/AgentTokens/releases/latest)
-- **国内高速镜像下载**：👉 [gh-proxy.com 加速直链（v2.0.2 完整便携版）](https://gh-proxy.com/https://github.com/Yaoguang-Lili/AgentTokens/releases/latest/download/AgentTokens_v2.0.2_win64.zip)
+- **GitHub 官方下载**：👉 [Releases 下载 `AgentTokens_v2.1.0_win64.zip`](https://github.com/Yaoguang-Lili/AgentTokens/releases/latest)
+- **国内高速镜像下载**：👉 [gh-proxy.com 加速直链（v2.1.0 完整便携版）](https://gh-proxy.com/https://github.com/Yaoguang-Lili/AgentTokens/releases/latest/download/AgentTokens_v2.1.0_win64.zip)
 
 1. 将压缩包**完整解压**到任意本地文件夹（不要在压缩包预览窗口中直接双击）。
 2. 双击 **`AgentTokens.exe`** 即可启动，内置独立运行时，无需预先安装 Node.js 或配置环境。
@@ -100,7 +100,7 @@ npm run update:check # 命令行检查 GitHub 新版本
 ## 常见问题 / FAQ
 
 **Q：电脑没有装过 Node.js 也能用吗？**  
-A：可以！直接下载 Releases 里的 **`AgentTokens_v2.0.2_win64.zip`** 完整便携版，解压后双击 `AgentTokens.exe` 即可运行，内置运行时零依赖。
+A：可以！直接下载 Releases 里的 **`AgentTokens_v2.1.0_win64.zip`** 完整便携版，解压后双击 `AgentTokens.exe` 即可运行，内置运行时零依赖。
 
 **Q：软件会上传我的聊天内容或代码吗？**  
 A：完全不会。程序只在本地只读提取 Token 计数、模型名和时间戳，不读取正文内容、不联网上传任何数据（仅当你主动点击「检查更新」时访问 GitHub Releases）。

@@ -52,6 +52,37 @@ function logLine(msg) {
   } catch {}
 }
 
+
+function sanitizeText(text) {
+  let out = String(text || "");
+  const home = os.homedir();
+  if (home) out = out.split(home).join("C:\\Users\\<USER>");
+  out = out.replace(/([A-Za-z]:\\Users\\)[^\\\s"']+/gi, "$1<USER>");
+  out = out.replace(/(\/Users\/|\/home\/)[^\/\s"']+/g, "$1<USER>");
+  return out;
+}
+
+function getDiagnosticsReport(extraErr = "") {
+  let logTail = "";
+  try {
+    if (fs.existsSync(LOG_FILE)) {
+      const lines = fs.readFileSync(LOG_FILE, "utf8").trim().split(/\r?\n/);
+      logTail = lines.slice(-30).join("\n");
+    }
+  } catch {}
+  const cfg = updater.getUpdaterConfig();
+  return {
+    app: "AgentTokens",
+    version: updater.getCurrentVersion(),
+    repo: cfg.repo || "Yaoguang-Lili/AgentTokens",
+    os: `${process.platform} ${os.release()} (${process.arch})`,
+    node: process.version,
+    error: sanitizeText(extraErr),
+    logTail: sanitizeText(logTail),
+    timestamp: new Date().toISOString(),
+  };
+}
+
 function writePortFile(port) {
   try {
     fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -195,14 +226,30 @@ function sendStatic(res, filePath, contentType) {
 }
 
 function buildFallbackErrorHtml(errMsg) {
-  const esc = String(errMsg || "未知错误").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeErr = sanitizeText(errMsg || "未知错误");
+  const esc = safeErr.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ver = updater.getCurrentVersion();
+  const repo = (updater.getUpdaterConfig().repo || "Yaoguang-Lili/AgentTokens");
+  const title = encodeURIComponent(`[Bug Report v${ver}] 首次同步失败: ${safeErr.slice(0, 60)}`);
+  const body = encodeURIComponent(
+    `### 问题描述\n首次启动同步失败\n\n### 环境信息（已自动脱敏）\n- 软件版本：AgentTokens v${ver}\n- 操作系统：${process.platform} ${os.release()} (${process.arch})\n- 运行时：${process.version}\n\n### 错误信息\n\`\`\`\n${safeErr.slice(0, 1200)}\n\`\`\`\n`
+  );
+  const issueUrl = `https://github.com/${repo}/issues/new?labels=bug,auto-report&title=${title}&body=${body}`;
   return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>AgentTokens · 启动诊断</title>
 <style>body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#0b101b;color:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;}
-.box{max-width:560px;background:#111827;border:1px solid rgba(148,163,184,.25);border-radius:16px;padding:24px;box-shadow:0 20px 48px rgba(0,0,0,.5);}
-h1{font-size:18px;margin:0 0 10px;}pre{background:#1e293b;padding:12px;border-radius:10px;overflow:auto;font-size:12px;color:#fca5a5;white-space:pre-wrap;}
-button{margin-top:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;}</style></head>
-<body><div class="box"><h1>AgentTokens 首次同步遇到异常</h1><p style="color:#94a3b8;font-size:13px;">服务已成功启动，但首次扫描数据失败，详情如下：</p><pre>${esc}</pre>
-<button onclick="fetch('/api/sync',{method:'POST'}).then(()=>location.reload())">重试同步</button></div></body></html>`;
+.box{max-width:580px;background:#111827;border:1px solid rgba(148,163,184,.25);border-radius:16px;padding:24px;box-shadow:0 20px 48px rgba(0,0,0,.5);}
+h1{font-size:18px;margin:0 0 8px;}p{color:#94a3b8;font-size:13px;line-height:1.6;margin:0 0 12px;}
+pre{background:#1e293b;padding:12px;border-radius:10px;overflow:auto;font-size:12px;color:#fca5a5;white-space:pre-wrap;max-height:220px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid rgba(148,163,184,.25);background:#1e293b;color:#f1f5f9;}
+.primary{background:#2563eb;border-color:transparent;color:#fff;}</style></head>
+<body><div class="box"><h1>AgentTokens 首次同步遇到异常</h1>
+<p>是否允许将下方已脱敏的诊断信息上报给开发者（Yaoguang-Lili），以便在下个版本中修复？（绝不包含个人用量数据或聊天内容）</p>
+<pre>${esc}</pre>
+<div class="btns">
+  <button class="primary" onclick="fetch('/api/sync',{method:'POST'}).then(()=>location.reload())">重试同步</button>
+  <a class="btn" href="${issueUrl}" target="_blank" rel="noopener noreferrer">允许并上报给开发者</a>
+</div></div></body></html>`;
 }
 
 async function probeHealth(port) {
@@ -285,6 +332,10 @@ function createServer(lastSyncErrRef) {
           userDir: USER_DIR,
           pid: process.pid,
         });
+      }
+
+      if (req.method === "GET" && pathname === "/api/diagnostics") {
+        return sendJson(res, 200, { ok: true, diagnostics: getDiagnosticsReport(lastSyncErrRef.msg) });
       }
 
       if (req.method === "GET" && (pathname === "/" || pathname === "/dashboard.html")) {
@@ -402,4 +453,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer, runSync, openAppWindow, listenWithFallback };
+module.exports = { createServer, runSync, openAppWindow, listenWithFallback, sanitizeText, getDiagnosticsReport };
