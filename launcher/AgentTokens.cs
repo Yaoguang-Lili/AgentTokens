@@ -14,12 +14,12 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Yaoguang-Lili")]
 [assembly: AssemblyProduct("AgentTokens")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Yaoguang-Lili (MIT License)")]
-[assembly: AssemblyVersion("2.1.0.0")]
-[assembly: AssemblyFileVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.3.0.0")]
+[assembly: AssemblyFileVersion("2.3.0.0")]
 
 internal static class Program
 {
-    private const string APP_VERSION = "2.1.0";
+    private const string APP_VERSION = "2.3.0";
     private const string REPO = "Yaoguang-Lili/AgentTokens";
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
@@ -53,6 +53,9 @@ internal static class Program
             {
                 outText = Regex.Replace(outText, @"([A-Za-z]:\\Users\\)" + Regex.Escape(user), @"$1<USER>", RegexOptions.IgnoreCase);
             }
+            outText = Regex.Replace(outText, @"(https?://)[^/\s:@]+:[^/\s@]+@", @"$1<REDACTED>@", RegexOptions.IgnoreCase);
+            outText = Regex.Replace(outText, @"\b(Bearer\s+)[A-Za-z0-9._~+/=-]{10,}", @"$1<REDACTED_TOKEN>", RegexOptions.IgnoreCase);
+            outText = Regex.Replace(outText, @"\b(sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{20,})\b", @"<REDACTED_KEY>");
         }
         catch { }
         return outText;

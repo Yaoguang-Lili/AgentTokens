@@ -1,8 +1,26 @@
 {
   "name": "agenttokens",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "description": "AgentTokens — Local-first multi-agent AI token & cost analytics desktop app (Claude Code, Codex, Antigravity, CodeBuddy, Cursor) · 多端 AI 用量与费用看板",
   "main": "server.cjs",
+  "bin": {
+    "agenttokens": "./cli.cjs"
+  },
+  "files": [
+    "cli.cjs",
+    "server.cjs",
+    "sync.cjs",
+    "updater.cjs",
+    "template.html",
+    "prices.json",
+    "config.example.json",
+    "assets/app.svg",
+    "assets/app.png",
+    "assets/app.ico",
+    "scanners/README.md",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "node server.cjs --open",
     "sync": "node sync.cjs",

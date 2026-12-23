@@ -3,74 +3,91 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AgentTokens · 多端 AI 用量看板</title>
+<title>AgentTokens · 多端 AI 用量与费用遥测看板</title>
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%2338bdf8'%2F%3E%3Cstop%20offset%3D'.5'%20stop-color%3D'%232563eb'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%234f46e5'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D'2'%20y%3D'2'%20width%3D'60'%20height%3D'60'%20rx%3D'15'%20fill%3D'url(%23g)'%2F%3E%3Crect%20x%3D'16'%20y%3D'34'%20width%3D'7.5'%20height%3D'15'%20rx%3D'3'%20fill%3D'%23fff'%20fill-opacity%3D'.88'%2F%3E%3Crect%20x%3D'28.25'%20y%3D'26'%20width%3D'7.5'%20height%3D'23'%20rx%3D'3'%20fill%3D'%23fff'%20fill-opacity%3D'.95'%2F%3E%3Crect%20x%3D'40.5'%20y%3D'17'%20width%3D'7.5'%20height%3D'32'%20rx%3D'3'%20fill%3D'%23fff'%2F%3E%3Cpath%20d%3D'M20%2014c.5%204.5%201.8%205.8%206.3%206.3-4.5.5-5.8%201.8-6.3%206.3-.5-4.5-1.8-5.8-6.3-6.3%204.5-.5%205.8-1.8%206.3-6.3z'%20fill%3D'%23fff'%2F%3E%3C%2Fsvg%3E" />
-<meta name="dsh-design" content="web" />
+<meta name="dsh-design" content="obsidian-telemetry-v2.3" />
 <style>
   :root {
-    --bg: #0b101b;
-    --bg-glow-1: rgba(59, 130, 246, 0.14);
-    --bg-glow-2: rgba(139, 92, 246, 0.10);
-    --bg-glow-3: rgba(16, 185, 129, 0.07);
-    --surface: rgba(17, 24, 39, 0.84);
-    --surface-solid: #111827;
-    --surface-2: rgba(30, 41, 59, 0.82);
-    --surface-hover: rgba(44, 58, 82, 0.85);
-    --border: rgba(148, 163, 184, 0.16);
-    --border-strong: rgba(148, 163, 184, 0.30);
-    --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.55), 0 1px 0 inset rgba(255, 255, 255, 0.05);
-    --shadow-hover: 0 18px 36px -14px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(59, 130, 246, 0.28);
-    --shadow-pop: 0 20px 48px -12px rgba(0, 0, 0, 0.70);
+    --bg: #070a12;
+    --bg-grid: rgba(148, 163, 184, 0.042);
+    --bg-glow-1: rgba(59, 130, 246, 0.13);
+    --bg-glow-2: rgba(99, 102, 241, 0.09);
+    --bg-glow-3: rgba(20, 184, 166, 0.06);
+    --surface: rgba(13, 18, 30, 0.82);
+    --surface-solid: #0e1422;
+    --surface-elevated: #131b2e;
+    --surface-2: rgba(22, 30, 49, 0.78);
+    --surface-hover: rgba(32, 43, 68, 0.88);
+    --border: rgba(148, 163, 184, 0.13);
+    --border-strong: rgba(148, 163, 184, 0.25);
+    --border-highlight: rgba(255, 255, 255, 0.065);
+    --shadow-card: 0 12px 32px -14px rgba(0, 0, 0, 0.65), 0 1px 0 inset var(--border-highlight);
+    --shadow-hover: 0 18px 38px -14px rgba(0, 0, 0, 0.76), 0 1px 0 inset rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(79, 140, 255, 0.25);
+    --shadow-pop: 0 24px 56px -12px rgba(0, 0, 0, 0.82), 0 1px 0 inset rgba(255, 255, 255, 0.09);
     --text: #f1f5f9;
-    --muted: #94a3b8;
-    --selected: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    --selected-glow: rgba(59, 130, 246, 0.36);
-    --warn: #fbbf24;
-    --accent: #60a5fa;
-    --accent-soft: rgba(59, 130, 246, 0.14);
-    --green: #34d399;
-    --danger: #f87171;
-    --radius: 14px;
+    --text-secondary: #cbd5e1;
+    --muted: #8695ab;
+    --selected: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+    --selected-glow: rgba(59, 130, 246, 0.34);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.13);
+    --accent: #5899ff;
+    --accent-soft: rgba(88, 153, 255, 0.13);
+    --green: #2dd4bf;
+    --green-soft: rgba(45, 212, 191, 0.13);
+    --danger: #fb7185;
+    --danger-soft: rgba(251, 113, 133, 0.14);
+    --radius-lg: 16px;
+    --radius: 13px;
     --radius-sm: 9px;
-    --ctrl-h: 36px;
-    --spring: cubic-bezier(0.34, 1.52, 0.64, 1);
-    --spring-pill: cubic-bezier(0.32, 1.32, 0.60, 1);
-    --spring-snappy: cubic-bezier(0.22, 1.28, 0.36, 1);
+    --ctrl-h: 35px;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Menlo, Consolas, ui-monospace, monospace;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --c1: #60a5fa;
-    --c2: #34d399;
-    --c3: #fbbf24;
-    --c4: #a78bfa;
-    --c5: #f472b6;
-    --c6: #22d3ee;
-    --c7: #fb7185;
-    --c8: #fb923c;
+    --spring-pill: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring-gentle: cubic-bezier(0.25, 1.12, 0.42, 1);
+    --c1: #4f8cff;
+    --c2: #2dd4bf;
+    --c3: #f59e0b;
+    --c4: #9b8afb;
+    --c5: #fb7185;
+    --c6: #38bdf8;
+    --c7: #fb923c;
+    --c8: #a3e635;
     color-scheme: dark;
   }
+
   [data-theme="light"] {
-    --bg: #f4f7fb;
-    --bg-glow-1: rgba(37, 99, 235, 0.08);
-    --bg-glow-2: rgba(124, 58, 237, 0.06);
-    --bg-glow-3: rgba(16, 185, 129, 0.05);
-    --surface: rgba(255, 255, 255, 0.92);
+    --bg: #f5f7fb;
+    --bg-grid: rgba(15, 23, 42, 0.032);
+    --bg-glow-1: rgba(37, 99, 235, 0.075);
+    --bg-glow-2: rgba(99, 102, 241, 0.055);
+    --bg-glow-3: rgba(13, 148, 136, 0.045);
+    --surface: rgba(255, 255, 255, 0.90);
     --surface-solid: #ffffff;
-    --surface-2: #eef2f8;
-    --surface-hover: #e2e8f2;
-    --border: rgba(15, 23, 42, 0.09);
-    --border-strong: rgba(15, 23, 42, 0.18);
-    --shadow-card: 0 4px 20px -8px rgba(15, 23, 42, 0.08), 0 1px 0 inset rgba(255, 255, 255, 0.9);
-    --shadow-hover: 0 14px 30px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.22);
-    --shadow-pop: 0 18px 42px -12px rgba(15, 23, 42, 0.22);
-    --text: #0f172a;
-    --muted: #526074;
+    --surface-elevated: #f8fafd;
+    --surface-2: #edf1f8;
+    --surface-hover: #e2e8f3;
+    --border: rgba(15, 23, 42, 0.085);
+    --border-strong: rgba(15, 23, 42, 0.17);
+    --border-highlight: rgba(255, 255, 255, 0.95);
+    --shadow-card: 0 6px 24px -10px rgba(15, 23, 42, 0.075), 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 0 inset var(--border-highlight);
+    --shadow-hover: 0 14px 32px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.22);
+    --shadow-pop: 0 22px 48px -12px rgba(15, 23, 42, 0.18);
+    --text: #0b1220;
+    --text-secondary: #334155;
+    --muted: #5b687c;
     --selected: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    --selected-glow: rgba(37, 99, 235, 0.28);
-    --warn: #b45309;
+    --selected-glow: rgba(37, 99, 235, 0.24);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.10);
     --accent: #2563eb;
-    --accent-soft: rgba(37, 99, 235, 0.10);
-    --green: #059669;
-    --danger: #dc2626;
+    --accent-soft: rgba(37, 99, 235, 0.09);
+    --green: #0d9488;
+    --green-soft: rgba(13, 148, 136, 0.10);
+    --danger: #e11d48;
+    --danger-soft: rgba(225, 29, 72, 0.09);
     color-scheme: light;
   }
 
@@ -79,88 +96,89 @@
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(680px 440px at 6% -6%, var(--bg-glow-1), transparent 70%),
-      radial-gradient(580px 380px at 94% 2%, var(--bg-glow-2), transparent 72%),
-      radial-gradient(520px 360px at 50% 102%, var(--bg-glow-3), transparent 70%);
+      radial-gradient(760px 420px at 8% -8%, var(--bg-glow-1), transparent 72%),
+      radial-gradient(640px 380px at 92% -4%, var(--bg-glow-2), transparent 72%),
+      radial-gradient(580px 380px at 50% 104%, var(--bg-glow-3), transparent 72%),
+      radial-gradient(var(--bg-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
     background-attachment: fixed;
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 13.5px;
+    font-family: var(--font-sans);
+    font-size: 13px;
     line-height: 1.5;
-    padding: 22px 24px 56px;
+    padding: 18px 24px 52px;
     min-height: 100vh;
-    transition: background-color 0.3s var(--ease-out), color 0.22s ease;
+    transition: background-color 0.28s var(--ease-out), color 0.2s ease;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   .container {
-    max-width: 1320px;
+    max-width: 1360px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
-  @keyframes springRise {
-    0% { opacity: 0; transform: translateY(16px) scale(0.98); }
-    65% { opacity: 1; transform: translateY(-2px) scale(1.003); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+  @keyframes fadeRise {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
-  @keyframes kpiPop {
-    0% { transform: scale(0.93); opacity: 0.72; }
-    58% { transform: scale(1.045); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+  @keyframes kpiRefresh {
+    0% { opacity: 0.65; transform: translateY(2px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
-  @keyframes barSpringUp {
-    0% { transform: scaleY(0); opacity: 0.3; }
-    72% { transform: scaleY(1.04); opacity: 1; }
+  @keyframes barGrow {
+    0% { transform: scaleY(0); opacity: 0.25; }
     100% { transform: scaleY(1); opacity: 1; }
   }
   @keyframes pulseLive {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.52); }
-    60% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.48); }
+    65% { box-shadow: 0 0 0 5px rgba(45, 212, 191, 0); }
   }
-  @keyframes tooltipPop {
-    0% { opacity: 0; transform: translateY(5px) scale(0.94); }
+  @keyframes tooltipIn {
+    0% { opacity: 0; transform: translateY(4px) scale(0.97); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes spinFull {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
-  @keyframes toastIn {
-    0% { opacity: 0; transform: translate(-50%, 22px) scale(0.90); }
-    68% { opacity: 1; transform: translate(-50%, -3px) scale(1.02); }
+  @keyframes toastSlide {
+    0% { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
     100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
   }
-  @keyframes modalIn {
-    0% { opacity: 0; transform: translateY(16px) scale(0.95); }
-    70% { opacity: 1; transform: translateY(-2px) scale(1.008); }
+  @keyframes modalRise {
+    0% { opacity: 0; transform: translateY(12px) scale(0.975); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  .anim-in { animation: springRise 0.54s var(--spring-snappy) both; }
-  .anim-d1 { animation-delay: 0.04s; }
-  .anim-d2 { animation-delay: 0.08s; }
-  .anim-d3 { animation-delay: 0.12s; }
-  .anim-d4 { animation-delay: 0.16s; }
-  .anim-d5 { animation-delay: 0.20s; }
-  .anim-d6 { animation-delay: 0.24s; }
-  .anim-d7 { animation-delay: 0.28s; }
+  .anim-in { animation: fadeRise 0.42s var(--ease-out) both; }
+  .anim-d1 { animation-delay: 0.03s; }
+  .anim-d2 { animation-delay: 0.06s; }
+  .anim-d3 { animation-delay: 0.09s; }
+  .anim-d4 { animation-delay: 0.12s; }
+  .anim-d5 { animation-delay: 0.15s; }
+  .anim-d6 { animation-delay: 0.18s; }
+  .anim-d7 { animation-delay: 0.21s; }
 
-  /* App Header Shell */
+  /* Command Header Shell */
   .topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 60;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px 18px;
-    padding: 14px 18px;
-    background: var(--surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    gap: 12px 18px;
+    padding: 13px 18px;
+    background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
   }
   .brand-wrap {
@@ -177,99 +195,88 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.42);
+    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
     cursor: pointer;
-    transition: transform 0.38s var(--spring), box-shadow 0.25s ease;
+    transition: transform 0.24s var(--ease-out), box-shadow 0.24s ease;
   }
   .brand-logo:hover {
-    transform: scale(1.07) rotate(-2.5deg);
-    box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.52);
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 10px 24px -5px rgba(37, 99, 235, 0.62);
   }
   .brand-logo svg { width: 40px; height: 40px; display: block; border-radius: 11px; }
   .title-block { min-width: 0; }
   .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .title-block h1 {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.35px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
+    font-size: 17.5px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
     color: var(--text);
     line-height: 1.2;
-  }
-  .brand-orb {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    display: inline-block;
-    flex-shrink: 0;
-    animation: pulseLive 2.6s ease-in-out infinite;
   }
   .ver-pill {
     display: inline-flex;
     align-items: center;
-    height: 21px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .ver-pill:hover {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 20px;
     padding: 0 8px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 700;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-    cursor: pointer;
-    transition: transform 0.3s var(--spring), background-color 0.18s ease;
-  }
-  .ver-pill:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent) 18%, transparent); }
-  .app-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px 16px;
-    padding: 12px 4px 2px;
-    margin-top: 2px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .footer-left, .footer-right { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .app-footer a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.16s ease; }
-  .app-footer a:hover { color: var(--accent); }
-  .footer-sep { opacity: 0.45; }
-  .about-hero { display: flex; align-items: center; gap: 16px; padding: 6px 0; }
-  .about-logo { width: 56px; height: 56px; flex-shrink: 0; border-radius: 15px; box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.45); }
-  .about-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .about-kv {
-    padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 2px;
-  }
-  .about-kv span { font-size: 11px; color: var(--muted); }
-  .about-kv b { font-size: 12.5px; color: var(--text); font-weight: 600; }
-  .title-block .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .source-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-  .detected-banner {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    height: 24px;
-    padding: 0 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
     font-weight: 600;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
+  }
+  .live-pill.syncing {
     color: var(--accent);
     background: var(--accent-soft);
-    border: 1px solid rgba(59, 130, 246, 0.26);
-    cursor: pointer;
-    transition: transform 0.34s var(--spring), background-color 0.2s ease;
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
   }
-  .detected-banner:hover { transform: translateY(-1px) scale(1.02); background: rgba(59, 130, 246, 0.20); }
-  .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .action-divider { width: 1px; height: 20px; background: var(--border-strong); margin: 0 2px; }
+  .live-pill.offline {
+    color: var(--muted);
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+  .brand-orb {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .live-pill:not(.offline) .brand-orb {
+    animation: pulseLive 2.6s ease-in-out infinite;
+  }
+  .title-block .sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .source-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .topbar-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .action-divider { width: 1px; height: 18px; background: var(--border-strong); margin: 0 2px; }
 
-  /* Frosted Cards */
+  /* Surfaces & Cards */
   .controls-bar, .card {
     background: var(--surface);
     backdrop-filter: blur(14px);
@@ -280,21 +287,21 @@
     position: relative;
   }
   .controls-bar {
-    padding: 12px 14px;
+    padding: 10px 14px;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 12px;
+    gap: 9px 12px;
     align-items: center;
-    transition: border-color 0.22s ease, box-shadow 0.28s var(--ease-out);
+    transition: border-color 0.2s ease;
   }
   .controls-bar:hover { border-color: var(--border-strong); }
   .card {
-    padding: 18px 18px 16px;
-    transition: transform 0.38s var(--spring), border-color 0.22s ease, box-shadow 0.32s var(--ease-out);
+    padding: 17px 18px 16px;
+    transition: border-color 0.22s ease, box-shadow 0.26s var(--ease-out), transform 0.26s var(--ease-out);
   }
   .card:hover { border-color: var(--border-strong); }
 
-  /* Segmented Button Group with Pixel-Aligned Elastic Sliding Pill */
+  /* Segmented Controls with Precision Sliding Pill */
   .btn-group {
     position: relative;
     display: inline-flex;
@@ -303,7 +310,7 @@
     gap: 2px;
     background: var(--surface-2);
     padding: 3px;
-    border-radius: 10px;
+    border-radius: 9px;
     border: 1px solid var(--border);
     isolation: isolate;
     min-height: var(--ctrl-h);
@@ -313,12 +320,12 @@
     top: 0;
     left: 0;
     z-index: 0;
-    border-radius: 7px;
+    border-radius: 6.5px;
     background: var(--selected);
     box-shadow: 0 2px 8px -2px var(--selected-glow), 0 1px 0 inset rgba(255, 255, 255, 0.22);
     pointer-events: none;
     opacity: 0;
-    transition: transform 0.44s var(--spring-pill), width 0.44s var(--spring-pill), height 0.34s var(--spring-pill), opacity 0.18s ease;
+    transition: transform 0.3s var(--spring-pill), width 0.3s var(--spring-pill), height 0.24s var(--spring-pill), opacity 0.16s ease;
     will-change: transform, width;
   }
   .btn-group button {
@@ -327,26 +334,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 28px;
-    padding: 0 12px;
+    height: 27px;
+    padding: 0 11px;
     background: transparent;
     color: var(--muted);
     border: none;
-    border-radius: 7px;
-    font-size: 12.5px;
-    font-weight: 500;
+    border-radius: 6.5px;
+    font-size: 12px;
+    font-weight: 550;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
-    transition: color 0.2s ease, transform 0.34s var(--spring);
+    transition: color 0.18s ease;
   }
   .btn-group button:hover { color: var(--text); }
-  .btn-group button:active { transform: scale(0.94); }
-  .btn-group button.active { color: #ffffff; font-weight: 600; }
+  .btn-group button.active { color: #ffffff; font-weight: 650; }
   .btn-group:not(.pill-ready) button.active { background: var(--selected); }
 
-  /* Standalone Buttons */
+  /* Buttons & Inputs */
   button {
     background: transparent;
     color: var(--muted);
@@ -363,10 +369,10 @@
     justify-content: center;
     gap: 6px;
     white-space: nowrap;
-    transition: transform 0.36s var(--spring), background-color 0.18s ease, border-color 0.2s ease, color 0.18s ease, box-shadow 0.24s var(--ease-out);
+    transition: background-color 0.16s ease, border-color 0.18s ease, color 0.16s ease, box-shadow 0.2s ease, transform 0.16s ease;
   }
   button:hover:not(:disabled) { color: var(--text); }
-  button:active:not(:disabled) { transform: scale(0.94); }
+  button:active:not(:disabled) { transform: scale(0.97); }
 
   .btn-outline {
     border: 1px solid var(--border);
@@ -374,210 +380,331 @@
     color: var(--text);
     padding: 0 12px;
     height: var(--ctrl-h);
-    border-radius: 10px;
-    font-weight: 500;
+    border-radius: 9px;
+    font-weight: 550;
     position: relative;
   }
   .btn-outline:hover:not(:disabled) {
-    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border-strong));
     background: var(--surface-hover);
-    transform: translateY(-1.5px);
-    box-shadow: 0 6px 16px -8px var(--selected-glow);
+    box-shadow: 0 4px 14px -6px var(--selected-glow);
   }
-  .btn-outline:active:not(:disabled) { transform: translateY(0) scale(0.95); box-shadow: none; }
   .btn-primary {
-    border: 1px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     background: var(--selected);
     color: #ffffff;
     padding: 0 14px;
     height: var(--ctrl-h);
-    border-radius: 10px;
+    border-radius: 9px;
     font-weight: 600;
-    box-shadow: 0 4px 12px -4px var(--selected-glow);
+    box-shadow: 0 4px 14px -4px var(--selected-glow);
   }
   .btn-primary:hover:not(:disabled) {
     color: #ffffff;
-    filter: brightness(1.08);
-    transform: translateY(-1.5px);
-    box-shadow: 0 8px 18px -6px var(--selected-glow);
+    filter: brightness(1.07);
+    box-shadow: 0 6px 18px -4px var(--selected-glow);
   }
-  .btn-primary:active:not(:disabled) { transform: translateY(0) scale(0.95); }
+  .btn-ghost-danger {
+    color: var(--danger);
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    border: 1px solid transparent;
+  }
+  .btn-ghost-danger:hover:not(:disabled) {
+    color: var(--danger);
+    background: var(--danger-soft);
+    border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  }
 
-  .btn-ico { width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .btn-ico svg { width: 15px; height: 15px; display: block; }
+  .btn-ico { width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .btn-ico svg { width: 14px; height: 14px; display: block; }
   .is-spinning svg { animation: spinFull 0.85s linear infinite; }
   .btn-dot {
     width: 7px; height: 7px; border-radius: 50%;
-    background: var(--green); box-shadow: 0 0 0 2px var(--surface-2);
+    background: var(--warn); box-shadow: 0 0 0 2px var(--surface-solid);
     position: absolute; top: 5px; right: 5px; display: none;
   }
   .btn-dot.show { display: block; }
 
-  .custom-days { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .custom-days { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
   input[type="number"], input[type="date"], input[type="text"], select, textarea {
     background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 9px;
     padding: 0 10px;
     height: var(--ctrl-h);
     font-size: 12.5px;
     font-family: inherit;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.24s var(--ease-out), background-color 0.18s ease;
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
   }
   textarea { height: auto; padding: 10px 12px; line-height: 1.55; resize: vertical; }
   input:hover, select:hover, textarea:hover { border-color: var(--border-strong); }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  input[type="number"] { width: 72px; text-align: right; }
+  input[type="number"] { width: 70px; text-align: right; font-family: var(--font-mono); }
 
-  /* KPI Grid */
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .kpi-card { overflow: hidden; cursor: default; }
-  .kpi-card::before {
-    content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 2.5px;
-    border-radius: 0 0 4px 4px; background: var(--kpi-accent, var(--accent)); opacity: 0.78;
-    transition: left 0.4s var(--spring), right 0.4s var(--spring), opacity 0.22s ease;
+  /* KPI Telemetry Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+  .kpi-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px 15px;
   }
-  .kpi-card:hover { transform: translateY(-4px) scale(1.012); box-shadow: var(--shadow-hover); }
-  .kpi-card:hover::before { left: 0; right: 0; opacity: 1; }
-  .kpi-card:active { transform: translateY(-1px) scale(0.985); }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 4%, var(--kpi-accent, var(--accent)) 50%, transparent 96%);
+    opacity: 0.72;
+    transition: opacity 0.22s ease;
+  }
+  .kpi-card::after {
+    content: "";
+    position: absolute;
+    top: -42px;
+    right: -42px;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--kpi-accent, var(--accent)) 14%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+  .kpi-card:hover::before { opacity: 1; }
   .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .kpi-icon {
-    width: 32px; height: 32px; border-radius: 10px;
+    width: 30px; height: 30px; border-radius: 8.5px;
     display: inline-flex; align-items: center; justify-content: center;
-    background: color-mix(in srgb, var(--kpi-accent, var(--accent)) 13%, var(--surface-2));
-    border: 1px solid color-mix(in srgb, var(--kpi-accent, var(--accent)) 26%, transparent);
+    background: color-mix(in srgb, var(--kpi-accent, var(--accent)) 12%, var(--surface-2));
+    border: 1px solid color-mix(in srgb, var(--kpi-accent, var(--accent)) 24%, transparent);
     color: var(--kpi-accent, var(--accent)); flex-shrink: 0;
-    transition: transform 0.38s var(--spring);
   }
-  .kpi-icon svg { width: 15px; height: 15px; display: block; }
-  .kpi-card:hover .kpi-icon { transform: scale(1.12) rotate(-5deg); }
-  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
-  .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-top: 6px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; transform-origin: left center; }
-  .kpi-val.pop { animation: kpiPop 0.4s var(--spring); }
-  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .kpi-icon svg { width: 14px; height: 14px; display: block; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 550; letter-spacing: 0.01em; }
+  .kpi-val {
+    font-size: 27px;
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    margin-top: 7px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .kpi-val.pop { animation: kpiRefresh 0.28s var(--ease-out); }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .kpi-comp-bar {
+    display: flex;
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin-top: 9px;
+    gap: 1.5px;
+  }
+  .kpi-comp-bar span { height: 100%; border-radius: 999px; transition: width 0.45s var(--ease-out); }
   .kpi-grid .kpi-card:nth-child(1) { --kpi-accent: var(--c1); }
   .kpi-grid .kpi-card:nth-child(2) { --kpi-accent: var(--c3); }
   .kpi-grid .kpi-card:nth-child(3) { --kpi-accent: var(--c4); }
   .kpi-grid .kpi-card:nth-child(4) { --kpi-accent: var(--c2); }
   .kpi-grid .kpi-card:first-child .kpi-val { color: var(--accent); }
 
-  /* Sections */
-  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .section-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.15px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; transition: transform 0.32s var(--spring), color 0.18s ease; }
-  .legend-item:hover { color: var(--text); transform: translateY(-1px); }
-  .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+  /* Section Headers */
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+  .section-title-wrap { display: inline-flex; align-items: center; gap: 8px; }
+  .section-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+  .section-tag {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 11px; font-size: 11.5px; color: var(--muted); }
+  .legend-item { display: inline-flex; align-items: center; gap: 5.5px; transition: color 0.16s ease; }
+  .legend-item:hover { color: var(--text); }
+  .dot { width: 8px; height: 8px; border-radius: 2.5px; display: inline-block; flex-shrink: 0; }
 
-  /* Chart */
-  .chart-wrap { position: relative; width: 100%; height: 280px; }
+  /* Daily Stacked Bar Chart */
+  .chart-wrap { position: relative; width: 100%; height: 286px; }
   .chart-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .chart-bar { transform-box: fill-box; transform-origin: bottom center; animation: barSpringUp 0.54s var(--spring-snappy) both; transition: filter 0.18s ease, opacity 0.18s ease; }
-  .chart-wrap svg.hovering .chart-col { opacity: 0.45; transition: opacity 0.16s ease; }
+  .chart-bar { transform-box: fill-box; transform-origin: bottom center; animation: barGrow 0.38s var(--ease-out) both; transition: filter 0.16s ease, opacity 0.16s ease; }
+  .chart-wrap svg.hovering .chart-col { opacity: 0.38; transition: opacity 0.15s ease; }
   .chart-wrap svg.hovering .chart-col.is-hot { opacity: 1; }
-  .chart-wrap svg.hovering .chart-col.is-hot .chart-bar { filter: brightness(1.14) saturate(1.1); }
-  .bar-cursor { fill: var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.16s ease, x 0.24s var(--spring-pill); }
-  .bar-cursor.show { opacity: 0.09; }
+  .chart-wrap svg.hovering .chart-col.is-hot .chart-bar { filter: brightness(1.12); }
+  .bar-cursor { fill: var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.14s ease, x 0.18s var(--spring-pill); }
+  .bar-cursor.show { opacity: 0.08; }
 
-  /* Tooltip */
+  /* Floating Precision Tooltip */
   .tooltip {
     position: fixed; pointer-events: none; z-index: 999; display: none;
-    background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 13px;
-    font-size: 12px; box-shadow: var(--shadow-pop); min-width: 196px; max-width: calc(100vw - 24px); overflow-wrap: anywhere;
+    background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-strong); border-radius: 11px; padding: 10px 13px;
+    font-size: 12px; box-shadow: var(--shadow-pop); min-width: 210px; max-width: calc(100vw - 24px);
   }
-  .tooltip.visible { display: block; animation: tooltipPop 0.2s var(--spring-snappy) both; }
-  .tooltip .tt-date { font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 5px; color: var(--text); }
-  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 3px 0; }
-  .tooltip .tt-name { display: flex; align-items: center; gap: 6px; color: var(--muted); }
-  .tooltip .tt-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; white-space: nowrap; }
+  .tooltip.visible { display: block; animation: tooltipIn 0.16s var(--ease-out) both; }
+  .tooltip .tt-date {
+    font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid var(--border); padding-bottom: 5px;
+    color: var(--text); font-family: var(--font-mono); font-size: 11.5px; display: flex; justify-content: space-between; gap: 12px;
+  }
+  .tooltip .tt-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 3.5px 0; }
+  .tooltip .tt-name { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+  .tooltip .tt-val { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; font-size: 11.5px; }
 
   /* Horizontal Ranking Bars */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .hbar-list { display: flex; flex-direction: column; gap: 7px; }
+  .hbar-list { display: flex; flex-direction: column; gap: 5px; }
   .hbar-row {
-    display: grid; grid-template-columns: 152px 1fr 92px; align-items: center; gap: 10px;
-    padding: 6px 9px; margin: 0 -9px; border-radius: 10px; cursor: pointer; border: 1px solid transparent;
-    transition: transform 0.36s var(--spring), background-color 0.18s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    display: grid; grid-template-columns: 24px minmax(110px, 148px) 1fr auto; align-items: center; gap: 9px;
+    padding: 6px 9px; margin: 0 -9px; border-radius: 9px; cursor: pointer; border: 1px solid transparent;
+    transition: background-color 0.16s ease, border-color 0.18s ease;
   }
-  .hbar-row:hover { background: var(--surface-2); transform: translateX(4px); }
-  .hbar-row:active { transform: translateX(2px) scale(0.98); }
-  .hbar-row.selected { background: var(--surface-2); border-color: var(--accent); box-shadow: 0 4px 12px -6px var(--selected-glow); }
-  .hbar-label { text-align: left; color: var(--text); overflow-wrap: anywhere; font-weight: 500; font-size: 12.5px; }
-  .hbar-track { height: 13px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-  .hbar-fill { height: 100%; border-radius: 999px; width: 0; transition: width 0.64s var(--spring-snappy); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24); }
-  .hbar-val { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; color: var(--text); }
+  .hbar-row:hover { background: var(--surface-2); }
+  .hbar-row.selected { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 42%, transparent); }
+  .hbar-rank { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .hbar-label { text-align: left; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; font-size: 12.5px; }
+  .hbar-track { height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .hbar-fill { height: 100%; border-radius: 999px; width: 0; transition: width 0.5s var(--ease-out); }
+  .hbar-val {
+    text-align: right; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--text);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .hbar-share { font-size: 10.5px; color: var(--muted); font-weight: 500; min-width: 38px; text-align: right; }
 
-  /* Table */
-  .table-wrap { overflow: auto; max-height: 65vh; border-radius: 10px; }
-  .table-wrap th { position: sticky; top: 0; z-index: 2; background: var(--surface-solid); border-bottom: 1px solid var(--border-strong); }
+  /* Model Detail Table */
+  .search-box-wrap { position: relative; display: inline-flex; align-items: center; }
+  .search-kbd {
+    position: absolute; right: 8px; pointer-events: none;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--muted);
+    background: var(--surface-solid); border: 1px solid var(--border); border-radius: 4px;
+    padding: 0 5px; height: 18px; line-height: 16px;
+  }
+  .table-wrap { overflow: auto; max-height: 64vh; border-radius: 10px; border: 1px solid var(--border); }
+  .table-wrap th {
+    position: sticky; top: 0; z-index: 2; background: var(--surface-elevated);
+    border-bottom: 1px solid var(--border-strong); font-size: 11.5px; letter-spacing: 0.01em;
+  }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
   th:nth-child(1), td:nth-child(1), th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
-  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; transition: color 0.16s ease, background-color 0.16s ease; }
-  th:hover { color: var(--text); background: var(--surface-2); }
-  td.num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-  tbody tr { transition: background-color 0.14s ease; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; transition: color 0.14s ease, background-color 0.14s ease; }
+  th:hover { color: var(--text); background: var(--surface-hover); }
+  td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background-color 0.12s ease; }
   tbody tr:hover td { background: var(--surface-2); }
   .badge {
-    display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 8.5px; border-radius: 6px;
     font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border);
-    transition: transform 0.32s var(--spring), border-color 0.18s ease;
   }
-  tbody tr:hover .badge { transform: scale(1.03); border-color: var(--border-strong); }
-  .empty { text-align: center; padding: 32px; color: var(--muted); }
+  .model-slug {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .tot-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .mini-share {
+    width: 40px; height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: inline-block;
+  }
+  .mini-share > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .unpriced-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 28%, transparent);
+    cursor: pointer; font-family: var(--font-sans);
+  }
+  .unpriced-pill:hover { filter: brightness(1.1); }
+  .empty { text-align: center; padding: 30px; color: var(--muted); font-size: 12.5px; }
 
   .card, .custom-days, .section-head > *, .two-col > *, .three-col > * { min-width: 0; }
   .warn { color: var(--warn); }
-  summary { cursor: pointer; width: fit-content; padding: 2px 0; transition: color 0.16s ease; }
+  summary { cursor: pointer; width: fit-content; padding: 1px 0; transition: color 0.16s ease; user-select: none; }
   summary:hover { color: var(--text); }
   details:not([open]) #sourceList { display: none; }
-  #sourceList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; max-width: 780px; }
+  #sourceList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; max-width: 820px; }
   .src-chip {
-    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px;
+    display: inline-flex; align-items: center; gap: 5.5px; padding: 2.5px 9px; border-radius: 6px; font-size: 11px;
     background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-    transition: transform 0.3s var(--spring), border-color 0.18s ease;
   }
-  .src-chip:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-  .src-chip .src-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .src-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .src-chip .src-meta { color: var(--muted); font-family: var(--font-mono); font-size: 10.5px; }
+  .src-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
   .src-dot.ok { background: var(--green); }
   .src-dot.archived { background: var(--accent); opacity: 0.78; }
   .src-dot.disabled { background: var(--muted); opacity: 0.45; }
-  .src-dot.missing, .src-dot.warning { background: var(--warn); }
+  .src-dot.warning { background: var(--warn); }
 
-  .filters { gap: 10px 12px; flex-wrap: wrap; flex: 1 1 100%; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .filters { gap: 9px 12px; flex-wrap: wrap; flex: 1 1 100%; padding-top: 8px; border-top: 1px solid var(--border); }
   .filters select { max-width: 220px; min-width: 0; }
   .filters label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-  #tableSearch { max-width: 100%; }
-  #resetFilters { margin-left: auto; color: var(--accent); font-weight: 600; border-radius: 10px; padding: 0 12px; }
-  #resetFilters:hover { background: var(--accent-soft); transform: translateY(-1px); }
+  #tableSearch { padding-right: 28px; }
+  #resetFilters { margin-left: auto; color: var(--accent); font-weight: 600; border-radius: 8px; padding: 0 10px; height: 30px; }
+  #resetFilters:hover { background: var(--accent-soft); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button:disabled { cursor: default; opacity: 0.48; transform: none !important; }
+  button:disabled { cursor: default; opacity: 0.45; transform: none !important; }
 
-  .compare { display: flex; flex-direction: column; gap: 9px; padding-top: 2px; }
+  /* Period Compare & ROI Cards */
+  .compare { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
   .compare-item {
-    font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; padding: 8px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
-    transition: transform 0.34s var(--spring), border-color 0.18s ease;
+    font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8.5px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
   }
-  .compare-item:hover { transform: translateX(3px); border-color: var(--border-strong); }
-  .compare-item .cmp-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .compare-item b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .delta { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .delta.up { color: #34d399; background: rgba(52, 211, 153, 0.14); }
-  .delta.down { color: #f87171; background: rgba(248, 113, 113, 0.14); }
-  [data-theme="light"] .delta.up { color: #059669; }
-  [data-theme="light"] .delta.down { color: #dc2626; }
+  .compare-item .cmp-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+  .compare-item b { color: var(--text); font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .delta { display: inline-block; padding: 1px 6.5px; border-radius: 5px; font-size: 10.5px; font-weight: 700; font-family: var(--font-mono); }
+  .delta.up { color: var(--green); background: var(--green-soft); }
+  .delta.down { color: var(--danger); background: var(--danger-soft); }
 
-  .heat-scroll { overflow-x: auto; padding: 6px 4px 8px; }
-  .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 15px); grid-auto-columns: 15px; gap: 4px; width: max-content; }
-  .heat i { width: 15px; height: 15px; border-radius: 4px; background: var(--surface-2); display: block; transition: transform 0.36s var(--spring), box-shadow 0.22s ease, filter 0.18s ease; }
+  /* 365-Day Activity Heatmap */
+  .heat-scroll { overflow-x: auto; padding: 4px 2px 6px; }
+  .heat-outer { display: inline-flex; flex-direction: column; gap: 4px; }
+  .heat-months {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 14px;
+    gap: 3.5px;
+    padding-left: 24px;
+    font-size: 10.5px;
+    color: var(--muted);
+    height: 14px;
+    line-height: 14px;
+  }
+  .heat-months span { white-space: nowrap; }
+  .heat-body { display: inline-flex; gap: 6px; align-items: flex-start; }
+  .heat-weekdays {
+    display: grid;
+    grid-template-rows: repeat(7, 14px);
+    gap: 3.5px;
+    font-size: 10px;
+    color: var(--muted);
+    width: 18px;
+    line-height: 14px;
+    text-align: right;
+  }
+  .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; gap: 3.5px; width: max-content; }
+  .heat i { width: 14px; height: 14px; border-radius: 3.5px; background: var(--surface-2); display: block; transition: transform 0.16s ease, box-shadow 0.16s ease; }
   .heat i[data-date] { cursor: pointer; }
-  .heat i[data-date]:hover { transform: scale(1.42); z-index: 3; position: relative; box-shadow: 0 0 0 2px var(--accent), 0 4px 12px var(--selected-glow); filter: brightness(1.12); }
-  .heat i[data-date]:active { transform: scale(0.95); }
+  .heat i[data-date]:hover { transform: scale(1.32); z-index: 3; position: relative; box-shadow: 0 0 0 1.5px var(--accent); }
+  .heat i.is-selected { box-shadow: 0 0 0 2px var(--warn); }
   .heat i.q1, .heat-legend i.q1 { background: #1e3a8a; }
   .heat i.q2, .heat-legend i.q2 { background: #1d4ed8; }
   .heat i.q3, .heat-legend i.q3 { background: #3b82f6; }
@@ -586,103 +713,134 @@
   [data-theme="light"] .heat i.q2, [data-theme="light"] .heat-legend i.q2 { background: #60a5fa; }
   [data-theme="light"] .heat i.q3, [data-theme="light"] .heat-legend i.q3 { background: #2563eb; }
   [data-theme="light"] .heat i.q4, [data-theme="light"] .heat-legend i.q4 { background: #1e40af; }
-  .heat-legend { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
-  .heat-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; background: var(--surface-2); }
+  .heat-legend { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); }
+  .heat-legend i { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; background: var(--surface-2); }
 
   .subs { display: flex; flex-direction: column; gap: 2px; }
   .sub-row {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center;
-    font-size: 12.5px; padding: 8px 6px; margin: 0 -6px; border-radius: 8px;
-    border-bottom: 1px solid var(--border); transition: background-color 0.16s ease, transform 0.32s var(--spring);
+    font-size: 12.5px; padding: 7.5px 6px; margin: 0 -6px; border-radius: 7px;
+    border-bottom: 1px solid var(--border); transition: background-color 0.14s ease;
   }
-  .sub-row:hover { background: var(--surface-2); transform: translateX(3px); }
+  .sub-row:hover { background: var(--surface-2); }
   .sub-row:last-child { border-bottom: none; }
-  .sub-row .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, monospace; }
-  .sub-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+  .sub-row .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-family: var(--font-mono); font-size: 12px; }
+  .sub-note { font-size: 11.5px; color: var(--muted); margin-top: 9px; line-height: 1.55; }
   .kpi-sub.save { color: var(--green); font-weight: 600; }
   .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
-  .three-col .card:hover, .two-col .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 
-  /* Spring Modal Dialogs */
+  /* Footer */
+  .app-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 16px; padding: 12px 4px 2px; margin-top: 2px;
+    border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted);
+  }
+  .footer-left, .footer-right { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-footer a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.15s ease; }
+  .app-footer a:hover { color: var(--accent); }
+  .footer-sep { opacity: 0.4; }
+  .about-hero { display: flex; align-items: center; gap: 15px; padding: 4px 0; }
+  .about-logo { width: 54px; height: 54px; flex-shrink: 0; border-radius: 14px; box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.45); }
+  .about-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .about-kv {
+    padding: 9px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .about-kv span { font-size: 11px; color: var(--muted); }
+  .about-kv b { font-size: 12.5px; color: var(--text); font-weight: 600; font-family: var(--font-mono); }
+
+  /* Modal Dialogs */
   .modal-backdrop {
-    position: fixed; inset: 0; z-index: 1100; background: rgba(7, 11, 20, 0.58);
+    position: fixed; inset: 0; z-index: 1100; background: rgba(4, 7, 15, 0.64);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     display: none; align-items: center; justify-content: center; padding: 20px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    width: 100%; max-width: 680px; max-height: 86vh; overflow: auto;
+    width: 100%; max-width: 700px; max-height: 88vh; overflow: auto;
     background: var(--surface-solid); border: 1px solid var(--border-strong); border-radius: 16px;
-    box-shadow: var(--shadow-pop); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
-    animation: modalIn 0.34s var(--spring-snappy) both;
+    box-shadow: var(--shadow-pop); padding: 20px 22px; display: flex; flex-direction: column; gap: 13px;
+    animation: modalRise 0.22s var(--ease-out) both;
   }
   .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-  .modal-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .modal-close { width: 32px; height: 32px; padding: 0; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 16px; }
+  .modal-title { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .modal-close { width: 30px; height: 30px; padding: 0; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 16px; }
   .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
-  .modal-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
-  .chip-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+  .modal-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
   .pick-chip {
-    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 500; cursor: pointer;
-    transition: transform 0.32s var(--spring), border-color 0.18s ease, background-color 0.18s ease;
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 11.5px; font-weight: 550; cursor: pointer;
+    font-family: var(--font-mono);
   }
-  .pick-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .pick-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .pick-chip:hover { border-color: var(--accent); }
+  .pick-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 650; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .form-field { display: flex; flex-direction: column; gap: 5px; }
   .form-field.full { grid-column: 1 / -1; }
-  .form-field label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  .form-field input, .form-field select, .form-field textarea { width: 100%; }
+  .form-field label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .form-field input, .form-field select, .form-field textarea { width: 100%; text-align: left; }
   .prompt-box {
-    width: 100%; min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; line-height: 1.55; background: var(--surface-2); color: var(--text);
-    border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    width: 100%; min-height: 132px; font-family: var(--font-mono);
+    font-size: 11.5px; line-height: 1.55; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
   }
+  .saved-list {
+    display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow: auto;
+  }
+  .saved-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 6px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .saved-item code { font-family: var(--font-mono); color: var(--accent); font-size: 11.5px; }
   .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
   .status-box {
-    padding: 11px 13px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
-    font-size: 12.5px; line-height: 1.6; color: var(--text); white-space: pre-wrap; word-break: break-word;
+    padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; line-height: 1.6; color: var(--text); white-space: pre-wrap; word-break: break-word;
   }
-  .status-box.ok { border-color: rgba(52, 211, 153, 0.45); }
-  .status-box.warn { border-color: rgba(251, 191, 36, 0.45); }
-  .status-box.err { border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
-  .tab-panel { display: none; flex-direction: column; gap: 12px; }
+  .status-box.ok { border-color: color-mix(in srgb, var(--green) 48%, transparent); }
+  .status-box.warn { border-color: color-mix(in srgb, var(--warn) 48%, transparent); }
+  .status-box.err { border-color: color-mix(in srgb, var(--danger) 48%, transparent); color: var(--danger); }
+  .tab-panel { display: none; flex-direction: column; gap: 11px; }
   .tab-panel.active { display: flex; }
+  .prompt-fold { border-top: 1px dashed var(--border); padding-top: 8px; font-size: 12px; color: var(--muted); }
+  .prompt-fold summary { font-weight: 600; margin-bottom: 6px; }
 
   .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 24px); z-index: 1250;
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 1250;
     background: var(--surface-solid); color: var(--text); border: 1px solid var(--border-strong);
     border-radius: 999px; padding: 8px 16px; font-size: 12.5px; font-weight: 600;
     box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; display: none;
   }
-  .toast.show { display: block; animation: toastIn 0.38s var(--spring) forwards; }
+  .toast.show { display: block; animation: toastSlide 0.24s var(--ease-out) forwards; }
 
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
+    .topbar { position: static; }
     .three-col { grid-template-columns: 1fr; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .two-col { grid-template-columns: 1fr; }
     .action-divider { display: none; }
+    .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    body { padding: 14px 12px 40px; }
+    body { padding: 12px 12px 40px; }
     .card, .controls-bar { padding: 13px; }
     .kpi-grid { gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpi-val { font-size: 21px; }
-    .controls-bar { gap: 8px; }
+    .kpi-val { font-size: 20px; }
     .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .filters label { flex-direction: column; align-items: stretch; gap: 4px; }
     .filters select, .dates { width: 100%; max-width: 100%; }
     .dates input { min-width: 0; flex: 1; padding: 0 6px; }
     .chart-wrap { height: 228px; }
-    .hbar-row { grid-template-columns: minmax(0, 35%) 1fr max-content; gap: 8px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .legend { gap: 8px; }
+    .hbar-row { grid-template-columns: 20px minmax(80px, 34%) 1fr auto; gap: 6px; }
+    .form-grid, .form-grid-4 { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -691,19 +849,21 @@
 </head>
 <body>
 <div class="container">
-  <div class="topbar anim-in">
+  <header class="topbar anim-in">
     <div class="brand-wrap">
       <div class="brand-logo" id="brandLogoBtn" title="关于 AgentTokens"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
       <div class="title-block">
         <div class="title-row">
           <h1>AgentTokens</h1>
-          <button type="button" class="ver-pill" id="appVerBadge" title="查看版本与版权信息">v2.0.1</button>
-          <span class="brand-orb" title="本地实时归档已就绪" aria-hidden="true"></span>
+          <button type="button" class="ver-pill" id="appVerBadge" title="查看版本与引擎信息">v2.3.0</button>
+          <span class="live-pill" id="liveStatusPill" title="本地 SQLite WAL 实时归档引擎">
+            <span class="brand-orb" aria-hidden="true"></span>
+            <span id="liveStatusText">本地就绪</span>
+          </span>
         </div>
         <div class="sub" id="metaSub">加载中...</div>
         <div class="source-row">
           <details class="sub"><summary id="sourceSummary"></summary><div id="sourceList"></div></details>
-          <button class="detected-banner" id="detectedBanner" style="display:none;" type="button"></button>
         </div>
       </div>
     </div>
@@ -718,16 +878,16 @@
         <button type="button" data-cur="USD">$ USD</button>
       </div>
       <span class="action-divider" aria-hidden="true"></span>
-      <button type="button" class="btn-outline" id="syncBtn" title="立即重新扫描本机各 AI 工具日志">
+      <button type="button" class="btn-outline" id="syncBtn" title="增量扫描本机 AI 工具日志（按住 Shift 点击执行全量重扫）">
         <span class="btn-ico" id="syncIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span>
-        <span>同步</span>
+        <span id="syncBtnText">同步</span>
       </button>
-      <button type="button" class="btn-outline" id="extendBtn" title="接入新 AI 工具 / 更新计费 / 复制 AI 提示词">
-        <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
-        <span>扩展 / 计费</span>
+      <button type="button" class="btn-outline" id="extendBtn" title="配置模型单价、订阅套餐、模型别名或生成新工具适配提示词">
+        <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <span>计费 / 扩展</span>
         <span class="btn-dot" id="extendDot"></span>
       </button>
-      <button type="button" class="btn-outline" id="updateBtn" title="检查 GitHub 新版本并支持国内镜像一键更新">
+      <button type="button" class="btn-outline" id="updateBtn" title="检查 GitHub Releases 并通过国内镜像安全校验更新">
         <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg></span>
         <span>更新</span>
       </button>
@@ -736,21 +896,20 @@
         <span id="themeText">暗色</span>
       </button>
     </div>
-  </div>
+  </header>
 
-  <div class="controls-bar anim-in anim-d1">
+  <section class="controls-bar anim-in anim-d1" aria-label="时间与维度筛选">
     <div class="btn-group" id="daysGroup">
-      <button type="button" data-days="1">1 天</button>
+      <button type="button" data-days="1">今日</button>
       <button type="button" data-days="7">7 天</button>
       <button type="button" data-days="30">30 天</button>
       <button type="button" data-days="90">90 天</button>
       <button type="button" data-days="365" class="active">365 天</button>
-      <button type="button" data-days="999">999 天</button>
       <button type="button" data-days="0">全部</button>
     </div>
 
     <div class="custom-days">
-      <span>自定义</span>
+      <span>近</span>
       <input type="number" id="customDaysInput" aria-label="自定义天数" min="1" max="99999" required placeholder="天数" value="365" />
       <span>天</span>
       <button type="button" class="btn-outline" id="applyCustomDays">应用</button>
@@ -758,7 +917,7 @@
 
     <div class="custom-days dates">
       <input type="date" id="startDate" aria-label="起始日期" />
-      <span>~</span>
+      <span>→</span>
       <input type="date" id="endDate" aria-label="结束日期" />
     </div>
 
@@ -768,48 +927,63 @@
       <label>定价 <select id="priceFilter"><option value="all">全部状态</option><option value="unpriced">仅未定价</option><option value="priced">仅已定价</option></select></label>
       <button type="button" id="resetFilters">重置筛选</button>
     </div>
-  </div>
+  </section>
 
-  <div class="kpi-grid anim-in anim-d2">
+  <section class="kpi-grid anim-in anim-d2" aria-label="核心用量指标">
     <div class="card kpi-card">
-      <div class="kpi-head">
-        <div class="kpi-label">总处理 Token</div>
-        <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <div>
+        <div class="kpi-head">
+          <div class="kpi-label">总处理 Token</div>
+          <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        </div>
+        <div class="kpi-val" id="kpiTokens">-</div>
+        <div class="kpi-sub" id="kpiTokensSub">-</div>
       </div>
-      <div class="kpi-val" id="kpiTokens">-</div>
-      <div class="kpi-sub" id="kpiTokensSub">-</div>
+      <div class="kpi-comp-bar" id="kpiTokenMixBar" title="Token 构成：非缓存输入 / 缓存读取 / 缓存写入 / 输出"></div>
     </div>
+
     <div class="card kpi-card">
-      <div class="kpi-head">
-        <div class="kpi-label">估算费用</div>
-        <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg></span>
+      <div>
+        <div class="kpi-head">
+          <div class="kpi-label">API 等价估算费用</div>
+          <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg></span>
+        </div>
+        <div class="kpi-val" id="kpiCost">-</div>
+        <div class="kpi-sub" id="coverage"></div>
       </div>
-      <div class="kpi-val" id="kpiCost">-</div>
-      <div class="kpi-sub" id="coverage"></div>
       <div class="kpi-sub" id="kpiCostSub">-</div>
     </div>
+
     <div class="card kpi-card">
-      <div class="kpi-head">
-        <div class="kpi-label">总请求次数</div>
-        <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+      <div>
+        <div class="kpi-head">
+          <div class="kpi-label">模型调用请求数</div>
+          <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+        </div>
+        <div class="kpi-val" id="kpiCalls">-</div>
       </div>
-      <div class="kpi-val" id="kpiCalls">-</div>
       <div class="kpi-sub" id="kpiCallsSub">-</div>
     </div>
+
     <div class="card kpi-card">
-      <div class="kpi-head">
-        <div class="kpi-label">输入缓存命中率</div>
-        <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+      <div>
+        <div class="kpi-head">
+          <div class="kpi-label">上下文缓存命中率</div>
+          <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+        </div>
+        <div class="kpi-val" id="kpiCache">-</div>
+        <div class="kpi-sub" id="kpiCacheSub">-</div>
       </div>
-      <div class="kpi-val" id="kpiCache">-</div>
-      <div class="kpi-sub" id="kpiCacheSub">-</div>
       <div class="kpi-sub save" id="kpiSave"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="card anim-in anim-d3">
+  <section class="card anim-in anim-d3">
     <div class="section-head">
-      <span class="section-title" id="chartTitle">每日用量趋势</span>
+      <div class="section-title-wrap">
+        <span class="section-title" id="chartTitle">每日 Token 用量</span>
+        <span class="section-tag" id="chartAvgTag"></span>
+      </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <div class="btn-group" id="stackByGroup">
           <button type="button" data-stack="a" class="active">按工具分色</button>
@@ -819,51 +993,68 @@
       </div>
     </div>
     <div class="chart-wrap" id="chartWrap"></div>
-  </div>
+  </section>
 
-  <div class="card anim-in anim-d4">
+  <section class="card anim-in anim-d4">
     <div class="section-head">
-      <span class="section-title">每日用量热力图</span>
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <span style="font-size:11.5px; color:var(--muted);">点击日期格子可快速筛选单日</span>
-        <div class="heat-legend">少 <i></i><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i> 多</div>
+      <div class="section-title-wrap">
+        <span class="section-title">365 天活跃热力图</span>
+        <span class="section-tag">点击任意方格聚焦单日</span>
+      </div>
+      <div class="heat-legend">低 <i></i><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i> 高</div>
+    </div>
+    <div class="heat-scroll" id="heatScroll">
+      <div class="heat-outer">
+        <div class="heat-months" id="heatMonths"></div>
+        <div class="heat-body">
+          <div class="heat-weekdays" aria-hidden="true"><span></span><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span></div>
+          <div class="heat" id="heatmap"></div>
+        </div>
       </div>
     </div>
-    <div class="heat-scroll"><div class="heat" id="heatmap"></div></div>
-  </div>
+  </section>
 
-  <div class="three-col anim-in anim-d5">
+  <section class="three-col anim-in anim-d5">
     <div class="card">
-      <div class="section-head"><span class="section-title">周期对比</span><span class="legend">当前范围 vs 上一个等长周期</span></div>
+      <div class="section-head"><span class="section-title">环比周期对照</span><span class="section-tag">对比上一等长周期</span></div>
       <div class="compare" id="periodCompare"></div>
     </div>
     <div class="card">
-      <div class="section-head"><span class="section-title">缓存带来的费用变化</span></div>
+      <div class="section-head"><span class="section-title">Prompt 缓存净收益</span></div>
       <div class="subs" id="cacheBox"></div>
     </div>
     <div class="card">
-      <div class="section-head"><span class="section-title">实际支出对比</span></div>
+      <div class="section-head">
+        <span class="section-title">订阅投入回报比（ROI）</span>
+        <button type="button" class="ver-pill" id="quickAddSubBtn" title="直接配置实际订阅月费">+ 配置套餐</button>
+      </div>
       <div class="subs" id="subsBox"></div>
-      <div class="sub-note">估算费用按各模型 API 标准单价折算，不等于订阅套餐的实际扣款。套餐可在「扩展 / 计费」中生成配置。</div>
+      <div class="sub-note">对比各模型官方按量 API 等价账单与你的实际订阅支出，衡量套餐回本倍率。</div>
     </div>
-  </div>
+  </section>
 
-  <div class="two-col anim-in anim-d6">
+  <section class="two-col anim-in anim-d6">
     <div class="card">
-      <div class="section-head"><span class="section-title">按工具统计（App）</span></div>
+      <div class="section-head"><span class="section-title">按客户端工具排行（App）</span><span class="section-tag">点击条目联动筛选</span></div>
       <div class="hbar-list" id="appBars"></div>
     </div>
     <div class="card">
-      <div class="section-head"><span class="section-title">按提供方统计（Provider）</span></div>
+      <div class="section-head"><span class="section-title">按模型提供方排行（Provider）</span><span class="section-tag">点击条目联动筛选</span></div>
       <div class="hbar-list" id="provBars"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="card anim-in anim-d7">
+  <section class="card anim-in anim-d7">
     <div class="section-head">
-      <span class="section-title">模型明细表</span>
+      <div class="section-title-wrap">
+        <span class="section-title">模型级核算明细表</span>
+        <span class="section-tag" id="modelCountTag">0 项</span>
+      </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input type="text" id="tableSearch" aria-label="搜索模型明细" placeholder="搜索工具 / 提供方 / 模型..." style="width:240px;" />
+        <div class="search-box-wrap">
+          <input type="text" id="tableSearch" aria-label="搜索模型明细" placeholder="搜索工具 / 提供方 / 模型..." style="width:248px;" />
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
         <button type="button" class="btn-outline" id="exportCsvBtn">导出 CSV</button>
       </div>
     </div>
@@ -887,13 +1078,13 @@
         <tbody id="modelTbody"></tbody>
       </table>
     </div>
-  </div>
+  </section>
 
   <footer class="app-footer anim-in anim-d7">
     <div class="footer-left">
-      <span id="footerProduct">AgentTokens v2.0.1</span>
+      <span id="footerProduct">AgentTokens v2.3.0</span>
       <span class="footer-sep">·</span>
-      <span>100% 本地隐私运行</span>
+      <span>100% 本地离线归档（SQLite WAL 引擎）</span>
     </div>
     <div class="footer-right">
       <span id="footerCopy">Copyright © 2026 Yaoguang-Lili</span>
@@ -917,28 +1108,27 @@
       <button type="button" class="modal-close" data-close-modal="aboutModal" aria-label="关闭">×</button>
     </div>
     <div class="about-hero">
-      <div class="about-logo"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient><linearGradient id="agLogoSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="58%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoSheen)"/><rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
+      <div class="about-logo"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="agLogoBg2" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#agLogoBg2)"/><rect x="16" y="34" width="7.5" height="15" rx="3" fill="#ffffff" fill-opacity="0.88"/><rect x="28.25" y="26" width="7.5" height="23" rx="3" fill="#ffffff" fill-opacity="0.95"/><rect x="40.5" y="17" width="7.5" height="32" rx="3" fill="#ffffff"/><path d="M20 14C20.5 18.5 21.8 19.8 26.3 20.3C21.8 20.8 20.5 22.1 20 26.6C19.5 22.1 18.2 20.8 13.7 20.3C18.2 19.8 19.5 18.5 20 14Z" fill="#ffffff"/></svg></div>
       <div>
-        <div style="font-size:17px;font-weight:800;color:var(--text);">AgentTokens · 多端 AI 用量看板</div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">零依赖、100% 本地运行的多 Agent AI 用量与费用统计桌面软件</div>
+        <div style="font-size:16.5px;font-weight:750;color:var(--text);">AgentTokens · 多端 AI 用量看板</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">零外部依赖、SQLite WAL 本地持久化、跨客户端 Token 与费用遥测桌面软件</div>
       </div>
     </div>
     <div class="about-meta-grid">
-      <div class="about-kv"><span>当前版本</span><b id="aboutVer">v2.0.0</b></div>
+      <div class="about-kv"><span>当前版本</span><b id="aboutVer">v2.3.0</b></div>
       <div class="about-kv"><span>开发者 / 版权归属</span><b id="aboutAuthor">Yaoguang-Lili</b></div>
-      <div class="about-kv"><span>开源协议</span><b>MIT License</b></div>
+      <div class="about-kv"><span>存储与安全架构</span><b>SQLite WAL + CSRF Guard</b></div>
       <div class="about-kv"><span>运行模式</span><b id="aboutMode">本地桌面应用</b></div>
     </div>
-    <div class="status-box" style="font-size:12px;">Copyright © 2026 Yaoguang-Lili. All rights reserved under the MIT License.
-所有日志均在本地只读扫描并永久归档，不读取聊天正文，不上传任何隐私数据。</div>
+    <div class="status-box" style="font-size:11.5px;">Copyright © 2026 Yaoguang-Lili · MIT License.
+所有日志仅在本机流式解析，只保存时间与 Token 计数，绝不落盘或上传任何对话正文与 API 密钥。</div>
     <div class="modal-actions">
-      <a class="btn-outline" id="aboutRepoBtn" href="https://github.com/Yaoguang-Lili/AgentTokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;font-size:12.5px;">访问 GitHub 主页</a>
+      <a class="btn-outline" id="aboutRepoBtn" href="https://github.com/Yaoguang-Lili/AgentTokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;height:35px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;font-size:12.5px;">GitHub 主页</a>
       <button type="button" class="btn-outline" id="aboutReportBtn">反馈 / 上报问题</button>
       <button type="button" class="btn-primary" id="aboutCheckUpdateBtn">检查更新</button>
     </div>
   </div>
 </div>
-
 
 <!-- 异常诊断与问题上报确认弹窗 -->
 <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
@@ -959,8 +1149,8 @@
       </div>
     </div>
     <div class="form-field">
-      <label for="reportPayloadBox">待上报内容预览（用户名与隐私路径已自动脱敏，完全透明可见）</label>
-      <textarea class="prompt-box" id="reportPayloadBox" readonly style="min-height:160px;"></textarea>
+      <label for="reportPayloadBox">待上报内容预览（用户名、密钥与隐私路径已自动脱敏，完全透明可见）</label>
+      <textarea class="prompt-box" id="reportPayloadBox" readonly style="min-height:150px;"></textarea>
     </div>
     <div class="modal-actions">
       <button type="button" class="btn-outline" data-close-modal="reportModal">暂不上报</button>
@@ -970,24 +1160,133 @@
   </div>
 </div>
 
-<!-- 扩展与 AI 提示词助手弹窗 -->
+<!-- 计费配置与 AI 扩展助手弹窗 -->
 <div class="modal-backdrop" id="extendModal" role="dialog" aria-modal="true" aria-labelledby="extendModalTitle">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title" id="extendModalTitle">AI 扩展与计费提示词助手</div>
+      <div class="modal-title" id="extendModalTitle">计费配置与新工具扩展中心</div>
       <button type="button" class="modal-close" data-close-modal="extendModal" aria-label="关闭">×</button>
     </div>
-    <div class="modal-desc">选择本机已检测到但尚未接入的 AI 工具，或自定义软件/模型计费，一键复制结构化提示词交给任意 AI 编程助手即可自动补齐扫描器或单价配置。</div>
+    <div class="modal-desc">本地应用模式下可直接保存自定义模型单价、订阅套餐与模型别名（独立存储于 <code>data/user-prices.json</code> 与 <code>config.json</code>，在线升级永不丢失）。</div>
 
     <div class="btn-group" id="extendTabGroup">
-      <button type="button" data-tab="tool" class="active">添加新 AI 工具</button>
-      <button type="button" data-tab="price">添加 / 更新模型计费</button>
+      <button type="button" data-tab="price" class="active">模型单价配置</button>
       <button type="button" data-tab="sub">订阅套餐配置</button>
+      <button type="button" data-tab="alias">模型别名映射</button>
+      <button type="button" data-tab="tool">接入新 AI 工具</button>
     </div>
 
-    <div class="tab-panel active" id="tab-tool">
+    <!-- Tab: 模型单价 -->
+    <div class="tab-panel active" id="tab-price">
       <div class="form-field">
-        <label>本机自动检测到的未接入工具（点击快速填充）</label>
+        <label>待定价模型（点击一键带入）</label>
+        <div class="chip-grid" id="unpricedChips"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="extModelName">模型名称（小写标识）</label>
+          <input type="text" id="extModelName" placeholder="例如：gemini-4-helium / claude-opus-4-6" />
+        </div>
+        <div class="form-field">
+          <label for="extModelProvider">厂商 / 备注（可选，仅用于生成提示词）</label>
+          <input type="text" id="extModelProvider" placeholder="例如：Google / Anthropic / OpenAI" />
+        </div>
+      </div>
+      <div class="form-grid-4">
+        <div class="form-field">
+          <label for="priceInInput">输入 ($ / 1M)</label>
+          <input type="number" id="priceInInput" min="0" step="0.001" placeholder="如 2.0" />
+        </div>
+        <div class="form-field">
+          <label for="priceOutInput">输出 ($ / 1M)</label>
+          <input type="number" id="priceOutInput" min="0" step="0.001" placeholder="如 10.0" />
+        </div>
+        <div class="form-field">
+          <label for="priceCrInput">缓存读 ($ / 1M)</label>
+          <input type="number" id="priceCrInput" min="0" step="0.0001" placeholder="默认 0.1×输入" />
+        </div>
+        <div class="form-field">
+          <label for="priceCwInput">缓存写 ($ / 1M)</label>
+          <input type="number" id="priceCwInput" min="0" step="0.001" placeholder="默认 1.25×输入" />
+        </div>
+      </div>
+      <div class="form-field" id="userPricesWrap" style="display:none;">
+        <label>已保存的自定义模型单价</label>
+        <div class="saved-list" id="userPricesList"></div>
+      </div>
+      <details class="prompt-fold">
+        <summary>或生成 AI 自动查价提示词（离线模式 / 不确定官方价格时使用）</summary>
+        <div class="form-field" style="margin-bottom:8px;">
+          <input type="text" id="extModelPrices" placeholder="价格线索（可选）：留空则让 AI 自动查询官方最新 API 定价" />
+        </div>
+        <textarea class="prompt-box" id="extPricePrompt" readonly></textarea>
+      </details>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="copyPricePromptBtn">复制查价提示词</button>
+        <button type="button" class="btn-primary" id="saveModelPriceBtn">直接保存单价并重算</button>
+      </div>
+    </div>
+
+    <!-- Tab: 订阅套餐 -->
+    <div class="tab-panel" id="tab-sub">
+      <div class="form-field">
+        <label>当前已配置的订阅支出</label>
+        <div class="saved-list" id="savedSubsList"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="extSubName">订阅套餐名称</label>
+          <input type="text" id="extSubName" placeholder="例如：Claude Max / Cursor Pro / Antigravity" />
+        </div>
+        <div class="form-field">
+          <label for="extSubPrice">周期实际支出（人民币 ¥）</label>
+          <input type="number" id="extSubPrice" min="0" step="0.01" placeholder="例如：145" />
+        </div>
+        <div class="form-field full">
+          <label for="extSubNote">备注（可选）</label>
+          <input type="text" id="extSubNote" placeholder="例如：月付订阅" />
+        </div>
+      </div>
+      <details class="prompt-fold">
+        <summary>离线配置片段与 AI 提示词</summary>
+        <textarea class="prompt-box" id="extSubPrompt" readonly></textarea>
+      </details>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="copySubPromptBtn">复制提示词</button>
+        <button type="button" class="btn-primary" id="saveSubBtn">添加并保存套餐</button>
+      </div>
+    </div>
+
+    <!-- Tab: 模型别名 -->
+    <div class="tab-panel" id="tab-alias">
+      <div class="modal-desc">当某些客户端日志只记录了 <code>unknown</code> 或 <code>auto</code> 时，可在此按工具映射为实际使用的模型以准确计费（不修改原始归档记录）。</div>
+      <div class="form-field">
+        <label>当前生效的模型别名规则</label>
+        <div class="saved-list" id="savedAliasesList"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="aliasAppInput">客户端工具名（如 ZCode / Codex）</label>
+          <input type="text" id="aliasAppInput" placeholder="例如：ZCode" />
+        </div>
+        <div class="form-field">
+          <label for="aliasRawInput">日志原始模型名</label>
+          <input type="text" id="aliasRawInput" placeholder="例如：unknown 或 auto" />
+        </div>
+        <div class="form-field full">
+          <label for="aliasTargetInput">映射目标模型名（需在价格表中存在）</label>
+          <input type="text" id="aliasTargetInput" placeholder="例如：glm-5.3 或 deepseek-flash" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="saveAliasBtn">添加并应用别名</button>
+      </div>
+    </div>
+
+    <!-- Tab: 接入新工具 -->
+    <div class="tab-panel" id="tab-tool">
+      <div class="form-field">
+        <label>本机探测到目录但暂无标准记录的软件（点击快速填充）</label>
         <div class="chip-grid" id="detectedChips"></div>
       </div>
       <div class="form-grid">
@@ -1000,72 +1299,21 @@
           <input type="text" id="extToolId" placeholder="例如：cursor" />
         </div>
         <div class="form-field full">
-          <label for="extToolPath">本机日志或数据库路径（可选，留空则由 AI 自动探测）</label>
+          <label for="extToolPath">本机日志或数据库路径（可选，留空由 AI 自动探测）</label>
           <input type="text" id="extToolPath" placeholder="例如：%APPDATA%\Cursor\User\globalStorage" />
         </div>
         <div class="form-field full">
           <label for="extToolBilling">计费 / 订阅说明（可选）</label>
-          <input type="text" id="extToolBilling" placeholder="例如：按 API 单价估算，或 Cursor Pro 订阅 ¥145/月" />
+          <input type="text" id="extToolBilling" placeholder="例如：按 API 单价估算" />
         </div>
       </div>
       <div class="form-field">
-        <label for="extToolPrompt">生成的 AI 提示词（可直接粘贴给任意 AI 执行）</label>
+        <label for="extToolPrompt">生成的即插即用扫描器开发提示词（粘贴给任意编码 AI 即可自动适配）</label>
         <textarea class="prompt-box" id="extToolPrompt" readonly></textarea>
       </div>
       <div class="modal-actions">
+        <button type="button" class="btn-outline" id="requestAgentBtn">向开发者提交适配需求</button>
         <button type="button" class="btn-primary" id="copyToolPromptBtn">复制提示词</button>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-price">
-      <div class="form-field">
-        <label>当前未定价模型（点击快速填充）</label>
-        <div class="chip-grid" id="unpricedChips"></div>
-      </div>
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="extModelName">模型名称</label>
-          <input type="text" id="extModelName" placeholder="例如：gemini-4-pro / claude-opus-4-6" />
-        </div>
-        <div class="form-field">
-          <label for="extModelProvider">厂商 / 参考单价来源（可选）</label>
-          <input type="text" id="extModelProvider" placeholder="例如：Google / Anthropic / OpenAI 官方定价" />
-        </div>
-        <div class="form-field full">
-          <label for="extModelPrices">已知价格（可选，美元/百万 Token）</label>
-          <input type="text" id="extModelPrices" placeholder="留空则让 AI 查官方价；或填：输入 2.5 / 输出 15 / 缓存读 0.25" />
-        </div>
-      </div>
-      <div class="form-field">
-        <label for="extPricePrompt">生成的 AI 提示词</label>
-        <textarea class="prompt-box" id="extPricePrompt" readonly></textarea>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="copyPricePromptBtn">复制提示词</button>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-sub">
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="extSubName">订阅套餐名称</label>
-          <input type="text" id="extSubName" placeholder="例如：Claude Max / Cursor Pro / Antigravity" />
-        </div>
-        <div class="form-field">
-          <label for="extSubPrice">周期实际支出（人民币 ¥）</label>
-          <input type="number" id="extSubPrice" placeholder="例如：145" style="width:100%;text-align:left;" />
-        </div>
-        <div class="form-field full">
-          <label for="extSubNote">备注（可选）</label>
-          <input type="text" id="extSubNote" placeholder="例如：月付订阅，用于对比 API 折算费用" />
-        </div>
-      </div>
-      <div class="form-field">
-        <label for="extSubPrompt">生成的配置片段与 AI 提示词</label>
-        <textarea class="prompt-box" id="extSubPrompt" readonly></textarea>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="copySubPromptBtn">复制提示词</button>
       </div>
     </div>
   </div>
@@ -1075,25 +1323,25 @@
 <div class="modal-backdrop" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
   <div class="modal-card">
     <div class="modal-head">
-      <div class="modal-title" id="updateModalTitle">版本检查与更新 <span class="ver-pill" id="updCurVer">v1.0.0</span></div>
+      <div class="modal-title" id="updateModalTitle">可信版本检查与热更新 <span class="ver-pill" id="updCurVer">v2.3.0</span></div>
       <button type="button" class="modal-close" data-close-modal="updateModal" aria-label="关闭">×</button>
     </div>
-    <div class="modal-desc">通过 GitHub Releases 自动检查并更新程序文件。国内访问慢时可选择国内镜像加速线路；更新过程自动备份旧版，绝不会覆盖你的 <code>data/</code> 历史归档、<code>config.json</code> 和自定义 <code>scanners/</code>。</div>
+    <div class="modal-desc">通过 GitHub Releases 官方发布源与国内镜像加速升级，内置 SHA-256 完整性校验与失败自动事务回滚，绝不触碰 <code>data/</code> 历史归档、自定义单价与 <code>config.json</code>。</div>
 
     <div class="form-grid">
       <div class="form-field full">
-        <label for="updRepo">GitHub 仓库（格式：用户名/仓库名）</label>
-        <input type="text" id="updRepo" placeholder="例如：Yaoguang-Lili/AgentTokens" />
+        <label for="updRepo">官方发布源仓库（默认安全锁定防篡改）</label>
+        <input type="text" id="updRepo" placeholder="Yaoguang-Lili/AgentTokens" readonly />
       </div>
       <div class="form-field">
         <label for="updMirrorMode">下载加速线路</label>
         <select id="updMirrorMode">
-          <option value="auto">自动（国内镜像优先 → 直连）</option>
+          <option value="auto">自动（国内镜像优先 → 官方直连）</option>
           <option value="gh-proxy">gh-proxy.com（国内加速）</option>
           <option value="ghfast">ghfast.top（国内加速）</option>
           <option value="ghproxy-net">ghproxy.net（国内加速）</option>
           <option value="custom">自定义镜像前缀</option>
-          <option value="direct">GitHub 直连</option>
+          <option value="direct">GitHub 官方直连</option>
         </select>
       </div>
       <div class="form-field">
@@ -1102,10 +1350,10 @@
       </div>
     </div>
 
-    <div class="status-box" id="updStatusBox">点击「检查更新」获取最新版本号与更新日志。</div>
+    <div class="status-box" id="updStatusBox">点击「检查更新」获取最新正式版与更新日志。</div>
 
     <div class="modal-actions">
-      <button type="button" class="btn-outline" id="updSaveBtn">保存配置</button>
+      <button type="button" class="btn-outline" id="updSaveBtn">保存线路</button>
       <button type="button" class="btn-outline" id="updCheckBtn">检查更新</button>
       <button type="button" class="btn-primary" id="updApplyBtn" disabled>立即更新</button>
     </div>
@@ -1116,28 +1364,58 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const DATA = __USAGE_DATA_JSON__;
-const PALETTE = ["#60a5fa", "#34d399", "#fbbf24", "#a78bfa", "#f472b6", "#22d3ee", "#fb7185", "#fb923c", "#93c5fd", "#6ee7b7"];
-const IS_LOCAL_SERVER = location.protocol === "http:" || location.protocol === "https:";
+const PALETTE = ["#4f8cff", "#2dd4bf", "#f59e0b", "#9b8afb", "#fb7185", "#38bdf8", "#fb923c", "#a3e635", "#818cf8", "#34d399"];
+const IS_LOCAL_SERVER = (location.protocol === "http:" || location.protocol === "https:") && ["127.0.0.1", "localhost", "::1"].includes(location.hostname);
 let lastRows = [];
+let lastMaxModelTot = 1;
 let toastTimer = 0;
 
 const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
 const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
 
+function storageGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch { return fb; } }
+function storageSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
 const state = {
-  metric: "tokens",
-  currency: "CNY",
-  days: 365,
+  metric: storageGet("at-metric", "tokens") === "cost" ? "cost" : "tokens",
+  currency: storageGet("at-currency", "CNY") === "USD" ? "USD" : "CNY",
+  days: Number(storageGet("at-days", "365")),
   startDate: "",
   endDate: "",
   app: "ALL",
   prov: "ALL",
   price: "all",
-  stackBy: "a",
+  stackBy: storageGet("at-stack", "a") === "p" ? "p" : "a",
   search: "",
   sortKey: "tot",
   sortDir: -1
 };
+if (!Number.isFinite(state.days) || state.days < 0) state.days = 365;
+
+function getSessionToken() {
+  const m = document.querySelector('meta[name="at-session-token"]');
+  return m ? m.getAttribute("content") || "" : "";
+}
+
+async function apiFetch(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.method === "POST") {
+    const tok = getSessionToken();
+    if (tok) headers["X-AgentTokens-Token"] = tok;
+    if (options.body && typeof options.body === "object" && !(options.body instanceof FormData)) {
+      headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(options.body);
+    }
+  }
+  const res = await fetch(url, { ...options, headers });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.ok === false) {
+    const err = new Error(json.error || `请求失败 (HTTP ${res.status})`);
+    err.code = json.code || "";
+    throw err;
+  }
+  return json;
+}
 
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -1146,7 +1424,17 @@ function showToast(msg) {
   void el.offsetWidth;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+function setLiveStatus(mode, text) {
+  const pill = document.getElementById("liveStatusPill");
+  const txt = document.getElementById("liveStatusText");
+  if (!pill || !txt) return;
+  pill.classList.remove("syncing", "offline");
+  if (mode === "syncing") pill.classList.add("syncing");
+  else if (mode === "offline") pill.classList.add("offline");
+  txt.textContent = text;
 }
 
 function bounceKpi(id, nextText) {
@@ -1254,6 +1542,7 @@ function offsetDateStr(daysBack) {
 
 function setRangeByDays(days) {
   state.days = days;
+  storageSet("at-days", String(days));
   if (days <= 0) {
     state.startDate = DATA.minDate || todayStr();
     state.endDate = DATA.maxDate && DATA.maxDate > todayStr() ? DATA.maxDate : todayStr();
@@ -1269,22 +1558,48 @@ function setRangeByDays(days) {
   syncSegPill(group);
 }
 
+function renderHeaderTelemetry() {
+  document.getElementById("metaSub").textContent =
+    `归档 ${fmtExact(DATA.totalRecords || 0)} 条 · ${DATA.minDate || "-"} 至 ${DATA.maxDate || "-"} · 更新于 ${new Date(DATA.generatedAt).toLocaleString("zh-CN")}`;
+  const sources = (DATA.sources || []).filter((s) => ["ok", "archived", "warning"].includes(s.status));
+  const statusNames = { ok: "已读取", archived: "仅历史", warning: "读取异常" };
+  const issues = sources.filter((s) => s.status === "warning");
+  const readable = sources.filter((s) => s.status === "ok");
+  const historical = sources.filter((s) => s.status === "archived");
+  const summary = document.getElementById("sourceSummary");
+  summary.classList.toggle("warn", issues.length > 0);
+  summary.textContent = [
+    readable.length ? "已接入 " + readable.length + " 个活跃来源" : "",
+    historical.length ? historical.length + " 个历史归档来源" : "",
+    ...issues.map((s) => (s.label || s.name) + " 读取异常"),
+  ].filter(Boolean).join(" · ") || "暂无用量记录，使用 Agent 后点击右上角同步";
+  document.getElementById("sourceList").innerHTML = sources.map((s) => {
+    const archStr = s.archived ? ` · ${fmtExact(s.archived)}` : "";
+    const impStr = s.imported ? ` (+${s.imported})` : "";
+    return `<span class="src-chip"><span class="src-dot ${esc(s.status)}"></span><span>${esc(s.label || s.name)}</span><span class="src-meta">${esc(statusNames[s.status] || s.status)}${archStr}${impStr}</span></span>`;
+  }).join("");
+}
+
 function initFilters() {
-  const apps = [...new Set(DATA.rows.map((r) => r.a))].sort();
+  const prevApp = state.app;
+  const apps = [...new Set((DATA.rows || []).map((r) => r.a))].sort();
   const appSel = document.getElementById("appFilter");
+  appSel.innerHTML = '<option value="ALL">全部工具</option>';
   apps.forEach((a) => {
     const opt = document.createElement("option");
     opt.value = a;
     opt.textContent = a;
     appSel.appendChild(opt);
   });
+  if (apps.includes(prevApp)) appSel.value = prevApp;
+  else state.app = "ALL";
   refreshProvOptions();
 }
 
 function refreshProvOptions() {
   const provSel = document.getElementById("provFilter");
   const prev = state.prov;
-  const provs = [...new Set(DATA.rows.filter((r) => state.app === "ALL" || r.a === state.app).map((r) => r.p))].sort();
+  const provs = [...new Set((DATA.rows || []).filter((r) => state.app === "ALL" || r.a === state.app).map((r) => r.p))].sort();
   provSel.innerHTML = '<option value="ALL">全部提供方</option>';
   provs.forEach((p) => {
     const opt = document.createElement("option");
@@ -1296,8 +1611,19 @@ function refreshProvOptions() {
   else state.prov = "ALL";
 }
 
+function applyFreshDataPayload(nextData) {
+  if (!nextData || typeof nextData !== "object") return;
+  for (const k of Object.keys(DATA)) delete DATA[k];
+  Object.assign(DATA, nextData);
+  renderHeaderTelemetry();
+  initFilters();
+  if (state.days === 0) setRangeByDays(0);
+  refreshExtendModalData();
+  renderAll();
+}
+
 function getFilteredRows() {
-  return DATA.rows.filter((r) => {
+  return (DATA.rows || []).filter((r) => {
     if (state.startDate && r.d < state.startDate) return false;
     if (state.endDate && r.d > state.endDate) return false;
     if (state.app !== "ALL" && r.a !== state.app) return false;
@@ -1319,22 +1645,24 @@ function renderHbars(containerId, mapEntries, colorMap, filterKind, priced) {
   }
   const activeVal = filterKind === "a" ? state.app : state.prov;
   const maxVal = mapEntries[0][1] || 1;
-  el.innerHTML = mapEntries.slice(0, 12).map(([name, val]) => {
-    const pct = val / maxVal * 100;
+  const sumVal = mapEntries.reduce((s, x) => s + x[1], 0) || 1;
+  el.innerHTML = mapEntries.slice(0, 12).map(([name, val], idx) => {
+    const pct = (val / maxVal) * 100;
+    const share = ((val / sumVal) * 100).toFixed(1) + "%";
     const col = colorMap.get(name) || PALETTE[0];
     const disp = state.metric === "tokens" ? fmtNum(val) : priced.has(name) ? fmtCost(val) : "未定价";
     const sel = activeVal === name ? " selected" : "";
     return `
       <div class="hbar-row${sel}" data-filter-kind="${filterKind}" data-filter-val="${esc(name)}" title="点击筛选：${esc(name)}">
+        <div class="hbar-rank">${String(idx + 1).padStart(2, "0")}</div>
         <div class="hbar-label">${esc(name)}</div>
-        <div class="hbar-track"><div class="hbar-fill" data-pct="${pct.toFixed(1)}" style="background:linear-gradient(90deg, ${col}cc, ${col});"></div></div>
-        <div class="hbar-val">${disp}</div>
+        <div class="hbar-track"><div class="hbar-fill" data-pct="${pct.toFixed(1)}" style="background:linear-gradient(90deg, ${col}bb, ${col});"></div></div>
+        <div class="hbar-val"><span>${disp}</span><span class="hbar-share">${share}</span></div>
       </div>`;
   }).join("");
 
   requestAnimationFrame(() => {
-    el.querySelectorAll(".hbar-fill").forEach((bar, i) => {
-      bar.style.transitionDelay = Math.min(i * 22, 180) + "ms";
+    el.querySelectorAll(".hbar-fill").forEach((bar) => {
       bar.style.width = bar.dataset.pct + "%";
     });
   });
@@ -1344,14 +1672,16 @@ function renderChart(rows, colorMap) {
   const wrap = document.getElementById("chartWrap");
   const legendEl = document.getElementById("chartLegend");
   const titleEl = document.getElementById("chartTitle");
-  titleEl.textContent = state.metric === "cost" ? "每日估算费用" : "每日 Token 用量";
+  const avgTag = document.getElementById("chartAvgTag");
+  titleEl.textContent = state.metric === "cost" ? "每日 API 等价费用趋势" : "每日 Token 处理趋势";
   hideTooltip();
 
   if (!rows.length) {
     legendEl.innerHTML = "";
+    avgTag.textContent = "无数据";
     const msg = state.startDate && state.endDate && state.startDate > state.endDate
       ? "开始日期晚于结束日期，请调整日期范围"
-      : "当前时间段无用量数据";
+      : "当前筛选时间段无用量数据";
     wrap.innerHTML = `<div class="empty">${msg}</div>`;
     return;
   }
@@ -1359,10 +1689,12 @@ function renderChart(rows, colorMap) {
   const byDate = new Map();
   const unpricedDays = new Set();
   const seriesTotals = new Map();
+  let grandTotal = 0;
   for (const r of rows) {
     if (state.metric === "cost" && r.u) unpricedDays.add(r.d);
     const val = rowMetricVal(r);
     if (val <= 0) continue;
+    grandTotal += val;
     const sk = r[state.stackBy];
     seriesTotals.set(sk, (seriesTotals.get(sk) || 0) + val);
     if (!byDate.has(r.d)) byDate.set(r.d, new Map());
@@ -1372,7 +1704,8 @@ function renderChart(rows, colorMap) {
 
   if (!byDate.size) {
     legendEl.innerHTML = "";
-    wrap.innerHTML = `<div class="empty">${rows.some((r) => !r.u) ? "已定价部分的估算费用为 0" : "当前模型未定价，暂无费用数据"}</div>`;
+    avgTag.textContent = "0";
+    wrap.innerHTML = `<div class="empty">${rows.some((r) => !r.u) ? "已定价部分的估算费用为 0" : "当前筛选模型尚未定价"}</div>`;
     return;
   }
 
@@ -1381,6 +1714,9 @@ function renderChart(rows, colorMap) {
     const last = [state.endDate, DATA.maxDate].filter(Boolean).sort()[0] || todayStr();
     return first && first <= last ? enumerateDates(first, last) : [...byDate.keys()].sort();
   })();
+  const avgPerActiveDay = grandTotal / Math.max(1, byDate.size);
+  avgTag.textContent = `活跃日均 ${state.metric === "cost" ? fmtCost(avgPerActiveDay) : fmtNum(avgPerActiveDay)}`;
+
   const topSeries = [...seriesTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7).map((x) => x[0]);
   const topSet = new Set(topSeries);
   const hasOther = seriesTotals.size > topSeries.length;
@@ -1411,25 +1747,40 @@ function renderChart(rows, colorMap) {
   });
 
   const W = wrap.clientWidth || 1000;
-  const H = Math.max(220, wrap.clientHeight || 280);
-  const padL = state.metric === "cost" ? 80 : 56, padR = 22, padT = 16, padB = 30;
+  const H = Math.max(220, wrap.clientHeight || 286);
+  const padL = state.metric === "cost" ? 76 : 56, padR = 20, padT = 16, padB = 30;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const step = plotW / Math.max(1, dates.length);
-  const barW = Math.min(34, step * 0.74);
+  const barW = Math.min(30, Math.max(2, step * 0.72));
 
-  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  const gradMap = new Map();
+  let defs = "<defs>";
+  seriesOrder.forEach((s, gi) => {
+    const col = s === "其他" ? "#64748b" : (colorMap.get(s) || PALETTE[0]);
+    const gid = `cg_${gi}`;
+    gradMap.set(s, gid);
+    defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.98"/><stop offset="100%" stop-color="${col}" stop-opacity="0.72"/></linearGradient>`;
+  });
+  defs += "</defs>";
+
+  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${defs}`;
   for (let i = 0; i <= 4; i++) {
     const y = padT + (plotH * i) / 4;
     const v = maxDay * (1 - i / 4);
     const lbl = state.metric === "cost" ? fmtCost(v) : fmtNum(v);
     svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,4" />`;
-    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="11">${lbl}</text>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5" font-family="var(--font-mono)">${lbl}</text>`;
+  }
+
+  if (maxDay > 0 && avgPerActiveDay > 0 && avgPerActiveDay <= maxDay) {
+    const avgY = padT + plotH - (avgPerActiveDay / maxDay) * plotH;
+    svg += `<line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="var(--accent)" stroke-opacity="0.38" stroke-dasharray="5,4" />`;
   }
 
   svg += `<rect class="bar-cursor" id="barCursor" x="${padL}" y="${padT}" width="${Math.max(step, barW + 6).toFixed(1)}" height="${plotH}" rx="4" />`;
 
-  const delayStep = Math.min(18, 220 / Math.max(1, dayStacks.length));
+  const delayStep = Math.min(12, 160 / Math.max(1, dayStacks.length));
   dayStacks.forEach((ds, idx) => {
     const cx = padL + idx * step + step / 2;
     const x = cx - barW / 2;
@@ -1439,12 +1790,13 @@ function renderChart(rows, colorMap) {
     ds.parts.forEach((pt, pi) => {
       const h = (pt.v / (maxDay || 1)) * plotH;
       curY -= h;
-      const col = pt.s === "其他" ? "#64748b" : (colorMap.get(pt.s) || PALETTE[0]);
-      const rx = pi === ds.parts.length - 1 ? 3 : 1.5;
-      svg += `<rect class="chart-bar" style="animation-delay:${dly}ms" x="${x.toFixed(1)}" y="${curY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.2, h).toFixed(1)}" fill="${col}" rx="${rx}" />`;
+      const gid = gradMap.get(pt.s);
+      const fill = gid ? `url(#${gid})` : "#64748b";
+      const rx = pi === ds.parts.length - 1 ? 2.5 : 1;
+      svg += `<rect class="chart-bar" style="animation-delay:${dly}ms" x="${x.toFixed(1)}" y="${curY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.2, h).toFixed(1)}" fill="${fill}" rx="${rx}" />`;
     });
     svg += `</g>`;
-    svg += `<rect class="bar-hit" data-idx="${idx}" x="${(padL + idx * step).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:crosshair" />`;
+    svg += `<rect class="bar-hit" data-idx="${idx}" x="${(padL + idx * step).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer" />`;
   });
 
   const labelEvery = Math.max(1, Math.ceil(54 / step), Math.ceil(dates.length / 12));
@@ -1454,7 +1806,7 @@ function renderChart(rows, colorMap) {
     const isRegular = idx % labelEvery === 0 && (idx === lastIdx || lastIdx - idx >= minGapToLast);
     if (isRegular || idx === lastIdx) {
       const cx = padL + idx * step + step / 2;
-      svg += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="11">${d.slice(5)}</text>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--font-mono)">${d.slice(5)}</text>`;
     }
   });
   svg += "</svg>";
@@ -1476,6 +1828,13 @@ function renderChart(rows, colorMap) {
   }
 
   wrap.onmouseleave = clearHot;
+  wrap.onclick = (ev) => {
+    const el = ev.target.closest(".bar-hit");
+    if (!el) return;
+    const ds = dayStacks[Number(el.dataset.idx)];
+    if (!ds) return;
+    toggleSingleDateFocus(ds.d);
+  };
   wrap.onpointermove = (ev) => {
     const el = ev.target.closest(".bar-hit");
     if (!el) { clearHot(); return; }
@@ -1506,16 +1865,17 @@ function renderChart(rows, colorMap) {
           .map((pt) => {
             const col = pt.s === "其他" ? "#64748b" : (colorMap.get(pt.s) || PALETTE[0]);
             const valStr = state.metric === "cost" ? fmtCost(pt.v) : fmtNum(pt.v);
-            const share = ds.tot > 0 ? ` (${(pt.v * 100 / ds.tot).toFixed(0)}%)` : "";
+            const share = ds.tot > 0 ? ` ${(pt.v * 100 / ds.tot).toFixed(0)}%` : "";
             return `<div class="tt-row"><span class="tt-name"><span class="dot" style="background:${col}"></span>${esc(pt.s)}</span><span class="tt-val">${valStr}<span style="color:var(--muted);font-weight:500;">${share}</span></span></div>`;
           })
           .join("")
       : `<div class="tt-row"><span class="tt-name">${state.metric === "cost" ? "当日无已计费用" : "当日无用量"}</span></div>`;
-    const html = `<div class="tt-date">${ds.d} · 合计 ${totStr}</div>${listHtml}` +
-      (incomplete ? '<div class="warn" style="margin-top:4px;">未定价用量未计入</div>' : "");
+    const html = `<div class="tt-date"><span>${ds.d}</span><span>${totStr}</span></div>${listHtml}` +
+      (incomplete ? '<div class="warn" style="margin-top:4px;font-size:11px;">含未定价模型用量</div>' : "");
     showTooltip(html, ev.clientX, ev.clientY);
   };
 }
+
 function buildModelList(rows) {
   const byModel = new Map();
   for (const r of rows) {
@@ -1530,6 +1890,7 @@ function buildModelList(rows) {
     if (r.u) cur.u = 1;
   }
   let list = [...byModel.values()];
+  lastMaxModelTot = list.reduce((mx, x) => Math.max(mx, x.tot), 1);
   const q = state.search.trim().toLowerCase();
   if (q) list = list.filter((x) => `${x.a} ${x.p} ${x.m}`.toLowerCase().includes(q));
   list.sort((x, y) => {
@@ -1542,29 +1903,52 @@ function buildModelList(rows) {
 
 function renderTable(rows, appColorMap) {
   const list = buildModelList(rows);
+  document.getElementById("modelCountTag").textContent = `${list.length} 项组合`;
   const tbody = document.getElementById("modelTbody");
   tbody.closest(".table-wrap").scrollTop = 0;
   document.getElementById("exportCsvBtn").disabled = !list.length;
-  if (!list.length) { tbody.innerHTML = '<tr><td colspan="11" class="empty">无匹配记录</td></tr>'; return; }
+  if (!list.length) { tbody.innerHTML = '<tr><td colspan="11" class="empty">无匹配模型明细记录</td></tr>'; return; }
   tbody.innerHTML = list.map((x) => {
     const col = appColorMap?.get(x.a) || PALETTE[0];
+    const barW = Math.max(3, Math.round((x.tot / (lastMaxModelTot || 1)) * 100));
+    const costCell = x.u
+      ? `<button type="button" class="unpriced-pill" data-quick-price="${esc(x.m)}" title="点击立即为 ${esc(x.m)} 配置单价">未定价 +</button>`
+      : fmtCost(x.c);
     return `<tr>
       <td><span class="badge"><span class="dot" style="background:${col};width:7px;height:7px;"></span>${esc(x.a)}</span></td>
-      <td>${esc(x.p)}</td>
-      <td style="font-weight:600;">${esc(x.m)}</td>
+      <td style="color:var(--text-secondary);">${esc(x.p)}</td>
+      <td><span class="model-slug">${esc(x.m)}</span></td>
       <td class="num">${fmtExact(x.n)}</td>
       <td class="num">${fmtNum(x.i)}</td>
       <td class="num">${fmtNum(x.cr)}</td>
       <td class="num">${fmtNum(x.cw)}</td>
       <td class="num">${fmtNum(x.o)}</td>
       <td class="num" style="color:var(--muted);">${x.r > 0 ? fmtNum(x.r) : "-"}</td>
-      <td class="num" style="font-weight:600;">${fmtNum(x.tot)}</td>
-      <td class="num"${x.u ? ' title="prices.json 里没有这个模型的单价" style="color:var(--muted)"' : ""}>${x.u ? "未定价" : fmtCost(x.c)}</td>
+      <td class="num" style="font-weight:650;"><span class="tot-cell"><span class="mini-share"><i style="width:${barW}%;background:${col}"></i></span><span>${fmtNum(x.tot)}</span></span></td>
+      <td class="num">${costCell}</td>
     </tr>`;
   }).join("");
 }
 
 let lastAppColorMap = new Map();
+
+function renderTokenMixBar(totIn, totCr, totCw, totOut) {
+  const bar = document.getElementById("kpiTokenMixBar");
+  const total = totIn + totCr + totCw + totOut;
+  if (!total) {
+    bar.innerHTML = "";
+    return;
+  }
+  const segs = [
+    { v: totIn, c: "#4f8cff", label: "非缓存输入" },
+    { v: totCr, c: "#2dd4bf", label: "缓存读取" },
+    { v: totCw, c: "#f59e0b", label: "缓存写入" },
+    { v: totOut, c: "#9b8afb", label: "模型输出" },
+  ].filter((s) => s.v > 0);
+  bar.innerHTML = segs
+    .map((s) => `<span style="width:${((s.v / total) * 100).toFixed(2)}%;background:${s.c}" title="${s.label}: ${fmtNum(s.v)} (${((s.v / total) * 100).toFixed(1)}%)"></span>`)
+    .join("");
+}
 
 function renderAll() {
   const rows = getFilteredRows();
@@ -1586,22 +1970,26 @@ function renderAll() {
   const cachePct = inputAll > 0 ? (totCr / inputAll) * 100 : 0;
 
   bounceKpi("kpiTokens", fmtNum(totTok));
-  document.getElementById("kpiTokens").title = fmtExact(totTok);
+  document.getElementById("kpiTokens").title = `${fmtExact(totTok)} Token`;
   document.getElementById("kpiTokensSub").textContent = `输入 ${fmtNum(inputAll)} · 输出 ${fmtNum(totOut)}`;
+  renderTokenMixBar(totIn, totCr, totCw, totOut);
+
   bounceKpi("kpiCost", !rows.length ? "-" : !pricedApps.size ? "未定价" : fmtCost(totCost));
   const coverage = document.getElementById("coverage");
   coverage.classList.toggle("warn", unpricedTok > 0);
-  coverage.textContent = totTok ? `定价覆盖 ${((totTok - unpricedTok) * 100 / totTok).toFixed(2)}%` + (unpricedTok ? ` · ${fmtNum(unpricedTok)} 未计入` : "") : "无匹配记录";
+  coverage.textContent = totTok ? `计价覆盖 ${((totTok - unpricedTok) * 100 / totTok).toFixed(2)}%` + (unpricedTok ? ` · ${fmtNum(unpricedTok)} 待定价` : "") : "无匹配记录";
   coverage.title = `${fmtExact(unpricedTok)} Token 未定价`;
-  document.getElementById("kpiCostSub").textContent = !pricedApps.size ? "" : state.currency === "CNY" ? `约 $${totCost.toFixed(2)} · 汇率 ${DATA.usdToCny}` : `约 ¥${(totCost * DATA.usdToCny).toFixed(2)}`;
+  document.getElementById("kpiCostSub").textContent = !pricedApps.size ? "" : state.currency === "CNY" ? `折合 $${totCost.toFixed(2)} · 汇率 ${DATA.usdToCny}` : `折合 ¥${(totCost * DATA.usdToCny).toFixed(2)} · 汇率 ${DATA.usdToCny}`;
+
   bounceKpi("kpiCalls", fmtExact(totCalls));
   document.getElementById("kpiCallsSub").textContent = `活跃 ${daySet.size} 天 · 活跃日均 ${daySet.size ? fmtExact(totCalls / daySet.size) : 0} 次`;
+
   bounceKpi("kpiCache", inputAll ? cachePct.toFixed(1) + "%" : "-");
-  document.getElementById("kpiCacheSub").textContent = `读取 ${fmtNum(totCr)} · 写入 ${fmtNum(totCw)}`;
+  document.getElementById("kpiCacheSub").textContent = `命中 ${fmtNum(totCr)} · 建库 ${fmtNum(totCw)}`;
 
   const cacheSave = rows.reduce((s, r) => s + (r.sv || 0) - (r.sw || 0), 0);
-  document.getElementById("kpiSave").textContent = cacheSave > 0 ? `节省费用 ${fmtCost(cacheSave)}` : "";
-  document.getElementById("kpiSave").title = "缓存读取按更低单价计费省下的钱，减去缓存写入多付的钱";
+  document.getElementById("kpiSave").textContent = cacheSave > 0 ? `净省 ${fmtCost(cacheSave)}` : "";
+  document.getElementById("kpiSave").title = "缓存读取折扣省下的费用，扣除缓存写入溢价后的净节省额";
 
   renderHeatmap();
   renderCompare(rows);
@@ -1620,64 +2008,86 @@ function renderAll() {
   renderTable(rows, appColorMap);
 }
 
-function shiftDateStr(base, offsetDays) {
-  const [y, m, d] = base.split("-").map(Number);
-  return dateStr(new Date(y, m - 1, d + offsetDays));
+function shiftDateStr(s, deltaDays) {
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + deltaDays);
+  return dateStr(dt);
 }
 
-function renderCompare(rows) {
-  const el = document.getElementById("periodCompare");
-  const { startDate: s, endDate: e } = state;
-  if (!s || !e || s > e) { el.innerHTML = '<span class="compare-item">请选择有效的日期范围</span>'; return; }
-  const n = Math.round((Date.parse(e) - Date.parse(s)) / 86400000) + 1;
-  const ps = shiftDateStr(s, -n), pe = shiftDateStr(s, -1);
-  const sum = (list, a, b) => {
-    const o = { tok: 0, cost: 0, calls: 0 };
-    for (const r of list) {
-      if (r.d < a || r.d > b) continue;
-      o.tok += r.i + r.cr + r.cw + r.o; o.cost += r.c; o.calls += r.n;
-    }
-    return o;
-  };
-  const prevRows = DATA.rows.filter((r) => (state.app === "ALL" || r.a === state.app) && (state.prov === "ALL" || r.p === state.prov));
-  const cur = sum(rows, s, e), prev = sum(prevRows, ps, pe);
-  if (DATA.minDate && ps < DATA.minDate) {
-    el.innerHTML = '<span class="compare-item">归档从 ' + esc(DATA.minDate) + ' 开始，之前没有可对比的数据</span>';
+function renderCompare(curRows) {
+  const box = document.getElementById("periodCompare");
+  if (!state.startDate || !state.endDate || state.startDate > state.endDate || state.days === 0) {
+    box.innerHTML = '<div class="sub-note">选择固定时间区间（如 7 天 / 30 天）后自动计算环比变化。</div>';
     return;
   }
-  const delta = (c, p) => {
-    if (!p) return c ? '<span class="delta up">新增</span>' : '<span class="delta">—</span>';
-    const pct = (c - p) / p * 100;
-    return `<span class="delta ${pct >= 0 ? "up" : "down"}">${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%</span>`;
+  const span = enumerateDates(state.startDate, state.endDate).length;
+  const prevEnd = shiftDateStr(state.startDate, -1);
+  const prevStart = shiftDateStr(prevEnd, -(span - 1));
+  const prevRows = (DATA.rows || []).filter((r) => {
+    if (r.d < prevStart || r.d > prevEnd) return false;
+    if (state.app !== "ALL" && r.a !== state.app) return false;
+    if (state.prov !== "ALL" && r.p !== state.prov) return false;
+    if (state.price !== "all" && Boolean(r.u) !== (state.price === "unpriced")) return false;
+    return true;
+  });
+  const sum = (arr) => arr.reduce((a, r) => ({
+    tok: a.tok + r.i + r.cr + r.cw + r.o,
+    cost: a.cost + r.c,
+    calls: a.calls + r.n,
+  }), { tok: 0, cost: 0, calls: 0 });
+  const cur = sum(curRows), prev = sum(prevRows);
+  const badge = (c, p) => {
+    if (!p) return c ? '<span class="delta up">新增</span>' : "";
+    const pct = ((c - p) / p) * 100;
+    const cls = pct >= 0 ? "up" : "down";
+    return `<span class="delta ${cls}">${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%</span>`;
   };
-  el.innerHTML = [
-    ["Token", fmtNum(cur.tok), fmtNum(prev.tok), delta(cur.tok, prev.tok)],
-    ["估算费用", fmtCost(cur.cost), fmtCost(prev.cost), delta(cur.cost, prev.cost)],
-    ["请求数", fmtExact(cur.calls), fmtExact(prev.calls), delta(cur.calls, prev.calls)],
-  ].map(([label, c, p, d]) => `<div class="compare-item"><span>${label}</span><span class="cmp-main"><b>${c}</b>${d}<span style="font-size:11.5px;">上期 ${p}</span></span></div>`).join("");
+  box.innerHTML = [
+    ["处理 Token", fmtNum(cur.tok), fmtNum(prev.tok), badge(cur.tok, prev.tok)],
+    ["估算费用", fmtCost(cur.cost), fmtCost(prev.cost), badge(cur.cost, prev.cost)],
+    ["调用请求", fmtExact(cur.calls), fmtExact(prev.calls), badge(cur.calls, prev.calls)],
+  ].map(([k, cv, pv, b]) => `<div class="compare-item"><span>${k}</span><span class="cmp-main"><b>${cv}</b> <span style="font-size:11px;">vs ${pv}</span> ${b}</span></div>`).join("");
 }
 
 function renderHeatmap() {
   const el = document.getElementById("heatmap");
-  const byDate = new Map();
-  let max = 0;
-  for (const r of DATA.rows) {
+  const monthsEl = document.getElementById("heatMonths");
+  const end = todayStr();
+  const start = offsetDateStr(364);
+  const [y, m, d] = start.split("-").map(Number);
+  const firstDow = (new Date(y, m - 1, d).getDay() + 6) % 7;
+  const byDay = new Map();
+  for (const r of (DATA.rows || [])) {
     if (state.app !== "ALL" && r.a !== state.app) continue;
     if (state.prov !== "ALL" && r.p !== state.prov) continue;
-    const t = r.i + r.cr + r.cw + r.o;
-    if (!t) continue;
-    byDate.set(r.d, (byDate.get(r.d) || 0) + t);
-    if (byDate.get(r.d) > max) max = byDate.get(r.d);
+    if (state.price !== "all" && Boolean(r.u) !== (state.price === "unpriced")) continue;
+    if (r.d >= start && r.d <= end) byDay.set(r.d, (byDay.get(r.d) || 0) + r.i + r.cr + r.cw + r.o);
   }
-  if (!byDate.size) { el.innerHTML = ""; return; }
-  const dates = enumerateDates(DATA.minDate, DATA.maxDate);
-  const cells = [];
-  for (let i = 0; i < new Date(dates[0] + "T00:00:00").getDay(); i++) cells.push("<i></i>");
-  for (const d of dates) {
-    const v = byDate.get(d) || 0;
-    const q = v ? Math.min(4, Math.max(1, Math.ceil(v / max * 4))) : 0;
-    cells.push(`<i class="${q ? "q" + q : ""}" data-date="${d}" data-val="${v}"></i>`);
-  }
+  const vals = [...byDay.values()].filter((v) => v > 0).sort((a, b) => a - b);
+  const q = (p) => vals[Math.min(vals.length - 1, Math.floor(vals.length * p))] || Infinity;
+  const [q1, q2, q3] = [q(0.25), q(0.5), q(0.75)];
+  const cells = Array.from({ length: firstDow }, () => "<i></i>");
+  const dates = enumerateDates(start, end);
+  const totalCols = Math.ceil((firstDow + dates.length) / 7);
+  const colMonths = new Array(totalCols).fill("");
+  let lastMonth = "";
+  const isSingleDay = state.startDate && state.startDate === state.endDate;
+
+  dates.forEach((dt, idx) => {
+    const col = Math.floor((firstDow + idx) / 7);
+    const ym = dt.slice(5, 7);
+    if (ym !== lastMonth && (col === 0 || !colMonths[col - 1])) {
+      colMonths[col] = Number(ym) + "月";
+      lastMonth = ym;
+    }
+    const v = byDay.get(dt) || 0;
+    let cls = !v ? "" : v <= q1 ? "q1" : v <= q2 ? "q2" : v <= q3 ? "q3" : "q4";
+    if (isSingleDay && state.startDate === dt) cls = (cls ? cls + " " : "") + "is-selected";
+    cells.push(`<i${cls ? ` class="${cls}"` : ""} data-date="${dt}" data-val="${v}"></i>`);
+  });
+
+  monthsEl.innerHTML = colMonths.map((lbl) => `<span>${lbl}</span>`).join("");
   el.innerHTML = cells.join("");
 }
 
@@ -1686,24 +2096,27 @@ function renderCacheBox(rows) {
   const extra = rows.reduce((s, r) => s + (r.sw || 0), 0);
   const crTok = rows.reduce((s, r) => s + r.cr, 0);
   document.getElementById("cacheBox").innerHTML =
-    `<div class="sub-row"><span>缓存读取省下</span><span class="num">${fmtCost(save)}</span></div>` +
-    `<div class="sub-row"><span>缓存写入多付</span><span class="num">${fmtCost(extra)}</span></div>` +
-    `<div class="sub-row" style="font-weight:700;"><span>合计节省</span><span class="num" style="color:var(--green);">${fmtCost(save - extra)}</span></div>` +
-    `<div class="sub-note">缓存读取 ${fmtNum(crTok)} Token 按更低的缓存价计费。节省金额可高于实际费用，因为缓存读取量通常是普通输入的数倍。</div>`;
+    `<div class="sub-row"><span>缓存读取折扣省下</span><span class="num">${fmtCost(save)}</span></div>` +
+    `<div class="sub-row"><span>缓存建库写入溢价</span><span class="num">${fmtCost(extra)}</span></div>` +
+    `<div class="sub-row" style="font-weight:700;"><span>净节省金额</span><span class="num" style="color:var(--green);">${fmtCost(save - extra)}</span></div>` +
+    `<div class="sub-note">累计命中 ${fmtNum(crTok)} 缓存 Token。多轮长上下文 Agent 协作中，缓存命中省下的成本通常可数倍于实际支出。</div>`;
 }
 
 function renderSubs(totCost) {
   const box = document.getElementById("subsBox");
   const subs = DATA.subscriptions || [];
-  if (!subs.length) { box.innerHTML = '<div class="empty" style="padding:18px">还没有填写实际支出</div>'; return; }
+  if (!subs.length) {
+    box.innerHTML = '<div class="empty" style="padding:16px">暂未配置实际订阅月费，点击右上角「+ 配置套餐」即可核算回本倍率</div>';
+    return;
+  }
   const actual = subs.reduce((s, x) => s + (Number(x.price) || 0), 0);
   const cny = totCost * DATA.usdToCny;
-  box.innerHTML = subs.map((x) => `<div class="sub-row"><span>${esc(x.name)}</span><span class="num">¥${(Number(x.price) || 0).toFixed(2)}</span></div>`).join("") +
-    `<div class="sub-row" style="font-weight:600"><span>估算 API 费用</span><span class="num">¥${cny.toFixed(2)}</span></div>` +
-    `<div class="sub-row" style="font-weight:600"><span>实际支出</span><span class="num">¥${actual.toFixed(2)}</span></div>` +
-    `<div class="sub-row"><span>API 等价 / 实际支出</span><span class="num" style="color:var(--accent);font-weight:700;">${actual > 0 ? (cny / actual).toFixed(2) + "×" : "-"}</span></div>` +
-    `<div class="sub-note">倍数越高，说明订阅套餐相对按量付费越划算。</div>`;
+  box.innerHTML = subs.map((x) => `<div class="sub-row"><span>${esc(x.name)}${x.note ? ` <small style="color:var(--muted)">(${esc(x.note)})</small>` : ""}</span><span class="num">¥${(Number(x.price) || 0).toFixed(2)}</span></div>`).join("") +
+    `<div class="sub-row" style="font-weight:600"><span>API 按量等价账单</span><span class="num">¥${cny.toFixed(2)}</span></div>` +
+    `<div class="sub-row" style="font-weight:600"><span>实际套餐总支出</span><span class="num">¥${actual.toFixed(2)}</span></div>` +
+    `<div class="sub-row"><span>套餐价值回本倍率</span><span class="num" style="color:var(--accent);font-weight:750;">${actual > 0 ? (cny / actual).toFixed(2) + "×" : "-"}</span></div>`;
 }
+
 function openModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -1715,11 +2128,18 @@ function closeModal(id) {
   if (el) el.classList.remove("open");
 }
 
+function switchExtendTab(tabId) {
+  const group = document.getElementById("extendTabGroup");
+  group.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+  syncSegPill(group);
+  document.querySelectorAll("#extendModal .tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabId));
+}
+
 async function copyText(text) {
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
-    showToast("已复制到剪贴板，可直接发给 AI");
+    showToast("已复制到剪贴板");
     return;
   } catch {}
   const ta = document.createElement("textarea");
@@ -1730,7 +2150,7 @@ async function copyText(text) {
   ta.select();
   try {
     document.execCommand("copy");
-    showToast("已复制到剪贴板，可直接发给 AI");
+    showToast("已复制到剪贴板");
   } catch {
     showToast("自动复制受限，请手动全选文本框复制");
   }
@@ -1738,7 +2158,7 @@ async function copyText(text) {
 }
 
 function buildToolPrompt() {
-  const root = DATA.rootDir || "D:\\AI-Usage";
+  const root = DATA.rootDir || "D:\\AI开发项目\\AgentTokens";
   const name = document.getElementById("extToolName").value.trim() || "<目标 AI 软件名称>";
   const id = (document.getElementById("extToolId").value.trim() || name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "new-tool");
   const p = document.getElementById("extToolPath").value.trim();
@@ -1746,12 +2166,12 @@ function buildToolPrompt() {
   const lines = [
     `请帮我在本地 AI 用量统计看板项目（${root}）中，新增对「${name}」的自动用量扫描支持：`,
     ``,
-    `1. 先阅读项目内的 ${root}\\scanners\\README.md 与 ${root}\\sync.cjs，了解即插即用扫描器接口规范。`,
-    `2. 定位「${name}」在本机保存会话/Token 用量的日志或数据库目录${p ? `（参考路径：${p}）` : "（请先探测常见用户数据目录，如 %APPDATA%、%LOCALAPPDATA%、%USERPROFILE% 下对应文件夹）"}，检查实际字段结构（输入、输出、缓存读/写、推理 Token、模型名、时间戳）。`,
-    `3. 在 ${root}\\scanners\\${id}.cjs 新建扫描器模块，导出 { id: "${id}", displayName: "${name}", keyPrefix: "${id}:", scan(cfg, records, ctx, helpers) }，并利用 helpers.fileSig / ctx.cacheFiles 实现增量扫描和去重，避免重复计入。`,
+    `1. 先阅读项目内的 ${root}\\AGENTS.md、${root}\\scanners\\README.md 与 ${root}\\sync.cjs，了解即插即用扫描器接口规范。`,
+    `2. 定位「${name}」在本机保存会话/Token 用量的日志或数据库目录${p ? `（参考路径：${p}）` : "（请探测 %APPDATA%、%LOCALAPPDATA%、%USERPROFILE% 下对应文件夹）"}，检查实际字段结构（输入、输出、缓存读/写、推理 Token、模型名、时间戳）。`,
+    `3. 在 ${root}\\scanners\\${id}.cjs 新建扫描器模块，导出 { id: "${id}", displayName: "${name}", keyPrefix: "${id}:", scan(cfg, records, ctx, helpers) }，利用 helpers.fileSig / ctx.cacheFiles 实现增量扫描和去重。`,
     `4. 在 ${root}\\config.json（以及 config.example.json）的 sources 下补充 "${id}" 配置项。`,
     billing
-      ? `5. 计费与定价需求：${billing}。请同步检查并补齐 ${root}\\prices.json 中涉及的模型单价（以及如有订阅费则更新 subscriptions）。`
+      ? `5. 计费与定价需求：${billing}。请同步检查并补齐 ${root}\\prices.json 中涉及的模型单价。`
       : `5. 若扫描结果出现未定价模型，请查询官方 API 单价并补充到 ${root}\\prices.json。`,
     `6. 完成后运行 node sync.cjs 和 npm test 验证数据入库无报错、无重复计数、且所有单元测试通过。`,
   ];
@@ -1759,7 +2179,7 @@ function buildToolPrompt() {
 }
 
 function buildPricePrompt() {
-  const root = DATA.rootDir || "D:\\AI-Usage";
+  const root = DATA.rootDir || "D:\\AI开发项目\\AgentTokens";
   const model = document.getElementById("extModelName").value.trim() || "<模型名称>";
   const prov = document.getElementById("extModelProvider").value.trim();
   const priceHint = document.getElementById("extModelPrices").value.trim();
@@ -1768,17 +2188,17 @@ function buildPricePrompt() {
     ``,
     `- 目标模型：${model}`,
     prov ? `- 所属厂商 / 参考源：${prov}` : `- 请按该模型的官方最新 API 定价（美元 / 百万 Token）核实`,
-    priceHint ? `- 指定价格参考：${priceHint}` : `- 请分别填写 in（输入）、out（输出）、cacheRead（缓存读）、cacheWrite（缓存写，若适用）`,
+    priceHint ? `- 指定价格参考：${priceHint}` : `- 请分别填写 in（输入）、out（输出）、cacheRead（缓存读）、cacheWrite（缓存写）`,
     ``,
     `要求：`,
-    `1. 写入 ${root}\\prices.json 的 models 字段（保持小写模型键名风格，必要时同时支持 alias 或由 sync.cjs 后缀规则匹配）。`,
+    `1. 写入 ${root}\\prices.json 的 models 字段（保持小写模型键名风格）。`,
     `2. 运行 node sync.cjs 验证输出 JSON 中 unpricedModels 不再包含该模型，并运行 npm test 确保测试通过。`,
   ];
   document.getElementById("extPricePrompt").value = lines.join("\n");
 }
 
 function buildSubPrompt() {
-  const root = DATA.rootDir || "D:\\AI-Usage";
+  const root = DATA.rootDir || "D:\\AI开发项目\\AgentTokens";
   const name = document.getElementById("extSubName").value.trim() || "示例 AI 订阅套餐";
   const price = Number(document.getElementById("extSubPrice").value) || 0;
   const note = document.getElementById("extSubNote").value.trim() || "月付订阅";
@@ -1787,63 +2207,224 @@ function buildSubPrompt() {
     `请帮我在 ${root}\\config.json 的 "subscriptions" 数组中添加/更新以下实际支出记录，并运行 node sync.cjs 刷新看板：\n\n${snippet}`;
 }
 
-function initExtendModal() {
+function refreshExtendModalData() {
   const detected = Array.isArray(DATA.detectedTools) ? DATA.detectedTools : [];
   const unpriced = Array.isArray(DATA.unpricedModels) ? DATA.unpricedModels : [];
-  if (detected.length || unpriced.length) document.getElementById("extendDot").classList.add("show");
-  if (detected.length) {
-    const banner = document.getElementById("detectedBanner");
-    banner.style.display = "inline-flex";
-    banner.textContent = `发现 ${detected.length} 个未接入的本机 AI 工具 · 点击添加`;
-    banner.addEventListener("click", () => openModal("extendModal"));
-  }
+  document.getElementById("extendDot").classList.toggle("show", unpriced.length > 0);
+
   const dBox = document.getElementById("detectedChips");
   if (detected.length) {
     dBox.innerHTML = detected.map((t, i) => `<button type="button" class="pick-chip${i === 0 ? " active" : ""}" data-det-idx="${i}">${esc(t.name)}</button>`).join("");
-    const pickDetected = (idx) => {
-      const t = detected[idx];
-      if (!t) return;
-      dBox.querySelectorAll(".pick-chip").forEach((c, ci) => c.classList.toggle("active", ci === idx));
-      document.getElementById("extToolName").value = t.name;
-      document.getElementById("extToolId").value = t.id;
-      document.getElementById("extToolPath").value = t.detectedPath || "";
-      buildToolPrompt();
-    };
-    dBox.addEventListener("click", (e) => { const btn = e.target.closest(".pick-chip[data-det-idx]"); if (btn) pickDetected(Number(btn.dataset.detIdx)); });
-    pickDetected(0);
+    const first = detected[0];
+    document.getElementById("extToolName").value = first.name;
+    document.getElementById("extToolId").value = first.id;
+    document.getElementById("extToolPath").value = first.detectedPath || "";
   } else {
-    dBox.innerHTML = '<span style="font-size:12px;color:var(--muted);">当前已安装的主流工具均已接入，可在下方手动填写任意新工具名称。</span>';
-    buildToolPrompt();
+    dBox.innerHTML = '<span style="font-size:12px;color:var(--muted);">本机已安装的主流工具均已正常接入，也可在下方手动填写新工具。</span>';
   }
+  buildToolPrompt();
+
   const uBox = document.getElementById("unpricedChips");
   if (unpriced.length) {
-    uBox.innerHTML = unpriced.slice(0, 12).map((u, i) => `<button type="button" class="pick-chip${i === 0 ? " active" : ""}" data-unp-model="${esc(u.m)}">${esc(u.m)} (${fmtNum(u.t)})</button>`).join("");
-    uBox.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pick-chip[data-unp-model]");
-      if (!btn) return;
-      uBox.querySelectorAll(".pick-chip").forEach((c) => c.classList.toggle("active", c === btn));
-      document.getElementById("extModelName").value = btn.dataset.unpModel;
-      buildPricePrompt();
-    });
-    document.getElementById("extModelName").value = unpriced[0].m;
+    uBox.innerHTML = unpriced.slice(0, 14).map((u, i) => `<button type="button" class="pick-chip${i === 0 ? " active" : ""}" data-unp-model="${esc(u.m)}">${esc(u.m)} (${fmtNum(u.t)})</button>`).join("");
+    if (!document.getElementById("extModelName").value) {
+      document.getElementById("extModelName").value = unpriced[0].m;
+    }
   } else {
-    uBox.innerHTML = '<span style="font-size:12px;color:var(--green);">全部历史模型已完成定价，也可在下方输入新模型名调整价格。</span>';
+    uBox.innerHTML = '<span style="font-size:12px;color:var(--green);">100% 历史模型已完成计价，也可在下方输入任意模型覆盖自定义价格。</span>';
   }
   buildPricePrompt();
+
+  // 已保存的自定义模型单价列表
+  const upObj = DATA.userPrices && typeof DATA.userPrices === "object" ? DATA.userPrices : {};
+  const upEntries = Object.entries(upObj);
+  const upWrap = document.getElementById("userPricesWrap");
+  const upList = document.getElementById("userPricesList");
+  if (upEntries.length) {
+    upWrap.style.display = "";
+    upList.innerHTML = upEntries.map(([m, p]) =>
+      `<div class="saved-item"><span><code>${esc(m)}</code> · 输入 $${p.in} / 输出 $${p.out} / 缓读 $${p.cacheRead}</span>` +
+      (IS_LOCAL_SERVER ? `<button type="button" class="btn-ghost-danger" data-del-price="${esc(m)}">移除</button>` : "") +
+      `</div>`
+    ).join("");
+  } else {
+    upWrap.style.display = "none";
+    upList.innerHTML = "";
+  }
+
+  // 已保存的订阅套餐列表
+  const subs = Array.isArray(DATA.subscriptions) ? DATA.subscriptions : [];
+  const subsList = document.getElementById("savedSubsList");
+  if (subs.length) {
+    subsList.innerHTML = subs.map((s, idx) =>
+      `<div class="saved-item"><span><b>${esc(s.name)}</b> · ¥${(Number(s.price) || 0).toFixed(2)}${s.note ? ` <small style="color:var(--muted)">(${esc(s.note)})</small>` : ""}</span>` +
+      (IS_LOCAL_SERVER ? `<button type="button" class="btn-ghost-danger" data-del-sub="${idx}">删除</button>` : "") +
+      `</div>`
+    ).join("");
+  } else {
+    subsList.innerHTML = '<div style="font-size:12px;color:var(--muted);">暂无订阅记录，在下方添加后即可核算套餐回本倍率。</div>';
+  }
   buildSubPrompt();
+
+  // 已保存的模型别名列表
+  const aliases = Array.isArray(DATA.modelAliases) ? DATA.modelAliases : [];
+  const aliasList = document.getElementById("savedAliasesList");
+  if (aliases.length) {
+    aliasList.innerHTML = aliases.map((a, idx) =>
+      `<div class="saved-item"><span><b>${esc(a.app)}</b>: <code>${esc(a.model)}</code> → <code>${esc(a.as)}</code></span>` +
+      (IS_LOCAL_SERVER ? `<button type="button" class="btn-ghost-danger" data-del-alias="${idx}">删除</button>` : "") +
+      `</div>`
+    ).join("");
+  } else {
+    aliasList.innerHTML = '<div style="font-size:12px;color:var(--muted);">暂无模型别名映射规则。</div>';
+  }
+}
+
+async function saveSettingsAndRefresh(patch, okMsg) {
+  if (!IS_LOCAL_SERVER) {
+    showToast("离线静态页模式无法直接写盘，请双击 AgentTokens.exe 启动应用模式");
+    return false;
+  }
+  try {
+    const j = await apiFetch("/api/settings", { method: "POST", body: patch });
+    if (j.data) applyFreshDataPayload(j.data);
+    showToast(okMsg);
+    return true;
+  } catch (err) {
+    showToast("保存失败：" + err.message);
+    return false;
+  }
+}
+
+function initExtendModal() {
+  refreshExtendModalData();
+
+  document.getElementById("detectedChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pick-chip[data-det-idx]");
+    if (!btn) return;
+    const detected = Array.isArray(DATA.detectedTools) ? DATA.detectedTools : [];
+    const idx = Number(btn.dataset.detIdx);
+    const t = detected[idx];
+    if (!t) return;
+    document.querySelectorAll("#detectedChips .pick-chip").forEach((c, ci) => c.classList.toggle("active", ci === idx));
+    document.getElementById("extToolName").value = t.name;
+    document.getElementById("extToolId").value = t.id;
+    document.getElementById("extToolPath").value = t.detectedPath || "";
+    buildToolPrompt();
+  });
+
+  document.getElementById("unpricedChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pick-chip[data-unp-model]");
+    if (!btn) return;
+    document.querySelectorAll("#unpricedChips .pick-chip").forEach((c) => c.classList.toggle("active", c === btn));
+    document.getElementById("extModelName").value = btn.dataset.unpModel;
+    buildPricePrompt();
+  });
+
   ["extToolName", "extToolId", "extToolPath", "extToolBilling"].forEach((id) => document.getElementById(id).addEventListener("input", buildToolPrompt));
   ["extModelName", "extModelProvider", "extModelPrices"].forEach((id) => document.getElementById(id).addEventListener("input", buildPricePrompt));
   ["extSubName", "extSubPrice", "extSubNote"].forEach((id) => document.getElementById(id).addEventListener("input", buildSubPrompt));
+
+  document.getElementById("saveModelPriceBtn").addEventListener("click", async () => {
+    const model = document.getElementById("extModelName").value.trim().toLowerCase();
+    const pIn = document.getElementById("priceInInput").value.trim();
+    const pOut = document.getElementById("priceOutInput").value.trim();
+    const pCr = document.getElementById("priceCrInput").value.trim();
+    const pCw = document.getElementById("priceCwInput").value.trim();
+    if (!model) return showToast("请填写模型名称");
+    if (pIn === "" || pOut === "") return showToast("请填写输入与输出单价（免费模型可填 0）");
+    const entry = { in: Number(pIn), out: Number(pOut) };
+    if (pCr !== "") entry.cacheRead = Number(pCr);
+    if (pCw !== "") entry.cacheWrite = Number(pCw);
+    const ok = await saveSettingsAndRefresh({ userPrices: { models: { [model]: entry } } }, `已保存 ${model} 单价并重算账单`);
+    if (ok) {
+      document.getElementById("priceInInput").value = "";
+      document.getElementById("priceOutInput").value = "";
+      document.getElementById("priceCrInput").value = "";
+      document.getElementById("priceCwInput").value = "";
+    }
+  });
+
+  document.getElementById("userPricesList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-del-price]");
+    if (!btn) return;
+    const m = btn.dataset.delPrice;
+    await saveSettingsAndRefresh({ userPrices: { models: { [m]: null } } }, `已移除 ${m} 的自定义单价`);
+  });
+
+  document.getElementById("saveSubBtn").addEventListener("click", async () => {
+    const name = document.getElementById("extSubName").value.trim();
+    const price = Number(document.getElementById("extSubPrice").value);
+    const note = document.getElementById("extSubNote").value.trim();
+    if (!name) return showToast("请填写订阅套餐名称");
+    if (!Number.isFinite(price) || price < 0) return showToast("请填写有效的套餐金额");
+    const next = [...(Array.isArray(DATA.subscriptions) ? DATA.subscriptions : []).filter((x) => x.name !== name), { name, price, note }];
+    const ok = await saveSettingsAndRefresh({ subscriptions: next }, `已保存订阅套餐：${name}`);
+    if (ok) {
+      document.getElementById("extSubName").value = "";
+      document.getElementById("extSubPrice").value = "";
+      document.getElementById("extSubNote").value = "";
+    }
+  });
+
+  document.getElementById("savedSubsList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-del-sub]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.delSub);
+    const next = (Array.isArray(DATA.subscriptions) ? DATA.subscriptions : []).filter((_, i) => i !== idx);
+    await saveSettingsAndRefresh({ subscriptions: next }, "已删除该订阅项");
+  });
+
+  document.getElementById("saveAliasBtn").addEventListener("click", async () => {
+    const app = document.getElementById("aliasAppInput").value.trim();
+    const model = document.getElementById("aliasRawInput").value.trim();
+    const as = document.getElementById("aliasTargetInput").value.trim();
+    if (!app || !model || !as) return showToast("请完整填写工具名、原始模型名与目标模型名");
+    const cur = Array.isArray(DATA.modelAliases) ? DATA.modelAliases : [];
+    const next = [...cur.filter((x) => !(x.app.toLowerCase() === app.toLowerCase() && x.model.toLowerCase() === model.toLowerCase())), { app, model, as }];
+    const ok = await saveSettingsAndRefresh({ modelAliases: next }, `已映射 ${app}: ${model} → ${as}`);
+    if (ok) {
+      document.getElementById("aliasRawInput").value = "";
+      document.getElementById("aliasTargetInput").value = "";
+    }
+  });
+
+  document.getElementById("savedAliasesList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-del-alias]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.delAlias);
+    const next = (Array.isArray(DATA.modelAliases) ? DATA.modelAliases : []).filter((_, i) => i !== idx);
+    await saveSettingsAndRefresh({ modelAliases: next }, "已移除该模型别名");
+  });
+
+  document.getElementById("quickAddSubBtn").addEventListener("click", () => {
+    switchExtendTab("sub");
+    openModal("extendModal");
+  });
+
+  document.getElementById("modelTbody").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-quick-price]");
+    if (!btn) return;
+    const m = btn.dataset.quickPrice;
+    document.getElementById("extModelName").value = m;
+    buildPricePrompt();
+    switchExtendTab("price");
+    openModal("extendModal");
+    setTimeout(() => document.getElementById("priceInInput").focus(), 60);
+  });
+
+  document.getElementById("requestAgentBtn").addEventListener("click", () => {
+    const name = document.getElementById("extToolName").value.trim();
+    if (!name) return showToast("请先选择或填写工具名称");
+    closeModal("extendModal");
+    openReportModal({ stage: "工具适配请求", summary: "希望支持 " + name.slice(0, 80) + " 的用量统计" });
+  });
   document.getElementById("copyToolPromptBtn").addEventListener("click", () => copyText(document.getElementById("extToolPrompt").value));
   document.getElementById("copyPricePromptBtn").addEventListener("click", () => copyText(document.getElementById("extPricePrompt").value));
   document.getElementById("copySubPromptBtn").addEventListener("click", () => copyText(document.getElementById("extSubPrompt").value));
   document.getElementById("extendTabGroup").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-tab]");
-    if (!btn) return;
-    const group = document.getElementById("extendTabGroup");
-    group.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
-    syncSegPill(group);
-    document.querySelectorAll("#extendModal .tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+    if (btn) switchExtendTab(btn.dataset.tab);
   });
 }
 
@@ -1861,14 +2442,14 @@ function getUpdFormValues() {
 }
 
 function initUpdateModal() {
-  const ver = DATA.appVersion || "2.0.0";
+  const ver = DATA.appVersion || "2.3.0";
   const author = DATA.author || "Yaoguang-Lili";
   const homepage = DATA.homepage || "https://github.com/Yaoguang-Lili/AgentTokens";
   document.getElementById("appVerBadge").textContent = "v" + ver;
   document.getElementById("updCurVer").textContent = "v" + ver;
   document.getElementById("aboutVer").textContent = "v" + ver;
   document.getElementById("aboutAuthor").textContent = author;
-  document.getElementById("aboutMode").textContent = IS_LOCAL_SERVER ? "本地桌面应用（可同步 / 更新）" : "离线静态报告模式";
+  document.getElementById("aboutMode").textContent = IS_LOCAL_SERVER ? "本地桌面应用（热同步 / 可信更新）" : "离线单文件快照模式";
   document.getElementById("footerProduct").textContent = "AgentTokens v" + ver;
   document.getElementById("footerCopy").textContent = "Copyright © 2026 " + author;
   document.getElementById("footerRepoLink").href = homepage;
@@ -1876,65 +2457,73 @@ function initUpdateModal() {
   ["brandLogoBtn", "appVerBadge"].forEach((id) => document.getElementById(id).addEventListener("click", () => openModal("aboutModal")));
   document.getElementById("footerAboutLink").addEventListener("click", (e) => { e.preventDefault(); openModal("aboutModal"); });
   document.getElementById("aboutCheckUpdateBtn").addEventListener("click", () => { closeModal("aboutModal"); openModal("updateModal"); });
+
   const u = DATA.updater || {};
-  document.getElementById("updRepo").value = u.repo || "";
+  const repoInput = document.getElementById("updRepo");
+  repoInput.value = u.repo || "Yaoguang-Lili/AgentTokens";
+  repoInput.readOnly = !u.allowCustomRepo;
   document.getElementById("updMirrorMode").value = u.mirrorMode || "auto";
   document.getElementById("updCustomMirror").value = u.customMirror || "";
+
   if (!IS_LOCAL_SERVER) {
-    setUpdStatus("当前通过离线文件（file://）打开。如需使用一键同步和一键镜像更新，请双击项目根目录的「刷新并打开看板.bat」或「刷新并打开看板.vbs」以应用模式启动。\n命令行也可执行：npm run update:check / npm run update:apply", "warn");
+    setLiveStatus("offline", DATA.isDemo ? "在线交互 Demo" : "离线快照");
+    setUpdStatus(DATA.isDemo
+      ? "当前为在线交互演示版（模拟数据）。下载 Windows 便携版或终端运行 npx agenttokens 即可扫描你本机的真实 AI 用量账单。"
+      : "当前通过离线静态文件（file://）打开。如需使用无刷新热同步、可视化计费保存与一键镜像更新，请双击 AgentTokens.exe 启动桌面应用模式。", "warn");
   }
+
   document.getElementById("updSaveBtn").addEventListener("click", async () => {
-    if (!IS_LOCAL_SERVER) return showToast("请通过「刷新并打开看板.bat」启动后再保存配置");
+    if (!IS_LOCAL_SERVER) return showToast("请通过 AgentTokens.exe 启动后再保存配置");
     try {
-      const res = await fetch("/api/updater/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(getUpdFormValues()) });
-      const j = await res.json();
-      if (!res.ok || !j.ok) throw new Error(j.error || "保存失败");
-      setUpdStatus("已保存仓库与加速镜像配置。", "ok");
-      showToast("更新配置已保存");
+      await apiFetch("/api/updater/config", { method: "POST", body: getUpdFormValues() });
+      setUpdStatus("已保存加速镜像线路配置。", "ok");
+      showToast("镜像配置已保存");
     } catch (err) { setUpdStatus("保存失败：" + err.message, "err"); }
   });
+
   document.getElementById("updCheckBtn").addEventListener("click", async () => {
-    if (!IS_LOCAL_SERVER) return showToast("请通过「刷新并打开看板.bat」启动后再检查更新");
+    if (!IS_LOCAL_SERVER) return showToast("请通过 AgentTokens.exe 启动后再检查更新");
     const checkBtn = document.getElementById("updCheckBtn"), applyBtn = document.getElementById("updApplyBtn");
     checkBtn.disabled = true; applyBtn.disabled = true;
-    setUpdStatus("正在检查 GitHub 最新版本（自动走所选镜像线路）...");
+    setUpdStatus("正在校验 GitHub 官方最新版本（自动选择最优镜像通道）...");
     try {
       const vals = getUpdFormValues();
-      await fetch("/api/updater/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(vals) });
-      const res = await fetch("/api/updater/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(vals) });
-      const j = await res.json();
-      if (!res.ok || !j.ok) throw new Error(j.error || "检查失败");
+      await apiFetch("/api/updater/config", { method: "POST", body: vals });
+      const j = await apiFetch("/api/updater/check", { method: "POST", body: vals });
       const info = j.info;
-      if (!info.configured) { setUpdStatus(info.message, "warn"); }
-      else {
+      if (!info.configured) {
+        setUpdStatus(info.message, "warn");
+      } else {
+        const roWarn = info.appDirWritable === false ? "\n\n注意：当前安装目录只读，请前往 GitHub Releases 下载完整便携包覆盖升级。" : "";
         const notes = info.notes ? "\n\n更新说明：\n" + info.notes : "";
-        setUpdStatus(info.message + notes, info.hasUpdate ? "ok" : "");
-        applyBtn.disabled = !info.hasUpdate;
-        applyBtn.textContent = info.hasUpdate ? `立即更新到 v${info.latestVersion}` : "已是最新版";
+        setUpdStatus(info.message + notes + roWarn, info.hasUpdate ? "ok" : "");
+        applyBtn.disabled = !info.hasUpdate || info.appDirWritable === false;
+        applyBtn.textContent = info.hasUpdate ? `立即升级至 v${info.latestVersion}` : "已是最新版";
       }
     } catch (err) {
       setUpdStatus("检查失败：" + err.message + "\n可尝试切换其他国内镜像线路后重试。", "err");
     } finally { checkBtn.disabled = false; }
   });
+
   document.getElementById("updApplyBtn").addEventListener("click", async () => {
     if (!IS_LOCAL_SERVER) return;
     const applyBtn = document.getElementById("updApplyBtn");
     applyBtn.disabled = true;
-    setUpdStatus("正在通过加速线路下载更新包并备份当前程序文件，请稍候...");
+    setUpdStatus("正在下载更新包、核验 SHA-256 签名并执行事务备份替换，请稍候...");
     try {
-      const res = await fetch("/api/updater/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(getUpdFormValues()) });
-      const j = await res.json();
-      if (!res.ok || !j.ok) throw new Error(j.error || "更新失败");
-      setUpdStatus(`更新完成：v${j.fromVersion} → v${j.toVersion}（经 ${j.downloadedVia} 下载）\n已更新 ${j.updatedFiles.length} 个程序文件，旧版已备份至：${j.backupDir}\n即将自动刷新看板...`, "ok");
-      showToast(`已更新至 v${j.toVersion}，正在刷新`);
-      setTimeout(() => location.reload(), 1400);
+      const j = await apiFetch("/api/updater/apply", { method: "POST", body: getUpdFormValues() });
+      const hashTag = j.sha256Verified ? "（SHA-256 完整性校验通过）" : "";
+      setUpdStatus(`升级完成：v${j.fromVersion} → v${j.toVersion}（经 ${j.downloadedVia} 下载）${hashTag}\n已原子更新 ${j.updatedFiles.length} 个程序文件，旧版已备份至：${j.backupDir}\n后台服务正在热重启，即将自动载入新版...`, "ok");
+      showToast(`已升级至 v${j.toVersion}`);
+      setTimeout(() => location.reload(), 1600);
     } catch (err) {
-      setUpdStatus("更新失败：" + err.message + "\n你的历史归档与原文件均未受损，可切换镜像重试。", "err");
+      setUpdStatus("升级中止：" + err.message + "\n你的历史归档与原程序文件均完好无损，可切换镜像后重试。", "err");
       applyBtn.disabled = false;
       openReportModal({ stage: "版本更新失败", summary: "更新失败：" + err.message, detail: err.stack || err.message, isError: true });
     }
   });
 }
+
 document.getElementById("extendBtn").addEventListener("click", () => openModal("extendModal"));
 document.getElementById("updateBtn").addEventListener("click", () => openModal("updateModal"));
 document.querySelectorAll("[data-close-modal]").forEach((btn) =>
@@ -1944,31 +2533,45 @@ document.querySelectorAll(".modal-backdrop").forEach((bd) => {
   bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+  } else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) {
+    e.preventDefault();
+    document.getElementById("tableSearch").focus();
+  }
 });
 
-document.getElementById("syncBtn").addEventListener("click", async () => {
+async function runLiveSync(isFull = false, silent = false) {
   if (!IS_LOCAL_SERVER) {
-    showToast("静态文件模式：请双击「刷新并打开看板.bat」同步最新数据");
+    showToast(DATA.isDemo ? "当前为在线演示 Demo，运行 npx agenttokens 或下载便携版即可扫描本机日志" : "离线静态页模式：请双击 AgentTokens.exe 同步最新日志");
     return;
   }
   const btn = document.getElementById("syncBtn");
   const ico = document.getElementById("syncIcon");
   btn.disabled = true;
   ico.classList.add("is-spinning");
-  showToast("正在扫描本机各 AI 工具日志...");
+  setLiveStatus("syncing", isFull ? "全量重扫中" : "增量同步中");
+  if (!silent) showToast(isFull ? "正在执行全量深度重扫..." : "正在增量扫描各 AI 工具日志...");
   try {
-    const res = await fetch("/api/sync", { method: "POST" });
-    const j = await res.json();
-    if (!res.ok || !j.ok) throw new Error(j.error || "同步失败");
-    showToast("同步完成，正在刷新看板...");
-    setTimeout(() => location.reload(), 360);
+    const j = await apiFetch("/api/sync", { method: "POST", body: { full: isFull } });
+    if (j.data) applyFreshDataPayload(j.data);
+    setLiveStatus("ready", "本地就绪");
+    const added = Object.values(j.summary?.scanStats || {}).reduce((s, x) => s + (Number(x?.imported) || 0), 0);
+    if (!silent) showToast(added > 0 ? `同步完成，新增 ${fmtExact(added)} 条记录` : "同步完成，已是最新数据");
   } catch (err) {
+    setLiveStatus("ready", "同步异常");
     showToast("同步失败：" + err.message);
+    if (!silent) {
+      openReportModal({ stage: "日志同步失败", summary: "点击同步失败：" + err.message, detail: err.stack || err.message, isError: true });
+    }
+  } finally {
     btn.disabled = false;
     ico.classList.remove("is-spinning");
-    openReportModal({ stage: "日志同步失败", summary: "点击同步失败：" + err.message, detail: err.stack || err.message, isError: true });
   }
+}
+
+document.getElementById("syncBtn").addEventListener("click", (e) => {
+  runLiveSync(Boolean(e.shiftKey), false);
 });
 
 document.getElementById("daysGroup").addEventListener("click", (e) => {
@@ -2021,6 +2624,7 @@ document.getElementById("metricGroup").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   state.metric = btn.dataset.metric;
+  storageSet("at-metric", state.metric);
   const group = document.getElementById("metricGroup");
   group.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
   syncSegPill(group);
@@ -2030,6 +2634,7 @@ document.getElementById("currencyGroup").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   state.currency = btn.dataset.cur;
+  storageSet("at-currency", state.currency);
   const group = document.getElementById("currencyGroup");
   group.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
   syncSegPill(group);
@@ -2039,6 +2644,7 @@ document.getElementById("stackByGroup").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   state.stackBy = btn.dataset.stack;
+  storageSet("at-stack", state.stackBy);
   const group = document.getElementById("stackByGroup");
   group.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
   syncSegPill(group);
@@ -2061,23 +2667,11 @@ document.querySelectorAll("th[data-sort]").forEach((th) => {
   });
 });
 
-const heatmapEl = document.getElementById("heatmap");
-heatmapEl.addEventListener("pointermove", (e) => {
-  const cell = e.target.closest("i[data-date]");
-  if (!cell) { hideTooltip(); return; }
-  const d = cell.dataset.date;
-  const v = Number(cell.dataset.val || 0);
-  showTooltip(`<div class="tt-date">${d}</div><div class="tt-row"><span class="tt-name">总处理 Token</span><span class="tt-val">${v ? fmtNum(v) : "无用量"}</span></div>`, e.clientX, e.clientY);
-});
-heatmapEl.addEventListener("mouseleave", hideTooltip);
-heatmapEl.addEventListener("click", (e) => {
-  const cell = e.target.closest("i[data-date]");
-  if (!cell) return;
-  const d = cell.dataset.date;
+function toggleSingleDateFocus(d) {
   if (state.startDate === d && state.endDate === d) {
     setRangeByDays(365);
     renderAll();
-    showToast("已恢复 365 天视图");
+    showToast("已恢复 365 天全局视图");
   } else {
     state.startDate = d;
     state.endDate = d;
@@ -2090,6 +2684,20 @@ heatmapEl.addEventListener("click", (e) => {
     renderAll();
     showToast(`已聚焦单日：${d}（再次点击恢复）`);
   }
+}
+
+const heatmapEl = document.getElementById("heatmap");
+heatmapEl.addEventListener("pointermove", (e) => {
+  const cell = e.target.closest("i[data-date]");
+  if (!cell) { hideTooltip(); return; }
+  const d = cell.dataset.date;
+  const v = Number(cell.dataset.val || 0);
+  showTooltip(`<div class="tt-date"><span>${d}</span><span>${v ? fmtNum(v) : "0"}</span></div><div class="tt-row"><span class="tt-name">总处理 Token</span><span class="tt-val">${v ? fmtExact(v) : "当日无记录"}</span></div>`, e.clientX, e.clientY);
+});
+heatmapEl.addEventListener("mouseleave", hideTooltip);
+heatmapEl.addEventListener("click", (e) => {
+  const cell = e.target.closest("i[data-date]");
+  if (cell) toggleSingleDateFocus(cell.dataset.date);
 });
 
 ["appBars", "provBars"].forEach((id) => {
@@ -2140,9 +2748,6 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   showToast(`已导出 ${list.length} 条模型明细 CSV`);
 });
 
-function storageGet(k, fb) { try { return localStorage.getItem(k) || fb; } catch { return fb; } }
-function storageSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
-
 function applyThemeUi(theme) {
   const icon = document.getElementById("themeIcon");
   const txt = document.getElementById("themeText");
@@ -2186,26 +2791,10 @@ window.addEventListener("resize", () => {
   }, 150);
 });
 
-// Boot
-document.getElementById("metaSub").textContent =
-  `归档 ${fmtExact(DATA.totalRecords)} 条 · ${DATA.minDate || "-"} 至 ${DATA.maxDate || "-"} · 更新于 ${new Date(DATA.generatedAt).toLocaleString("zh-CN")}`;
-const sources = DATA.sources || [];
-const statusNames = { ok: "已扫描", archived: "已归档停扫", missing: "路径缺失", disabled: "已关闭", warning: "扫描异常" };
-const sourceNames = { zcode: "ZCode", dsh: "DSH", claude: "Claude Code", antigravity: "Antigravity", codex: "Codex", codebuddy: "CodeBuddy" };
-const issues = sources.filter((s) => s.status === "missing" || s.status === "warning");
-const activeSources = sources.filter((s) => s.status !== "disabled" && s.status !== "archived");
-const archivedSources = sources.filter((s) => s.status === "archived");
-const summary = document.getElementById("sourceSummary");
-summary.classList.toggle("warn", issues.length > 0);
-summary.textContent = `活跃数据源 ${sources.filter((s) => s.status === "ok").length}/${activeSources.length} 已扫描` +
-  (archivedSources.length ? ` · 另有 ${archivedSources.length} 个已归档历史源` : "") +
-  (issues.length ? ` · ${issues.map((s) => (s.label || sourceNames[s.name] || s.name) + " " + statusNames[s.status]).join("、")}` : "");
-document.getElementById("sourceList").innerHTML = sources.map((s) => {
-  const archStr = s.archived ? ` · ${fmtExact(s.archived)} 条` : "";
-  const impStr = s.imported ? ` (+${s.imported})` : "";
-  return `<span class="src-chip"><span class="src-dot ${esc(s.status)}"></span><span>${esc(s.label || sourceNames[s.name] || s.name)}</span><span class="src-meta">${esc(statusNames[s.status] || s.status)}${archStr}${impStr}</span></span>`;
-}).join("");
-
+// 恢复持久化的顶栏开关选中态
+document.querySelectorAll("#metricGroup button").forEach((b) => b.classList.toggle("active", b.dataset.metric === state.metric));
+document.querySelectorAll("#currencyGroup button").forEach((b) => b.classList.toggle("active", b.dataset.cur === state.currency));
+document.querySelectorAll("#stackByGroup button").forEach((b) => b.classList.toggle("active", b.dataset.stack === state.stackBy));
 
 let lastDiagCache = null;
 let reportErrorDetail = "";
@@ -2215,11 +2804,14 @@ let autoReportShown = false;
 function sanitizeClientText(txt) {
   return String(txt || "")
     .replace(/([A-Za-z]:\\Users\\)[^\\\s"']+/gi, "$1<USER>")
-    .replace(/(\/Users\/|\/home\/)[^\/\s"']+/g, "$1<USER>");
+    .replace(/(\/Users\/|\/home\/)[^\/\s"']+/g, "$1<USER>")
+    .replace(/(https?:\/\/)[^/\s:@]+:[^/\s@]+@/gi, "$1<REDACTED>@")
+    .replace(/\b(Bearer\s+)[A-Za-z0-9._~+/=-]{10,}/gi, "$1<REDACTED_TOKEN>")
+    .replace(/\b(sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{20,})\b/g, "<REDACTED_KEY>");
 }
 
 function renderReportPreview() {
-  const ver = DATA.appVersion || "2.1.0";
+  const ver = DATA.appVersion || "2.3.0";
   const summary = document.getElementById("reportSummary").value.trim() || "运行异常反馈";
   const note = document.getElementById("reportUserNote").value.trim();
   const d = lastDiagCache || {};
@@ -2282,7 +2874,7 @@ function initReportModal() {
     copyText(document.getElementById("reportPayloadBox").value);
   });
   document.getElementById("submitReportBtn").addEventListener("click", () => {
-    const ver = DATA.appVersion || "2.1.0";
+    const ver = DATA.appVersion || "2.3.0";
     const repo = (DATA.updater && DATA.updater.repo) || "Yaoguang-Lili/AgentTokens";
     const sum = document.getElementById("reportSummary").value.trim() || reportStage;
     const body = document.getElementById("reportPayloadBox").value;
@@ -2310,13 +2902,52 @@ function initReportModal() {
   });
 }
 
+// 本地桌面服务连接：启动后台同步感知热更新 + 30s 心跳保活（关闭窗口 5 分钟后后台服务自动退出）
+function startLocalServerLifecycle() {
+  if (!IS_LOCAL_SERVER || !getSessionToken()) return;
+  let initialGeneratedAt = DATA.generatedAt;
+
+  const pollInitialSync = async () => {
+    try {
+      const h = await fetch("/api/health").then((r) => r.json());
+      if (h && h.syncState === "running") {
+        setLiveStatus("syncing", "后台同步中");
+        document.getElementById("syncIcon").classList.add("is-spinning");
+        setTimeout(pollInitialSync, 650);
+        return;
+      }
+      document.getElementById("syncIcon").classList.remove("is-spinning");
+      setLiveStatus("ready", "本地就绪");
+      if (h && h.completedAt && h.completedAt > initialGeneratedAt) {
+        const res = await apiFetch("/api/data");
+        if (res.data && res.data.generatedAt !== initialGeneratedAt) {
+          initialGeneratedAt = res.data.generatedAt;
+          applyFreshDataPayload(res.data);
+        }
+      }
+    } catch {}
+  };
+  pollInitialSync();
+
+  setInterval(() => {
+    if (document.visibilityState === "hidden") return;
+    apiFetch("/api/heartbeat", { method: "POST", body: {} }).catch(() => {});
+  }, 30000);
+}
+
+renderHeaderTelemetry();
 initReportModal();
 initExtendModal();
 initUpdateModal();
 initFilters();
-setRangeByDays(365);
+setRangeByDays(state.days);
 renderAll();
-requestAnimationFrame(() => syncAllPills(true));
+requestAnimationFrame(() => {
+  syncAllPills(true);
+  const hs = document.getElementById("heatScroll");
+  if (hs) hs.scrollLeft = hs.scrollWidth;
+});
+startLocalServerLifecycle();
 </script>
 </body>
 </html>
